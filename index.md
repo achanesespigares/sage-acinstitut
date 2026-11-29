@@ -32,3 +32,7 @@ El libro acaba de empezar. Ya puedes leer [Cómo leer este libro](capitulos/00-c
 | IV · Números y estructuras | **[Primos, mcd y congruencias](capitulos/17-primos.md)** · **[Polinomios y anillos](capitulos/18-polinomios.md)** · **[Combinatoria y probabilidad](capitulos/19-combinatoria.md)** · **[Grafos](capitulos/20-grafos.md)** |
 | V · Sage por dentro | **[Padres y elementos](capitulos/21-padres.md)** · **[Coerción](capitulos/22-coercion.md)** · **[Exacto frente a aproximado](capitulos/23-exacto-aproximado.md)** · **[Qué hay debajo](capitulos/24-debajo.md)** · **[Doctests, cuadernos Jupyter y Cython](capitulos/25-doctests-cython.md)** |
 | Proyectos | **[RSA de juguete para el aula](capitulos/26-rsa.md)** · **[Un fabricante de ejercicios](capitulos/27-fabricante.md)** |
+
+:::{note} Licencia
+Texto, diagramas, diseño y laboratorio: [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es) © Antonio Chanes Espigares. Además, los programas de ejemplo del libro y del laboratorio pueden copiarse, modificarse y compartirse libremente para aprender o enseñar.
+:::

@@ -63,4 +63,4 @@ b = a / 3
 
 ## Licencia
 
-Texto y código del libro: CC BY-NC-SA 4.0. `lab/preparse_sage.py` es una copia del preparador de SageMath (passagemath-repl) y conserva su licencia, GPL-2.0-or-later.
+Licencia: [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es). Además, los programas de ejemplo del libro y del laboratorio pueden copiarse, modificarse y compartirse libremente para aprender o enseñar. `lab/preparse_sage.py` es una copia del preparador de SageMath (passagemath-repl) y conserva su licencia, GPL-2.0-or-later.
