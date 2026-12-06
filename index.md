@@ -22,16 +22,16 @@ Elige aquí tu ruta. La elección se recuerda en todo el libro, y puedes cambiar
 
 ## Lo que hay ahora
 
-El libro acaba de empezar. Ya puedes leer [Cómo leer este libro](capitulos/00-como-leer.md) los primeros capítulos, desde [Sage como calculadora exacta](capitulos/01-calculadora.md), y probar el [laboratorio](capitulos/laboratorio.md): escribe tu propio programa de Sage y míralo ejecutarse paso a paso, aquí mismo, en el navegador, o pásalo a Sage completo con un botón. El plan completo (en negrita, lo que ya está escrito):
+El libro está completo: cinco partes y dos proyectos. Empieza por [Cómo leer este libro](capitulos/00-como-leer.md) y sigue con [Sage como calculadora exacta](capitulos/01-calculadora.md). En el [laboratorio](capitulos/laboratorio.md) puedes escribir tu propio programa de Sage y verlo ejecutarse paso a paso, aquí mismo, en el navegador, o pasarlo a Sage completo con un botón. El plan completo:
 
 | Parte | Capítulos |
 |---|---|
-| I · Primeros pasos | **[Sage como calculadora exacta](capitulos/01-calculadora.md)** · **[El preparador](capitulos/02-preparador.md)** · **[Variables simbólicas y expresiones](capitulos/03-simbolicas.md)** · **[Funciones](capitulos/04-funciones.md)** · **[Gráficos en 2D y 3D](capitulos/05-graficos.md)** |
-| II · Cálculo | **[Límites y continuidad](capitulos/06-limites.md)** · **[Derivadas](capitulos/07-derivadas.md)** · **[Integrales exactas y numéricas](capitulos/08-integrales.md)** · **[Series, Taylor y sumas](capitulos/09-series.md)** · **[Ecuaciones y sistemas](capitulos/10-ecuaciones.md)** · **[Ecuaciones diferenciales](capitulos/11-diferenciales.md)** |
-| III · Álgebra lineal | **[Vectores y matrices sobre ℚ, ℝ y GF(p)](capitulos/12-matrices.md)** · **[Sistemas, rango y Gauss paso a paso](capitulos/13-gauss.md)** · **[Determinantes e inversas](capitulos/14-determinantes.md)** · **[Núcleo, imagen y bases](capitulos/15-nucleo.md)** · **[Autovalores, diagonalización y Jordan](capitulos/16-autovalores.md)** |
-| IV · Números y estructuras | **[Primos, mcd y congruencias](capitulos/17-primos.md)** · **[Polinomios y anillos](capitulos/18-polinomios.md)** · **[Combinatoria y probabilidad](capitulos/19-combinatoria.md)** · **[Grafos](capitulos/20-grafos.md)** |
-| V · Sage por dentro | **[Padres y elementos](capitulos/21-padres.md)** · **[Coerción](capitulos/22-coercion.md)** · **[Exacto frente a aproximado](capitulos/23-exacto-aproximado.md)** · **[Qué hay debajo](capitulos/24-debajo.md)** · **[Doctests, cuadernos Jupyter y Cython](capitulos/25-doctests-cython.md)** |
-| Proyectos | **[RSA de juguete para el aula](capitulos/26-rsa.md)** · **[Un fabricante de ejercicios](capitulos/27-fabricante.md)** |
+| I · Primeros pasos | [Sage como calculadora exacta](capitulos/01-calculadora.md) · [El preparador](capitulos/02-preparador.md) · [Variables simbólicas y expresiones](capitulos/03-simbolicas.md) · [Funciones](capitulos/04-funciones.md) · [Gráficos en 2D y 3D](capitulos/05-graficos.md) |
+| II · Cálculo | [Límites y continuidad](capitulos/06-limites.md) · [Derivadas](capitulos/07-derivadas.md) · [Integrales exactas y numéricas](capitulos/08-integrales.md) · [Series, Taylor y sumas](capitulos/09-series.md) · [Ecuaciones y sistemas](capitulos/10-ecuaciones.md) · [Ecuaciones diferenciales](capitulos/11-diferenciales.md) |
+| III · Álgebra lineal | [Vectores y matrices sobre ℚ, ℝ y GF(p)](capitulos/12-matrices.md) · [Sistemas, rango y Gauss paso a paso](capitulos/13-gauss.md) · [Determinantes e inversas](capitulos/14-determinantes.md) · [Núcleo, imagen y bases](capitulos/15-nucleo.md) · [Autovalores, diagonalización y Jordan](capitulos/16-autovalores.md) |
+| IV · Números y estructuras | [Primos, mcd y congruencias](capitulos/17-primos.md) · [Polinomios y anillos](capitulos/18-polinomios.md) · [Combinatoria y probabilidad](capitulos/19-combinatoria.md) · [Grafos](capitulos/20-grafos.md) |
+| V · Sage por dentro | [Padres y elementos](capitulos/21-padres.md) · [Coerción](capitulos/22-coercion.md) · [Exacto frente a aproximado](capitulos/23-exacto-aproximado.md) · [Qué hay debajo](capitulos/24-debajo.md) · [Doctests, cuadernos Jupyter y Cython](capitulos/25-doctests-cython.md) |
+| Proyectos | [RSA de juguete para el aula](capitulos/26-rsa.md) · [Un fabricante de ejercicios](capitulos/27-fabricante.md) |
 
 :::{note} Licencia
 Texto, diagramas, diseño y laboratorio: [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es) © Antonio Chanes Espigares. Además, los programas de ejemplo del libro y del laboratorio pueden copiarse, modificarse y compartirse libremente para aprender o enseñar.
