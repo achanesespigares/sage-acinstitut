@@ -1,5 +1,7 @@
 # Mirar y ver · SageMath · cómo piensa tu código
 
+[![DOI](https://zenodo.org/badge/github/1468534543.svg)](https://doi.org/10.5281/zenodo.25641592)
+
 Aprender SageMath viendo cómo se ejecuta cada programa, línea a línea y con la memoria a la vista. Es el cuarto libro de la colección, después de los de Python, R y Julia. Está hecho con Jupyter Book 2 (motor MyST) y se publica en GitHub Pages.
 
 ## Las dos rutas
@@ -60,6 +62,12 @@ b = a / 3
 {"config":{"titulo":"…","etiqueta":"…","idea":"…","columnas":["a","b"],"fila_en":"cada_linea"}}
 ```
 ````
+
+## Cómo citarlo
+
+Chanes Espigares, A. (2026). *Mirar y ver · SageMath · cómo piensa tu código* (versión 0.1.0). AC Institut. <https://doi.org/10.5281/zenodo.25641594>
+
+Ese DOI lleva siempre a la 0.1.0. Para recomendar el libro en general, usa <https://doi.org/10.5281/zenodo.25641592>, que lleva a la última versión.
 
 ## Licencia
 
