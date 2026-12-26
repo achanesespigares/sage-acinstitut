@@ -33,6 +33,12 @@ El libro está completo: cinco partes y dos proyectos. Empieza por [Cómo leer e
 | V · Sage por dentro | [Padres y elementos](capitulos/21-padres.md) · [Coerción](capitulos/22-coercion.md) · [Exacto frente a aproximado](capitulos/23-exacto-aproximado.md) · [Qué hay debajo](capitulos/24-debajo.md) · [Doctests, cuadernos Jupyter y Cython](capitulos/25-doctests-cython.md) |
 | Proyectos | [RSA de juguete para el aula](capitulos/26-rsa.md) · [Un fabricante de ejercicios](capitulos/27-fabricante.md) |
 
+:::{note} Cómo citar este libro
+Chanes Espigares, A. (2026). *Mirar y ver · SageMath · cómo piensa tu código* (versión 0.1.0). AC Institut. [https://doi.org/10.5281/zenodo.25641594](https://zenodo.org/records/25641594)
+
+Esa versión está guardada en Zenodo y no cambia. Para recomendar el libro, usa [https://doi.org/10.5281/zenodo.25641592](https://zenodo.org/records/25641592), que lleva siempre a la última.
+:::
+
 :::{note} Licencia
 Texto, diagramas, diseño y laboratorio: [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es) © Antonio Chanes Espigares. Además, los programas de ejemplo del libro y del laboratorio pueden copiarse, modificarse y compartirse libremente para aprender o enseñar.
 :::
