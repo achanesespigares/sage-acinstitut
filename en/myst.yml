@@ -1,0 +1,73 @@
+# English edition · built from en/_obra by en/construye.py
+version: 1
+project:
+  id: sage-acinstitut-en
+  title: Mirar y ver · SageMath
+  subtitle: how your code thinks
+  authors:
+    - name: Antonio Chanes Espigares
+  license: CC-BY-NC-ND-4.0
+  github: https://github.com/achanesespigares/sage-acinstitut
+  exclude:
+    - herramientas/**
+    - node_modules/**
+    - lab/**
+    - datos/**
+  toc:
+    - file: index.md
+    - file: chapters/00-how-to-read.md
+    - file: chapters/lab.md
+    - title: Part I · First steps with Sage
+      children:
+        - file: chapters/01-calculator.md
+        - file: chapters/02-preparser.md
+        - file: chapters/03-symbolic.md
+        - file: chapters/04-functions.md
+        - file: chapters/05-plots.md
+    - title: Part II · Calculus
+      children:
+        - file: chapters/06-limits.md
+        - file: chapters/07-derivatives.md
+        - file: chapters/08-integrals.md
+        - file: chapters/09-series.md
+        - file: chapters/10-equations.md
+        - file: chapters/11-differential-equations.md
+    - title: Part III · Linear algebra
+      children:
+        - file: chapters/12-matrices.md
+        - file: chapters/13-gauss.md
+        - file: chapters/14-determinants.md
+        - file: chapters/15-kernel.md
+        - file: chapters/16-eigenvalues.md
+    - title: Part IV · Numbers and structures
+      children:
+        - file: chapters/17-primes.md
+        - file: chapters/18-polynomials.md
+        - file: chapters/19-combinatorics.md
+        - file: chapters/20-graphs.md
+    - title: Part V · Inside Sage
+      children:
+        - file: chapters/21-parents.md
+        - file: chapters/22-coercion.md
+        - file: chapters/23-exact-and-approximate.md
+        - file: chapters/24-under-the-hood.md
+        - file: chapters/25-doctests-cython.md
+    - title: Projects
+      children:
+        - file: chapters/26-rsa.md
+        - file: chapters/27-exercise-maker.md
+site:
+  template: book-theme
+  nav:
+    - title: Español
+      url: https://sage.antonychanes.com
+    - title: antonychanes.com
+      url: https://antonychanes.com
+  options:
+    internal_domains: antonychanes.com
+    logo: estilo/acinstitut-linea.svg
+    logo_dark: estilo/acinstitut-linea-blanco.svg
+    logo_text: SageMath
+    favicon: estilo/favicon.ico
+    style: estilo/ac-institut.css
+    folders: true

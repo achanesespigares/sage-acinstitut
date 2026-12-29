@@ -1,0 +1,22 @@
+# herramientas/trazar.py · una frase por línea: español⟹inglés
+f"función {f.__name__}⟹f"function {f.__name__}
+· recuerda {recuerda}⟹· remembers {recuerda}
+f"generador {v.__name__}" + (" (agotado)"⟹f"generator {v.__name__}" + (" (exhausted)"
+nº{v['__obj__']}⟹#{v['__obj__']}
+", dispersa" if⟹", sparse" if
+("espacio" if v.is_ambient() else "subespacio")⟹("space" if v.is_ambient() else "subspace")
+return "anillo", ⟹return "ring", 
+"input() no tiene más respuestas. Escríbelas en el recuadro "⟹"input() has no more answers. Write them in the box "
+"«Si tu programa usa input()», una por línea."⟹"“If your program uses input()”, one per line."
+El programa se ha detenido al llegar a {LIMITE} pasos. ⟹The program was stopped after {LIMITE} steps. 
+"¿Hay un bucle que no termina nunca?"⟹"Is there a loop that never ends?"
+minisage.NoEnElLaboratorio(⟹minisage.NotInTheLab(
+f"«import {nombre}»: los módulos de dentro de Sage no están en el laboratorio. "⟹f"“import {nombre}”: the modules inside Sage are not in the lab. "
+"Pruébalo en Sage real."⟹"Try it in real Sage."
+"Sí" if cond["valor"]⟹"Yes" if cond["valor"]
+ARCHIVO = "programa.py"⟹ARCHIVO = "program.py"
+# lo que solo lee quien mantiene el libro
+="El preparador ha cambiado el número de líneas
+=hay un visualizador sin celda de código antes.
+=(sin título)
+= caracteres de traza en 

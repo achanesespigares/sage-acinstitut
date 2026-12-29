@@ -4,3 +4,4 @@ _templates/
 .sage/
 __pycache__/
 .DS_Store
+en/_obra/

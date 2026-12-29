@@ -1,0 +1,402 @@
+# widgets/traza-sage.mjs · una frase por línea: español⟹inglés (lo común con el visualizador de Python, de su tabla)
+" nº"⟹" #"
+<span>Programa</span><span class="tz-linea">listo</span>⟹<span>Program</span><span class="tz-linea">ready</span>
+Código del programa⟹Program code
+</b> se acaba de ejecutar <span>▷ la siguiente</span>⟹</b> just ran <span>▷ runs next</span>
+<span>Memoria</span><span>lo que hay ahora</span>⟹<span>Memory</span><span>what is there now</span>
+(posiciones desde 0)⟹(positions start at 0)
+· lista de listas (fila, columna)⟹· list of lists (row, column)
+</span> · diccionario</p>⟹</span> · dictionary</p>
+Clases · atributos de clase⟹Classes · class attributes
+Disco · carpeta del programa⟹Disk · the program's folder
+<span>Tabla de traza</span><span class="tz-tabla-sub">una fila por vuelta</span>⟹<span>Trace table</span><span class="tz-tabla-sub">one row per pass</span>
+aria-label="Paso anterior"⟹aria-label="Previous step"
+tz-sigue">Paso ▶⟹tz-sigue">Step ▶
+tz-play">Reproducir<⟹tz-play">Play<
+tz-reinicia">Reiniciar<⟹tz-reinicia">Restart<
+title="Pantalla completa para proyectar en clase (tecla F)">Proyectar<⟹title="Full screen, for showing it in class (F key)">Present<
+> Modo predicción<⟹> Prediction mode<
+<p class="pq-num">Pregunta ⟹<p class="pq-num">Question 
+" de " + total⟹" of " + total
+"Sección " + q.sec⟹"Section " + q.sec
+" <b>(Elige "⟹" <b>(Choose "
+✓ Correcto.⟹✓ Correct.
+✗ No es esa. ⟹✗ Not that one. 
+"Las correctas son " + letras.join(" y ")⟹"The correct answers are " + letras.join(" and ")
+La correcta es la ⟹The correct answer is 
+Ver cómo se ejecuta⟹See how it runs
+Ocultar la ejecución⟹Hide the run
+Cargando las preguntas…⟹Loading the questions…
+Este capítulo todavía no tiene preguntas.⟹This chapter has no questions yet.
+No se han podido cargar las preguntas. Comprueba la conexión y recarga la página.⟹The questions could not be loaded. Check your connection and reload the page.
+Preguntas tipo examen⟹Exam-style questions
+Elige una respuesta y pulsa «Comprobar». Si fallas, mira la explicación y, en las de código, cómo se ejecuta paso a paso.⟹Choose an answer and press “Check”. If you get it wrong, read the explanation and, when there is code, watch it run step by step.
+"Llevas " + bien + " de " + hechas + " bien"⟹"You have " + bien + " out of " + hechas + " right"
+" %" : "") : ""⟹"%" : "") : ""
+"Comprobar"⟹"Check"
+Elige una respuesta primero.⟹Choose an answer first.
+"Esta pregunta pide " + n + " respuestas."⟹"This question asks for " + n + " answers."
+"Simulacro"⟹"Mock exam"
+<tr><th>Sección</th><th>Preguntas</th></tr>⟹<tr><th>Section</th><th>Questions</th></tr>
+" preguntas · " + minutos + " minutos · para aprobar, " + aprobado + " %. Cada simulacro saca preguntas distintas del banco, que tiene " + banco.length + ".</p>"⟹" questions · " + minutos + " minutes · passing score, " + aprobado + "%. Each mock exam draws different questions from a bank of " + banco.length + ".</p>"
+Empezar el simulacro⟹Start the mock exam
+Ir a la pregunta ⟹Go to question 
+◀ Anterior⟹◀ Previous
+Siguiente ▶⟹Next ▶
+Quitar la marca⟹Remove the flag
+Marcar para revisar⟹Flag for review
+pq-entregar">Entregar<⟹pq-entregar">Submit<
+"Te quedan " + sin + (sin === 1 ? " pregunta" : " preguntas") + " sin responder. Si quieres terminar igualmente, pulsa otra vez «Entregar»."⟹"You have " + sin + (sin === 1 ? " question" : " questions") + " left to answer. To finish anyway, press “Submit” again."
+<span class="tz-tit">Resultado</span>⟹<span class="tz-tit">Result</span>
+se acabó el tiempo⟹time is up
+"entregado"⟹"submitted"
+pct + " %</span>  " + bien + " de " + ronda.length⟹pct + "%</span>  " + bien + " out of " + ronda.length
+<b>Aprobado</b>⟹<b>Passed</b>
+"<b>Todavía no</b>: hace falta un " + aprobado + " %"⟹"<b>Not yet</b>: you need " + aprobado + "%"
+<tr><th>Sección</th><th>Aciertos</th>⟹<tr><th>Section</th><th>Correct</th>
+Repasa ' + (flojas.length === 1 ? "la sección " : "las secciones ")⟹Go back over ' + (flojas.length === 1 ? "section " : "sections ")
+Todas las secciones por encima del ' + aprobado + " %.</p>"⟹Every section is above ' + aprobado + "%.</p>"
+Hacer otro simulacro⟹Take another mock exam
+Revisión · ' + (ronda.length - bien) + " fallos</p>"⟹Review · ' + (ronda.length - bien) + " wrong</p>"
+Sin responder. ⟹Not answered. 
+"No encuentro " + n⟹"Cannot find " + n
+"No se ha podido cargar Python")⟹"Python could not be loaded")
+"Laboratorio"⟹"Lab"
+"tu código, paso a paso"⟹"your code, step by step"
+for="lab-ej">Ejemplos<⟹for="lab-ej">Examples<
+Elige un ejemplo…⟹Pick an example…
+<span>Tu programa</span>⟹<span>Your program</span>
+Si tu programa usa input()⟹If your program uses input()
+Escribe lo que se teclearía en cada <code>input()</code>, una respuesta por línea.⟹Write what you would type at each <code>input()</code>, one answer per line.
+Respuestas para input()⟹Answers for input()
+lab-run">Ejecutar y ver<⟹lab-run">Run and watch<
+"1 línea" : n + " líneas"⟹"1 line" : n + " lines"
+Tu programa usa <code>input()</code>. Escribe en el recuadro de arriba lo que se teclearía, una respuesta por línea, y vuelve a pulsar «Ejecutar y ver».⟹Your program uses <code>input()</code>. In the box above, write what you would type, one answer per line, and press “Run and watch” again.
+Detalle técnico: ⟹Technical detail: 
+<span>Pista</span><span>para el error del final</span>⟹<span>Hint</span><span>for the error at the end</span>
+/se ha detenido al llegar a \d+ pasos/⟹/was stopped after \d+ steps/
+"Detenido a los " + pasos + " pasos: parece un bucle que no termina. Recórrelo para ver por qué."⟹"Stopped after " + pasos + " steps: it looks like a loop that never ends. Go through it to see why."
+(pasos === 1 ? " paso" : " pasos") + ". Pulsa «Paso ▶» para empezar."⟹(pasos === 1 ? " step" : " steps") + ". Press “Step ▶” to start."
+Tu programa ha tardado demasiado y lo he detenido. ¿Hay un bucle que no termina nunca?⟹Your program took too long, so it was stopped. Is there a loop that never ends?
+No se ha podido cargar Python en este navegador. Comprueba la conexión (la primera vez hay que descargarlo) y vuelve a intentarlo.⟹Python could not be loaded in this browser. Check your connection (it has to be downloaded the first time) and try again.
+Falta la traza: ejecuta herramientas/trazar.py sobre este capítulo.⟹The trace is missing: run herramientas/trazar.py on this chapter.
+"¿sigue?"⟹"another pass?"
+sorted lo usa como clave para ordenar⟹sorted uses it as the sorting key
+sort lo usa como clave para ordenar⟹sort uses it as the sorting key
+map lo guarda para el resultado⟹map keeps it for the result
+filter lo usa para decidir si el elemento se queda (True) o no (False)⟹filter uses it to decide whether the item stays (True) or not (False)
+max lo usa como clave para comparar⟹max uses it as the key for comparing
+min lo usa como clave para comparar⟹min uses it as the key for comparing
+"para leer"⟹"for reading"
+para escribir (si ya existía, se vacía)⟹for writing (if it already existed, it is emptied)
+"para añadir al final"⟹"for adding at the end"
+para crearlo (falla si ya existe)⟹to create it (fails if it already exists)
+para leer bytes (modo binario)⟹for reading bytes (binary mode)
+para escribir bytes (modo binario)⟹for writing bytes (binary mode)
+para añadir bytes al final⟹for adding bytes at the end
+startsWith("fichero")⟹startsWith("file ")
+ns.join("</code> y <code>")⟹ns.join("</code> and <code>")
+sin atributos todavía⟹no attributes yet
+" Como " + codigos(et) + " son etiquetas de ese mismo objeto, " + (et.length === 2 ? "las dos ven" : "todas ven") + " el cambio."⟹" Since " + codigos(et) + " are labels for that same object, " + (et.length === 2 ? "both see" : "all of them see") + " the change."
+"En el código pone <code>"⟹"The code says <code>"
+"</code>, pero Python lo guarda como <code>"⟹"</code>, but Python stores it as <code>"
+". Es la <b>desfiguración de nombres</b> (name mangling): un atributo que empieza por dos guiones bajos se rebautiza con el nombre de la clase, y desde fuera <code>.__" + mangle[2] + "</code> ya no existe."⟹". This is <b>name mangling</b>: an attribute that starts with two underscores is renamed with the name of the class, and from outside <code>.__" + mangle[2] + "</code> no longer exists."
+"Se crea el atributo <code>"⟹"The attribute <code>"
+esc(pyVal(b.attrs[nuevo])) + ": queda guardado dentro del objeto " + obj⟹esc(pyVal(b.attrs[nuevo])) + " is created and stored inside the object " + obj
+"El atributo <code>" + prefijo + "." + camb + "</code> del objeto " + obj + " cambia: valía "⟹"The attribute <code>" + prefijo + "." + camb + "</code> of the object " + obj + " changes: it was "
+" y ahora vale "⟹" and now it is "
+Variables globales⟹Global variables
+el <code>*</code> junta todos los argumentos sueltos en una tupla⟹the <code>*</code> gathers all the separate arguments into a tuple
+el <code>**</code> junta los argumentos con nombre en un diccionario⟹the <code>**</code> gathers the keyword arguments into a dictionary
+una fila por línea ejecutada⟹one row per line that runs
+"una fila por vuelta"⟹"one row per pass"
+Cada fila es el estado de las variables justo después de ejecutar esa línea: así se hace una traza a mano.⟹Each row shows the variables right after that line runs: this is how you trace a program by hand.
+En el while, la fila se escribe cada vez que se comprueba la condición.⟹In a while loop, a row is written each time the condition is checked.
+La fila de cada vuelta se escribe al terminarla, cuando el for vuelve a la cabecera.⟹The row for each pass is written when the pass ends, as the for goes back to its first line.
+El programa está listo. Pulsa «Paso» para ejecutar la primera línea.⟹The program is ready. Press “Step” to run the first line.
+"<code>raise</code> lanza una excepción a propósito: <code>"⟹"<code>raise</code> raises an exception on purpose: <code>"
+⚠ Esta línea produce un error: <code>⟹⚠ This line causes an error: <code>
+" La función se interrumpe aquí: lo que queda de ella ya no se ejecuta."⟹" The function stops here: the rest of it does not run."
+" Python abandona el resto del <code>try</code> y busca un <code>except</code> que encaje."⟹" Python leaves the rest of the <code>try</code> and looks for an <code>except</code> that matches."
+</code> se interrumpe por el error: no llega al <code>return</code> y no devuelve nada. Su marco desaparece y la excepción sale hacia la línea que la llamó.⟹</code> is cut short by the error: it never reaches the <code>return</code> and returns nothing. Its frame disappears and the exception goes out to the line that called it.
+" Allí tampoco la atiende nadie: el programa se detiene y en la pantalla aparece el <b>traceback</b>. Se lee de abajo arriba: la última línea dice qué error ha sido, y las de encima, por dónde ha pasado."⟹" Nothing handles it there either: the program stops and the <b>traceback</b> appears on the screen. Read it from the bottom up: the last line says what the error was, and the ones above it, the path it took."
+"<code>yield</code> entrega "⟹"<code>yield</code> hands over "
+", que llega a <code>"⟹", which reaches <code>"
+". El generador <code>"⟹". The generator <code>"
+</code> no termina: se queda <b>en pausa</b> justo aquí, guardando sus variables, hasta que le pidan el siguiente valor.⟹</code> does not finish: it <b>pauses</b> right here, keeping its variables, until it is asked for the next value.
+"El generador <code>"⟹"The generator <code>"
+</code> llega al final sin otro <code>yield</code>: ya no le quedan valores. Quien lo recorría (el <code>for</code>) se da cuenta y termina.⟹</code> reaches the end with no other <code>yield</code>: it has no values left. Whatever was going through it (the <code>for</code>) notices and finishes.
+"La lambda devuelve "⟹"The lambda returns "
+"<code>__init__</code> termina: el objeto"⟹"<code>__init__</code> finishes: the object"
+" ya tiene sus atributos. Su marco desaparece"⟹" now has its attributes. Its frame disappears"
+" y el objeto queda guardado en <code>"⟹" and the object is stored in <code>"
+". El objeto queda en la lista que se está construyendo."⟹". The object goes into the list being built."
+"El método <code>"⟹"The method <code>"
+"</code> termina. No tiene <code>return</code>, así que devuelve None: lo que cuenta es el cambio que ha dejado en el objeto. Su marco desaparece."⟹"</code> finishes. It has no <code>return</code>, so it returns None: what matters is the change it has left in the object. Its frame disappears."
+"La función <code>"⟹"The function <code>"
+"</code> termina y <b>devuelve "⟹"</code> finishes and <b>returns "
+"</b>. Su marco desaparece: sus variables locales ya no existen."⟹"</b>. Its frame disappears: its local variables no longer exist."
+" Devuelve varios valores juntos, en una tupla, y la tupla se <b>desempaqueta</b>: "⟹" It returns several values together, in a tuple, and the tuple is <b>unpacked</b>: "
+.join(" y ")⟹.join(" and ")
+" El resultado se guarda en <code>"⟹" The result is stored in <code>"
+" La función <code>" + mp.nombre + "</code> recibe el valor y sigue con su cálculo."⟹" The function <code>" + mp.nombre + "</code> receives the value and goes on with its calculation."
+"Dentro de <code>" + mp.nombre + "</code> se define otra función, <code>"⟹"Inside <code>" + mp.nombre + "</code> another function is defined, <code>"
+" Se lleva consigo las variables de fuera que usa ("⟹" It takes along the outside variables it uses ("
+"): eso es un <b>cierre</b>."⟹"): this is a <b>closure</b>."
+return "Se define <code>" + nom + "</code>. Como dentro tiene <code>yield</code>, no es una función normal: es un <b>generador</b>. Llamarla no ejecuta nada todavía; irá entregando valores de uno en uno cuando se los pidan."⟹return "<code>" + nom + "</code> is defined. Since it has a <code>yield</code> inside, it is not an ordinary function: it is a <b>generator</b>. Calling it does not run anything yet; it will hand over values one at a time when asked."
+"Se define la función <code>" + nom + "</code>: Python la guarda con ese nombre, pero todavía no ejecuta su cuerpo. Eso pasará cuando alguien la llame."⟹"The function <code>" + nom + "</code> is defined: Python stores it under that name, but does not run its body yet. That will happen when something calls it."
+"Se define la clase <code>" + nom + "</code>: es el molde."⟹"The class <code>" + nom + "</code> is defined: it is the blueprint."
+" Python guarda sus métodos ("⟹" Python stores its methods ("
+.replace(/<\/code> y <code>/g⟹.replace(/<\/code> and <code>/g
+" pero todavía no existe ningún objeto."⟹" but no object exists yet."
+"Se importa el módulo <code>" + mods[0][0] + "</code> con el alias <code>" + mods[0][1] + "</code>: sus herramientas se usan como <code>" + mods[0][1] + ".algo</code>."⟹"The module <code>" + mods[0][0] + "</code> is imported under the alias <code>" + mods[0][1] + "</code>: its tools are used as <code>" + mods[0][1] + ".something</code>."
+"Se importa el módulo <code>" + mods[0][0] + "</code>: a partir de ahora sus herramientas se escriben con el prefijo <code>"⟹"The module <code>" + mods[0][0] + "</code> is imported: from now on its tools are written with the prefix <code>"
+", como <code>"⟹", such as <code>"
+"Se importan los módulos " + codigos(mods.map(m => m[0])) + "."⟹"The modules " + codigos(mods.map(m => m[0])) + " are imported."
+"Del módulo <code>" + m[1] + "</code> se traen " + codigos(m[2].split(",").map(x => x.trim())) + ": se usan directamente, sin prefijo."⟹"From the module <code>" + m[1] + "</code> the program brings in " + codigos(m[2].split(",").map(x => x.trim())) + ", to be used directly, with no prefix."
+"Se fabrica un objeto nuevo de la clase <code>" + mp.vars.self.__clase__ + "</code>: el <b>nº" + mp.vars.self.__obj__ + "</b>, todavía vacío. Python llama a <code>__init__</code> para rellenarlo: <code>self</code> es ese objeto nuevo"⟹"A new object of the class <code>" + mp.vars.self.__clase__ + "</code> is made: <b>#" + mp.vars.self.__obj__ + "</b>, still empty. Python calls <code>__init__</code> to fill it in: <code>self</code> is that new object"
+", y llegan "⟹", and it receives "
+"</code> no tiene <code>__init__</code> propio: usa el que hereda de <code>"⟹"</code> has no <code>__init__</code> of its own: it uses the one it inherits from <code>"
+"Se llama al método <code>" + mp.nombre.split(".").pop() + "</code> del objeto "⟹"The method <code>" + mp.nombre.split(".").pop() + "</code> is called on the object "
+" (el de " + codigos(et) + ")"⟹" (the one named " + codigos(et) + ")"
+". Dentro del método, <code>self</code> es ese mismo objeto" + (otros.length ? ", y "⟹". Inside the method, <code>self</code> is that same object" + (otros.length ? ", and "
+"</code> no tiene su propio <code>"⟹"</code> does not have its own <code>"
+"</code>: Python sube a la clase madre y usa el de <code>"⟹"</code>: Python goes up to the parent class and uses the one in <code>"
+" Python busca el método primero en la clase del objeto, <code>" + ob.__clase__ + "</code>, y ahí lo encuentra."⟹" Python looks for the method first in the object's class, <code>" + ob.__clase__ + "</code>, and finds it there."
+"El <code>for</code> pide el siguiente valor: el generador <code>"⟹"The <code>for</code> asks for the next value: the generator <code>"
+"</code> <b>se reanuda</b> justo después de su <code>yield</code>, con sus variables tal como las dejó ("⟹"</code> <b>resumes</b> right after its <code>yield</code>, with its variables just as it left them ("
+"El <code>for</code> pide el primer valor: el generador <code>"⟹"The <code>for</code> asks for the first value: the generator <code>"
+"</code> empieza a ejecutarse por primera vez, con "⟹"</code> starts running for the first time, with "
+"</code> llama a la lambda" : "Se llama a la lambda") + " con "⟹"</code> calls the lambda" : "The lambda is called") + " with "
+"Se llama a la función <code>" + mp.nombre + "</code> con "⟹"The function <code>" + mp.nombre + "</code> is called with "
+". En su marco aparece también "⟹". Its frame also shows "
+": no es un parámetro, es lo que la función <b>recuerda</b> del sitio donde se creó (un cierre)."⟹": it is not a parameter, it is what the function <b>remembers</b> from the place where it was created (a closure)."
+"Se llama a la función <code>" + mp.nombre + "</code>: se crea su marco, con "⟹"The function <code>" + mp.nombre + "</code> is called: its frame is created, with "
+"ningún parámetro"⟹"no parameters"
+". Ahora se ejecuta el cuerpo de la función."⟹". Now the body of the function runs."
+"La lambda calcula <code>" + esc(mp.expr) + "</code> con "⟹"The lambda works out <code>" + esc(mp.expr) + "</code> with "
+"Dentro de la función se crea la variable local <code>" + n + "</code> y vale "⟹"Inside the function the local variable <code>" + n + "</code> is created, with the value "
+" Fuera hay una variable global que también se llama <code>" + n + "</code> y vale " + esc(rep(p, n)) + ": esta es otra, local, que la tapa mientras dura la función."⟹" Outside there is a global variable also called <code>" + n + "</code>, with the value " + esc(rep(p, n)) + ": this is a different one, local, that hides it while the function lasts."
+"La variable local <code>" + n + "</code> cambia: valía "⟹"The local variable <code>" + n + "</code> changes: it was "
+"La clase <code>" + c + "</code> tiene el atributo de clase <code>"⟹"The class <code>" + c + "</code> has the class attribute <code>"
+". Es uno solo para toda la clase: lo comparten todos sus objetos."⟹". There is only one for the whole class: all its objects share it."
+"El atributo de clase <code>" + c + "." + a + "</code> cambia: valía "⟹"The class attribute <code>" + c + "." + a + "</code> changes: it was "
+". Hay uno solo, compartido por todos los objetos de <code>"⟹". There is only one, shared by all the objects of <code>"
+"<code>assert</code> comprueba <code>"⟹"<code>assert</code> checks <code>"
+"</code>: se cumple, así que el programa sigue como si nada."⟹"</code>: it holds, so the program just keeps going."
+"Se crea <code>" + lista + "</code>, un <code>bytearray</code> de " + L0 + " bytes, todos a 0. A diferencia de <code>bytes</code>, se puede modificar casilla a casilla."⟹"<code>" + lista + "</code> is created: a <code>bytearray</code> of " + L0 + " bytes, all set to 0. Unlike <code>bytes</code>, it can be changed one box at a time."
+"Se crea " + (cad ? "la cadena" : "la lista") + " <code>" + lista + "</code>, vacía: todavía no tiene " + (cad ? "caracteres." : "casillas.")⟹(cad ? "The string" : "The list") + " <code>" + lista + "</code> is created, empty: it has no " + (cad ? "characters yet." : "boxes yet.")
+"Se crea " + (cad ? "la cadena" : "la lista") + " <code>" + lista + "</code> con " + L0 + (cad ? " caracteres" : " casillas") + ", numerados de 0 a " + (L0 - 1) + "."⟹(cad ? "The string" : "The list") + " <code>" + lista + "</code> is created with " + L0 + (L0 === 1 ? (cad ? " character" : " box") : (cad ? " characters" : " boxes")) + (L0 === 1 ? ", number 0." : ", numbered from 0 to " + (L0 - 1) + ".")
+"Se crea el diccionario <code>" + C.diccionario + "</code>" + (Object.keys(b).length ? " con " + Object.keys(b).length + " parejas clave → valor." : ", vacío.")⟹"The dictionary <code>" + C.diccionario + "</code> is created" + (Object.keys(b).length ? " with " + Object.keys(b).length + " key → value " + (Object.keys(b).length === 1 ? "pair." : "pairs.") : ", empty.")
+"La clave <code>"⟹"The key <code>"
+"</code> no estaba: se añade al diccionario con el valor "⟹"</code> was not there: it is added to the dictionary with the value "
+"</code> ya estaba: su valor pasa de " + esc(fmtVal(a[cambiada])) + " a "⟹"</code> was already there: its value goes from " + esc(fmtVal(a[cambiada])) + " to "
+"La comprensión toma <code>"⟹"The comprehension takes <code>"
+". No cumple <code>" + esc(c.cond) + "</code>, así que no se añade nada."⟹". It does not meet <code>" + esc(c.cond) + "</code>, so nothing is added."
+", cumple <code>"⟹", meets <code>"
+", calcula <code>"⟹", works out <code>"
+" y lo añade: "⟹" and adds it: "
+"Termina el bloque <code>with</code>: Python <b>cierra el fichero</b> automáticamente, aunque nadie escriba <code>close()</code>."⟹"The <code>with</code> block ends: Python <b>closes the file</b> automatically, even though nobody wrote <code>close()</code>."
+" Al cerrarlo, lo que esperaba en el búfer se escribe de verdad en el disco."⟹" On closing, what was waiting in the buffer is really written to the disk."
+"Se abre el fichero <code>" + esc(m[2]) + "</code> " + (MODOS[m[4] || "r"] || "en modo '" + m[4] + "'") + ". La variable <code>"⟹"The file <code>" + esc(m[2]) + "</code> is opened " + (MODOS[m[4] || "r"] || "in mode '" + m[4] + "'") + ". The variable <code>"
+"</code> es el objeto fichero: por ella se lee o se escribe."⟹"</code> is the file object: reading and writing go through it."
+" En el disco aparece el fichero, de momento vacío."⟹" The file appears on the disk, empty for now."
+"Se escribe <code>" + esc(arg) + "</code> en el fichero."⟹"<code>" + esc(arg) + "</code> is written to the file."
+" Pero fíjate en el disco: todavía no aparece. Python lo guarda en un <b>búfer</b> y lo vuelca de golpe al cerrar el fichero."⟹" But look at the disk: it is not there yet. Python keeps it in a <b>buffer</b> and writes it all out at once when the file is closed."
+" Ya se ve en el disco."⟹" You can already see it on the disk."
+"Empieza un <code>match</code>: Python compara "⟹"A <code>match</code> begins: Python compares "
+"</code>, que vale " + esc(rep(p, sujeto))⟹"</code>, which is " + esc(rep(p, sujeto))
+", con cada <code>case</code>, de arriba abajo, hasta que uno encaje."⟹", with each <code>case</code>, from top to bottom, until one matches."
+"El patrón <code>"⟹"The pattern <code>"
+"</code> no encaja: Python prueba el siguiente <code>case</code>."⟹"</code> does not match: Python tries the next <code>case</code>."
+"Ningún <code>case</code> anterior ha encajado: <code>case _</code> es el comodín, encaja siempre."⟹"No earlier <code>case</code> matched: <code>case _</code> is the wildcard, it always matches."
+"</code> encaja: se ejecuta este <code>case</code> y los demás ya no se miran."⟹"</code> matches: this <code>case</code> runs and the others are not looked at."
+" Además, el patrón captura "⟹" The pattern also captures "
+"<code>break</code> sale del bucle de golpe, sin esperar a que se acabe."⟹"<code>break</code> leaves the loop at once, without waiting for it to end."
+" Como el bucle termina por un <code>break</code>, su <code>else</code> <b>no</b> se ejecuta."⟹" Since the loop ends because of a <code>break</code>, its <code>else</code> does <b>not</b> run."
+"<code>continue</code> se salta el resto de esta vuelta y pasa directamente a la siguiente."⟹"<code>continue</code> skips the rest of this pass and goes straight to the next one."
+"Empieza un bloque <code>try</code>: Python intenta ejecutar lo que hay dentro. Si algo falla, saltará a su <code>except</code>."⟹"A <code>try</code> block begins: Python tries to run what is inside. If something fails, it will jump to its <code>except</code>."
+"Este <code>except</code> no encaja con el error: Python prueba el siguiente."⟹"This <code>except</code> does not match the error: Python tries the next one."
+return "Este <code>"⟹return "This <code>"
+"</code> encaja con el error: se ejecuta su bloque, el plan B."⟹"</code> matches the error: its block runs, plan B."
+" La excepción queda guardada en <code>"⟹" The exception is stored in <code>"
+"Se comprueba la condición del <code>while</code>: " + (r ? "es <b>True</b>, así que da otra vuelta." : "es <b>False</b>, así que sale del bucle.")⟹"The <code>while</code> condition is checked: " + (r ? "it is <b>True</b>, so the loop makes another pass." : "it is <b>False</b>, so the program leaves the loop.")
+"Se evalúa la condición del <code>" + kw + "</code>: es <b>True</b>, así que entra en esta rama."⟹"The <code>" + kw + "</code> condition is evaluated: it is <b>True</b>, so the program takes this branch."
+" Las ramas que quedan ya no se comprueban."⟹" The remaining branches are not checked."
+"Se evalúa la condición del <code>" + kw + "</code>: es <b>False</b>, así que pasa a comprobar la siguiente condición."⟹"The <code>" + kw + "</code> condition is evaluated: it is <b>False</b>, so the program goes on to check the next condition."
+"Se evalúa la condición del <code>" + kw + "</code>: es <b>False</b>, así que salta a la rama <code>else</code>."⟹"The <code>" + kw + "</code> condition is evaluated: it is <b>False</b>, so the program jumps to the <code>else</code> branch."
+"Se evalúa la condición del <code>" + kw + "</code>: es <b>False</b>, así que se salta el bloque."⟹"The <code>" + kw + "</code> condition is evaluated: it is <b>False</b>, so the block is skipped."
+"No quedan " + (deFichero ? "líneas por leer" : txt.includes("range") ? "posiciones por recorrer" : "elementos por recorrer") + ": el bucle <code>" + (txt.startsWith("while") ? "while" : "for") + "</code> termina."⟹"There are no more " + (deFichero ? "lines to read" : txt.includes("range") ? "values in the range" : "items to go through") + ": the <code>" + (txt.startsWith("while") ? "while" : "for") + "</code> loop ends."
+" Ha terminado por sí solo, sin <code>break</code>, así que ahora se ejecuta su <code>else</code>."⟹" It ended on its own, with no <code>break</code>, so now its <code>else</code> runs."
+"Vuelta " + p.vuelta + ": Python lee la siguiente línea del fichero y la guarda en <code>"⟹"Pass " + p.vuelta + ": Python reads the next line of the file and stores it in <code>"
+" Fíjate en el <code>\\n</code> del final: cada línea llega con su salto de línea."⟹" Notice the <code>\\n</code> at the end: each line comes with its line break."
+"Vuelta " + p.vuelta + ": <code>" + C.puntero + "</code> pasa a valer "⟹"Pass " + p.vuelta + ": <code>" + C.puntero + "</code> becomes "
+" Es la siguiente posición que se va a consultar."⟹" It is the next position to be looked up."
+"Vuelta " + p.vuelta + ": <code>" + C.puntero + "</code> toma el siguiente valor, "⟹"Pass " + p.vuelta + ": <code>" + C.puntero + "</code> takes the next value, "
+", que es la siguiente clave del diccionario."⟹", which is the next key in the dictionary."
+"Vuelta " + p.vuelta + ": Python toma el siguiente elemento, el de la posición " + p.foco + ", y lo guarda en <code>"⟹"Pass " + p.vuelta + ": Python takes the next item, the one at position " + p.foco + ", and stores it in <code>"
+"El generador llega al <code>yield</code>: va a entregar <code>"⟹"The generator reaches the <code>yield</code>: it is about to hand over <code>"
+", que ahora vale "⟹", which is now "
+/^(función|lambda)/⟹/^(function|lambda)/
+"Se devuelve <code>" + devFun + "</code> sin paréntesis: no se llama a la función, se entrega <b>la función misma</b>, que se lleva lo que recuerda."⟹"<code>" + devFun + "</code> is returned without parentheses: the function is not called; what is handed over is <b>the function itself</b>, along with what it remembers."
+"Se calcula el valor de <code>" + esc(txt.slice(7)) + "</code>. En el paso siguiente, la función lo devuelve a quien la llamó."⟹"The value of <code>" + esc(txt.slice(7)) + "</code> is worked out. In the next step, the function returns it to whatever called it."
+"</code> es la forma corta de <code>"⟹"</code> is short for <code>"
+"</code>: <code>" + aum[1] + "</code> valía "⟹"</code>: <code>" + aum[1] + "</code> was "
+")</code> saca la casilla " + i + " de <code>" + lista + "</code>, que valía " + esc(pyVal(lb0[i])) + ", y además la <b>devuelve</b>" + (quien ? ": se guarda en <code>"⟹")</code> takes box " + i + " out of <code>" + lista + "</code>, which held " + esc(pyVal(lb0[i])) + ", and also <b>returns</b> it" + (quien ? ": it is stored in <code>"
+"<code>writerow</code> convierte la lista en una línea de texto, con las columnas separadas por comas, y la escribe en el fichero"⟹"<code>writerow</code> turns the list into a line of text, with the columns separated by commas, and writes it to the file"
+". De momento espera en el búfer: llegará al disco al cerrar el fichero."⟹". For now it waits in the buffer: it will reach the disk when the file is closed."
+"<code>pass</code> no hace nada. Está porque Python no admite un bloque vacío: ocupa el hueco."⟹"<code>pass</code> does nothing. It is there because Python does not allow an empty block: it fills the gap."
+"<code>input()</code> escribe " + (msj ? "el mensaje y " : "") + "espera a que teclees algo. Aquí el visualizador teclea por ti: <code>"⟹"<code>input()</code> " + (msj ? "prints the message and " : "") + "waits for you to type something. Here the viewer types for you: <code>"
+"<code>input()</code> siempre devuelve <b>texto</b>"⟹"<code>input()</code> always returns <b>text</b>"
+", así que <code>" + conv + "()</code> lo convierte en el número " + esc(rep(p, n)) + ", que se guarda en <code>"⟹", so <code>" + conv + "()</code> turns it into the number " + esc(rep(p, n)) + ", which is stored in <code>"
+": <code>" + n + "</code> vale "⟹": <code>" + n + "</code> is "
+", que parece un número pero es una cadena."⟹", which looks like a number but is a string."
+"Se muestra en pantalla: <code>"⟹"Shown on the screen: <code>"
+" ¡Ojo! También cambia <code>" + callados[0] + "</code>, y la línea ni la nombra: <code>" + callados[0] + "</code> y <code>" + n + "</code> son <b>la misma lista</b> con dos etiquetas."⟹" Watch out! <code>" + callados[0] + "</code> changes too, and the line does not even mention it: <code>" + callados[0] + "</code> and <code>" + n + "</code> are <b>the same list</b> with two labels."
+" La función puede cambiar esta variable global porque la ha declarado con <code>global</code>."⟹" The function can change this global variable because it declared it with <code>global</code>."
+" Para ello se consulta la casilla " + p.foco + " de la lista, que vale "⟹" To do so, box " + p.foco + " of the list is looked up, which holds "
+" También cambia <code>" + cambios.slice(1).join("</code>, <code>") + "</code>."⟹" <code>" + cambios.slice(1).join("</code>, <code>") + "</code> " + (cambios.length > 2 ? "change" : "changes") + " too."
+"Se crea la variable <code>" + n + "</code>, pero no se fabrica ningún objeto: <code>" + n + "</code> es otra etiqueta pegada al objeto " + esc(rep(p, n)) + ", el mismo que "⟹"The variable <code>" + n + "</code> is created, but no object is made: <code>" + n + "</code> is another label stuck on the object " + esc(rep(p, n)) + ", the same one as "
+"Empieza el <code>for</code>: <code>" + forVar + "</code> toma su primer valor, "⟹"The <code>for</code> begins: <code>" + forVar + "</code> takes its first value, "
+"Siguiente vuelta del <code>for</code>: <code>" + forVar + "</code> pasa a valer "⟹"Next pass of the <code>for</code>: <code>" + forVar + "</code> becomes "
+"</code> cambia: valía "⟹"</code> changes: it was "
+"Se crea la variable <code>" + n + "</code> y vale "⟹"The variable <code>" + n + "</code> is created, with the value "
+"La casilla " + i + " de <code>"⟹"Box " + i + " of <code>"
+" En un <code>bytearray</code> cada casilla es un byte, un número de 0 a 255."⟹" In a <code>bytearray</code> each box is a byte, a number from 0 to 255."
+"Se añade " + esc(pyVal(la[la.length - 1])) + " al final de <code>" + lista + "</code>: ahora tiene " + la.length + (la.length === 1 ? " casilla." : " casillas.")⟹esc(pyVal(la[la.length - 1])) + " is added at the end of <code>" + lista + "</code>: now it has " + la.length + (la.length === 1 ? " box." : " boxes.")
+"Se inserta " + esc(pyVal(la[i])) + " en la posición " + i + " de <code>" + lista + "</code>: las casillas de detrás se corren un sitio a la derecha."⟹esc(pyVal(la[i])) + " is inserted at position " + i + " of <code>" + lista + "</code>: the boxes after it move one place to the right."
+"Se quita la casilla " + i + " de <code>" + lista + "</code>, que valía " + esc(pyVal(lb[i])) + ": las de detrás se corren un sitio a la izquierda y la lista queda con " + la.length + (la.length === 1 ? " casilla." : " casillas.")⟹"Box " + i + " of <code>" + lista + "</code>, which held " + esc(pyVal(lb[i])) + ", is removed: the ones after it move one place to the left and the list is left with " + la.length + (la.length === 1 ? " box." : " boxes.")
+"El <code>for</code> no tiene más elementos que recorrer: termina, y el programa sigue por la primera línea de después del bucle."⟹"The <code>for</code> has no more items to go through: it ends, and the program goes on with the first line after the loop."
+"Se fija la semilla de los números al azar: a partir de aquí, la secuencia que salga será siempre la misma."⟹"The seed of the random numbers is set: from here on, the sequence will always be the same."
+"listo" : "línea " + p.linea⟹"ready" : "line " + p.linea
+Todavía no existe.⟹It does not exist yet.
+"   (fila " + fi + ", columna " + co + ")"⟹"   (row " + fi + ", column " + co + ")"
+"Se consulta " + lista⟹"Looking up " + lista
+<span class="k">clase</span>⟹<span class="k">class</span>
+Todavía no hay clases.⟹No classes yet.
+Aún no hay variables.⟹No variables yet.
+{ } vacío⟹{ } empty
+<tr><th>clave</th><th>valor</th></tr>⟹<tr><th>key</th><th>value</th></tr>
+<span>Marco</span>⟹<span>Frame</span>
+sin variables locales⟹no local variables
+" se interrumpe: no devuelve nada, el error sale hacia fuera</div>"⟹" is cut short: it returns nothing, the error goes out to the caller</div>"
+" entrega <b>"⟹" hands over <b>"
+"</b> y se queda en pausa</div>"⟹"</b> and pauses</div>"
+■ el generador ⟹■ the generator 
+" se ha agotado</div>"⟹" has run out</div>"
+" termina: el objeto está listo</div>"⟹" finishes: the object is ready</div>"
+" devuelve <b>"⟹" returns <b>"
+acento">Condición<⟹acento">Condition<
+"¿True o False?"⟹"True or False?"
+acento">Comprensión<⟹acento">Comprehension<
+lista en construcción⟹list being built
+" · binario"⟹" · binary"
+(vacío)⟹(empty)
+Todavía no hay ficheros.⟹No files yet.
+⚠ Excepción⟹⚠ Exception
+"¿Funciona esta línea?"⟹"Does this line work?"
+(nada todavía)⟹(nothing yet)
+(porLinea ? "Línea" : C.fila_en === "comprobacion" ? "Comprobación" : "Vuelta")⟹(porLinea ? "Line" : C.fila_en === "comprobacion" ? "Check" : "Pass")
+(c === "Sí" ? "si"⟹(c === "Yes" ? "si"
+"<b>Predice antes de mirar.</b> ¿Qué valor saldrá donde ves «?»? Piénsalo y pulsa «Revelar»."⟹"<b>Predict before you look.</b> What value will appear where you see “?”? Think about it and press “Reveal”."
+"Revelar" : "Paso ▶"⟹"Reveal" : "Step ▶"
+<span>Programa</span>⟹<span>Program</span>
+Cargando el visualizador…⟹Loading the viewer…
+"No se ha podido cargar el visualizador ("⟹"The viewer could not be loaded ("
+textContent = "Reproducir"⟹textContent = "Play"
+textContent = "Pausa"⟹textContent = "Pause"
+"Ejecutando…"⟹"Running…"
+"Salir de la proyección" : "Proyectar"⟹"Exit full screen" : "Present"
+"Se ejecuta la línea " + p.linea + "."⟹"Line " + p.linea + " runs."
+→ paso · ← atrás · P reproducir · Inicio reiniciar · Esc salir⟹→ step · ← back · P play · Home restart · Esc exit
+# lo propio de Sage
+"la biblioteca de enteros y fracciones de tamaño ilimitado"⟹"the library for integers and fractions of unlimited size"
+"la biblioteca de decimales con la precisión que se pida"⟹"the library for decimals with as much precision as you ask for"
+"el programa de teoría de números (factorizar, primos, raíces de polinomios…)"⟹"the number theory program (factoring, primes, roots of polynomials…)"
+"el programa de cálculo simbólico (integrales, límites, ecuaciones…)"⟹"the symbolic math program (integrals, limits, equations…)"
+"la biblioteca de expresiones simbólicas de Sage (sumar, expandir, sustituir…)"⟹"Sage's library for symbolic expressions (adding, expanding, substituting…)"
+"la biblioteca de gráficos de Python, que dibuja la imagen"⟹"Python's plotting library, which draws the picture"
+"un programa de trazado de rayos, que hace la foto de un gráfico 3D"⟹"a ray tracing program, which takes the photo of a 3D plot"
+"la biblioteca científica de GNU, que integra con números (Gauss-Kronrod)"⟹"the GNU Scientific Library, which integrates with numbers (Gauss–Kronrod)"
+"la biblioteca de cálculo simbólico de Python, a la que Sage pregunta cuando Maxima no puede"⟹"Python's symbolic math library, which Sage asks when Maxima can't do it"
+"la biblioteca científica de Python, que busca raíces con números (método de Brent)"⟹"Python's scientific library, which looks for roots with numbers (Brent's method)"
+"la biblioteca de teoría de números rápida, que guarda y opera las matrices de enteros y fracciones"⟹"the fast number theory library, which stores and works with matrices of integers and fractions"
+"la biblioteca de álgebra lineal exacta, que multiplica las matrices de GF(p), calcula sus determinantes y el polinomio característico de las de enteros"⟹"the exact linear algebra library, which multiplies matrices over GF(p), and computes their determinants and the characteristic polynomial of integer matrices"
+"la biblioteca de teoría de números de Victor Shoup, que factoriza los polinomios de enteros"⟹"Victor Shoup's number theory library, which factors polynomials with integer coefficients"
+"la biblioteca de intervalos, hecha sobre MPFR: redondea cada extremo hacia fuera, para que el valor exacto quede siempre dentro"⟹"the interval library, built on MPFR: it rounds each endpoint outward, so that the exact value is always inside"
+"la aritmética de bolas de FLINT (antes una biblioteca aparte, Arb): lleva junto a cada número una cota de su error"⟹"FLINT's ball arithmetic (Arb, which used to be a separate library): next to each number it keeps a bound on its error"
+"otro programa de cálculo simbólico, al que Sage pregunta si está instalado"⟹"another symbolic math program, which Sage asks if it is installed"
+"el programa de teoría de grupos (órdenes, subgrupos, si un grupo es resoluble…)"⟹"the group theory program (orders, subgroups, whether a group is solvable…)"
+"el programa de álgebra conmutativa: polinomios de varias variables, ideales y bases de Gröbner"⟹"the commutative algebra program: polynomials in several variables, ideals and Gröbner bases"
+"el cuerpo de " + m[1] + " elementos"⟹"the field with " + m[1] + " elements"
+"los complejos con " + c[1]⟹"the complex numbers with " + c[1]
+" bits de precisión"⟹" bits of precision"
+"los restos módulo "⟹"the remainders modulo "
+"los reales con "⟹"the real numbers with "
+"los intervalos de reales con "⟹"the real intervals with "
+"las bolas de reales con "⟹"the real balls with "
+", un subespacio de los vectores de " + m[2] + " componentes en "⟹", a subspace of the vectors with " + m[2] + " components in "
+", los vectores de " + m[2] + " componentes en "⟹", the vectors with " + m[2] + " components in "
+(, dispersa)?⟹(, sparse)?
+", las matrices " + (m[4] ? "dispersas " : "") + "de " + m[1] + "×" + m[2] + " con entradas en "⟹", the " + (m[4] ? "sparse " : "") + m[1] + "×" + m[2] + " matrices with entries in "
+" (Sage solo guarda las casillas que no son 0)"⟹" (Sage only stores the entries that are not 0)"
+", los polinomios en " + m[2] + " con coeficientes en "⟹", the polynomials in " + m[2] + " with coefficients in "
+{ espacio: "un espacio vectorial entero", subespacio: "un subespacio vectorial: Sage guarda su dimensión y una base"⟹{ space: "a whole vector space", subspace: "a vector subspace: Sage stores its dimension and a basis"
+anillo: "un anillo: un padre, con su suma y su producto, del que salen elementos como R(3)"⟹ring: "a ring: a parent, with its own addition and multiplication, that makes elements like R(3)"
+ZZ: "los enteros", QQ: "los racionales", RR: "los reales con 53 bits de precisión", CC: "los complejos con 53 bits de precisión", SR: "el anillo simbólico"⟹ZZ: "the integers", QQ: "the rational numbers", RR: "the real numbers with 53 bits of precision", CC: "the complex numbers with 53 bits of precision", SR: "the symbolic ring"
+"los números algebraicos: raíces de polinomios con coeficientes racionales, guardadas de forma exacta"⟹"the algebraic numbers: roots of polynomials with rational coefficients, stored exactly"
+"los números algebraicos reales: raíces reales de polinomios con coeficientes racionales, guardadas de forma exacta"⟹"the real algebraic numbers: real roots of polynomials with rational coefficients, stored exactly"
+"los decimales de doble precisión del procesador, como los float de Python"⟹"the processor's double-precision decimals, like Python's floats"
+"los complejos de doble precisión del procesador"⟹"the processor's double-precision complex numbers"
+"los intervalos de reales, con 53 bits en cada extremo"⟹"the real intervals, with 53 bits at each endpoint"
+"las bolas de reales: un centro con 53 bits y un radio que acota el error"⟹"the real balls: a center with 53 bits and a radius that bounds the error"
+"las bolas de complejos, con 53 bits"⟹"the complex balls, with 53 bits"
+"la interfaz de Sage con GAP: el objeto vive dentro de GAP, y Sage guarda solo una referencia"⟹"Sage's interface to GAP: the object lives inside GAP, and Sage only keeps a reference"
+"la interfaz de Sage con Maxima: el objeto es una variable dentro del proceso de Maxima"⟹"Sage's interface to Maxima: the object is a variable inside the Maxima process"
+"la interfaz de Sage con Singular: el objeto es una variable dentro del proceso de Singular"⟹"Sage's interface to Singular: the object is a variable inside the Singular process"
+"un grafo de Sage: no tiene padre, y la etiqueta es su clase"⟹"a Sage graph: it has no parent, and the label is its class"
+"un objeto de PARI: no tiene padre de Sage, y la etiqueta es su clase"⟹"a PARI object: it has no Sage parent, and the label is its class"
+"No se ha podido cargar SageMathCell"⟹"SageMathCell could not be loaded"
+font-size:14px;color:#333;background:#F4F4F4">Sage completo en <a⟹font-size:14px;color:#333;background:#F4F4F4">Full Sage, on <a
+SageMathCell</a>, el servidor público de Sage: '⟹SageMathCell</a>, Sage\'s public server: '
+"el programa se envía allí y vuelve la respuesta. Puedes cambiarlo y pulsar «Ejecutar en Sage». Ten en cuenta que ahí solo se ve el valor de la <b>última</b> línea, no el de cada una.</p>"⟹"the program is sent there and the answer comes back. You can change it and press “Run in Sage”. Keep in mind that there you only see the value of the <b>last</b> line, not of every line.</p>"
+Conectando con SageMathCell…⟹Connecting to SageMathCell…
+evalButtonText: "Ejecutar en Sage"⟹evalButtonText: "Run in Sage"
+No se ha podido conectar con SageMathCell. Comprueba la conexión, o abre <a⟹Could not connect to SageMathCell. Check your connection, or open <a
+sagecell.sagemath.org</a> y pega allí el programa.⟹sagecell.sagemath.org</a> and paste the program there.
+<p class="tz-micro">Consola de Sage</p>⟹<p class="tz-micro">Sage console</p>
+title="Ejecuta este mismo programa con Sage completo (SageMathCell)">Sage real<⟹title="Runs this same program with full Sage (SageMathCell)">Real Sage<
+"Enteros, fracciones y decimales"⟹"Integers, fractions and decimals"
+"Un len() de Python entre números de Sage"⟹"A Python len() among Sage numbers"
+"Factorizar y buscar primos"⟹"Factoring and looking for primes"
+"La suma de 1/k, exacta"⟹"The sum of 1/k, exact"
+"Una función con fracciones", codigo: "def media(a, b):\n    return (a + b) / 2\n\nm = media(3, 4)\nd = media(0.5, 1)\nm\nd"⟹"A function with fractions", codigo: "def average(a, b):\n    return (a + b) / 2\n\nm = average(3, 4)\nd = average(0.5, 1)\nm\nd"
+"Algo que el laboratorio aún no sabe"⟹"Something the lab can't do yet"
+Escribe un programa o elige un ejemplo, pulsa «Ejecutar y ver» y recórrelo paso a paso. Se ejecuta aquí mismo, en tu navegador, con un Sage pequeño (enteros, fracciones y decimales): tu código no sale de tu ordenador. Para todo lo demás, pulsa «Sage real».⟹Write a program or pick an example, press “Run and watch” and go through it step by step. It runs right here, in your browser, with a small Sage (integers, fractions and decimals): your code never leaves your computer. For everything else, press “Real Sage”.
+aria-label="Tu programa en Sage"⟹aria-label="Your program in Sage"
+lab-real" aria-expanded="false">Sage real<⟹lab-real" aria-expanded="false">Real Sage<
+real.textContent = "Sage real"⟹real.textContent = "Real Sage"
+real.textContent = "Cerrar Sage real"⟹real.textContent = "Close real Sage"
+"Preparando Python y el mini-Sage en tu navegador. La primera vez tarda unos segundos…"⟹"Getting Python and the mini-Sage ready in your browser. The first time, it takes a few seconds…"
+"Este programa todavía no se puede visualizar en el laboratorio. Pruébalo con «Sage real» y, si puedes, pásaselo a tu profesor."⟹"The lab can't show this program yet. Try it with “Real Sage” and, if you can, pass it on to your teacher."
+C.titulo || "En Sage real"⟹C.titulo || "In real Sage"
+C.etiqueta || "Sage real"⟹C.etiqueta || "real Sage"
+aria-expanded="false">Ejecutar en Sage real<⟹aria-expanded="false">Run in real Sage<
+boton.textContent = "Ejecutar en Sage real"⟹boton.textContent = "Run in real Sage"
+boton.textContent = "Cerrar Sage real"⟹boton.textContent = "Close real Sage"
+"</code> y resulta <b>False</b>: lanza <code>"⟹"</code>, and it turns out to be <b>False</b>: it raises <code>"
+" Nadie atiende el error: el programa se detiene aquí y Sage escribe el <b>traceback</b> en la consola."⟹" Nothing handles the error: the program stops here and Sage prints the <b>traceback</b> in the console."
+" Ya no quedan elementos: <code>" + quien + "</code> termina y el resultado se guarda en <code>"⟹" There are no items left: <code>" + quien + "</code> finishes and the result is stored in <code>"
+" Su marco desaparece y el resultado se guarda en <code>"⟹" Its frame disappears and the result is stored in <code>"
+? ", que es " + ESPACIOS[tp]⟹? ", which is " + ESPACIOS[tp]
+completo ? ", en <code>"⟹completo ? ", in <code>"
+", las funciones simbólicas que dan una expresión de SR"⟹", the symbolic functions that give an expression in SR"
+? ", un <code>" + esc(tp) + "</code> de Python, no de Sage"⟹? ", a Python <code>" + esc(tp) + "</code>, not a Sage one"
+return "Esta línea no guarda nada en ninguna variable, pero escribe " + nuevas.length + " líneas: están abajo, en la consola de Sage."⟹return "This line doesn't store anything in a variable, but it prints " + nuevas.length + " lines: they are below, in the Sage console."
+"Esta línea no guarda nada en ninguna variable. Su valor es un gráfico, y la consola, como un cuaderno de Sage, no escribe su nombre: lo <b>dibuja</b>."⟹"This line doesn't store anything in a variable. Its value is a plot, and the console, like a Sage notebook, doesn't print its name: it <b>draws</b> it."
+"Esta línea no guarda nada en ninguna variable. Como en la consola de Sage, se escribe su valor: <code>"⟹"This line doesn't store anything in a variable. As in the Sage console, its value is printed: <code>"
+"   (fila " + fi + ")"⟹"   (row " + fi + ")"
+"Padre: " + completo : "Tipo de Python: " + tp⟹"Parent: " + completo : "Python type: " + tp
+El preparador de Sage la reescribe así⟹The Sage preparser rewrites it like this
+Quién hace el cálculo<⟹Who does the calculation<
+alt="El gráfico que dibuja Sage"⟹alt="The plot that Sage draws"

@@ -1,0 +1,39 @@
+# herramientas/laboratorio.py · una frase por línea: español⟹inglés
+"Esto el laboratorio todavía no lo sabe hacer: aquí solo hay un Sage pequeño, con enteros, "⟹"The lab can't do this yet: here there is only a small Sage, with integers, "
+"fracciones y decimales. Pulsa «Sage real» y pruébalo con Sage completo."⟹"fractions and decimals. Press “Real Sage” and try it with full Sage."
+"NoEnElLaboratorio": AVISO⟹"NotInTheLab": AVISO
+(?:Error|Exception|Laboratorio)⟹(?:Error|Exception|InTheLab)
+Has dividido entre cero. Mira en la memoria qué vale el divisor justo en ese paso.⟹You divided by zero. Look in the memory at the value the divisor has at that very step.
+"Usas un nombre que Sage no conoce. ¿Está escrito igual que cuando lo creaste, con las mismas "⟹"You are using a name Sage doesn't know. Is it spelled just as when you created it, with the same "
+"mayúsculas? ¿Lo usas antes de darle valor?"⟹"capital letters? Are you using it before giving it a value?"
+"Pides una posición que no existe. En una lista de n elementos, las posiciones van de 0 a n − 1, "⟹"You are asking for a position that doesn't exist. In a list of n items, the positions go from 0 to n − 1, "
+"como en Python."⟹"as in Python."
+Esa clave no está en el diccionario.⟹That key is not in the dictionary.
+"Mezclas cosas que no casan, o una conversión que Sage no puede hacer. Mira en la memoria el "⟹"You are mixing things that don't go together, or asking for a conversion Sage can't do. Look in the memory at the "
+"valor y el padre de cada variable de esa línea."⟹"value and the parent of each variable on that line."
+El valor no tiene la forma esperada. ¿De dónde viene ese dato?⟹The value doesn't have the expected form. Where does it come from?
+Ese valor no tiene ese método. Comprueba el nombre y a qué padre pertenece el valor.⟹That value doesn't have that method. Check the name, and which parent the value belongs to.
+Esa operación no tiene sentido con ese número (por ejemplo, factorizar el 0).⟹That operation makes no sense with that number (factoring 0, for example).
+La función se llama a sí misma sin parar. ¿Falta el caso base, o la llamada no se acerca a él?⟹The function keeps calling itself and never stops. Is the base case missing, or does the call never get closer to it?
+falta «:» al final de la línea⟹“:” is missing at the end of the line
+después de esta línea falta un bloque con sangría⟹an indented block is missing after this line
+esta línea tiene una sangría que sobra⟹this line is indented and should not be
+la sangría no coincide con la de las líneas de arriba⟹the indentation does not match the lines above
+faltan las comillas de cierre⟹the closing quote is missing
+hay un paréntesis, corchete o llave que no se cierra⟹there is a parenthesis, bracket or brace that is never closed
+hay un paréntesis, corchete o llave que se cierra sin haberse abierto⟹there is a closing parenthesis, bracket or brace that was never opened
+¿falta una coma?⟹is a comma missing?
+para comparar se escribe «==», no «=»⟹to compare, write “==”, not “=”
+a la izquierda del «=» tiene que haber un nombre de variable⟹there has to be a variable name to the left of “=”
+hay algo que Sage no entiende⟹there is something Sage doesn't understand
+Escribe un programa antes de ejecutarlo.⟹Write a program before running it.
+Error en la línea {e.lineno}: {es}.⟹Error on line {e.lineno}: {es}.
+Sage no entiende la línea {e.lineno}.⟹Sage doesn't understand line {e.lineno}.
+(Python dice: ⟹(Python says: 
+"Tu programa", "etiqueta": "paso a paso"⟹"Your program", "etiqueta": "step by step"
+Avanza con «Paso ▶». Antes de cada paso, intenta predecir qué va a pasar… y a qué padre pertenece el resultado.⟹Move on with “Step ▶”. Before each step, try to predict what is going to happen… and which parent the result belongs to.
+"Tu programa no ejecuta nada todavía: solo tiene comentarios o definiciones. "⟹"Your program doesn't run anything yet: it only has comments or definitions. "
+"Añade una línea que haga algo, como 2^10 o un print()."⟹"Add a line that does something, such as 2^10 or a print()."
+"Este programa todavía no se puede visualizar en el laboratorio. "⟹"The lab can't show this program yet. "
+"Pruébalo con «Sage real» y, si puedes, pásaselo a tu profesor: "⟹"Try it with “Real Sage” and, if you can, pass it on to your teacher: "
+"así el laboratorio aprende a dibujarlo."⟹"that is how the lab learns to draw it."

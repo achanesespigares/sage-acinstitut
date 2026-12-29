@@ -1,0 +1,53 @@
+# lab/minisage.py · una frase por línea: español⟹inglés
+class NoEnElLaboratorio(Exception):⟹class NotInTheLab(Exception):
+NoEnElLaboratorio.__module__⟹NotInTheLab.__module__
+raise NoEnElLaboratorio(f"{que} todavía no está en el laboratorio. Pruébalo en Sage real "⟹raise NotInTheLab(f"{que} is not in the lab yet. Try it in real Sage "
+"(el botón «Sage real» de esta página)."⟹"(the “Real Sage” button on this page)."
+f"«{self._corto}^{n}» (los espacios vectoriales)"⟹f"“{self._corto}^{n}” (vector spaces)"
+f"«{self._corto}['{k}']» (los anillos de polinomios)"⟹f"“{self._corto}['{k}']” (polynomial rings)"
+f"«{self._corto}.{nombre}» (los métodos de los padres)"⟹f"“{self._corto}.{nombre}” (the methods of parents)"
+ZZ(valor, base) con un valor que no es un texto⟹ZZ(value, base) with a value that is not a string
+n() con otra precisión⟹n() with a different precision
+Elevar un entero a una fracción cuando la raíz no es exacta (es simbólica)⟹Raising an integer to a fraction when the root is not exact (it is symbolic)
+factor() con un algoritmo a elegir⟹factor() with an algorithm of your choice
+La raíz de un entero que no es un cuadrado (es un número simbólico)⟹The square root of an integer that is not a square (it is a symbolic number)
+El resto (%) de una fracción⟹The remainder (%) of a fraction
+Una potencia modular de una fracción⟹A modular power of a fraction
+Elevar una fracción a una fracción cuando la raíz no es exacta (es simbólica)⟹Raising a fraction to a fraction when the root is not exact (it is symbolic)
+round() con otro modo⟹round() with a different mode
+Un decimal con más de 15 cifras (Sage le da más precisión)⟹A decimal with more than 15 digits (Sage gives it more precision)
+Un decimal tan grande (o que no es un número)⟹A decimal this large (or one that is not a number)
+"Un decimal tan pequeño"⟹"A decimal this small"
+Dividir un decimal entre cero (Sage da ±infinity)⟹Dividing a decimal by zero (Sage gives ±infinity)
+El operador {op} con decimales⟹The operator {op} with decimals
+Una potencia modular de un decimal⟹A modular power of a decimal
+Elevar un decimal negativo a algo que no es entero (da un complejo)⟹Raising a negative decimal to something that is not an integer (it gives a complex number)
+La raíz de un decimal negativo (da un complejo)⟹The square root of a negative decimal (it gives a complex number)
+factor() con opciones⟹factor() with options
+factor() de algo que no es un entero⟹factor() of something that is not an integer
+is_prime() de algo que no es un entero⟹is_prime() of something that is not an integer
+next_prime() de algo que no es un entero⟹next_prime() of something that is not an integer
+previous_prime() de algo que no es un entero⟹previous_prime() of something that is not an integer
+divisors() de algo que no es un entero⟹divisors() of something that is not an integer
+"factorial() de algo que no es un entero"⟹"factorial() of something that is not an integer"
+gcd() de una lista⟹gcd() of a list
+gcd() de fracciones⟹gcd() of fractions
+inverse_mod() de algo que no es un entero⟹inverse_mod() of something that is not an integer
+inverse_mod() módulo algo que no es un entero⟹inverse_mod() modulo something that is not an integer
+power_mod() con fracciones⟹power_mod() with fractions
+power_mod() con un exponente que no es un entero⟹power_mod() with an exponent that is not an integer
+lcm() de una lista⟹lcm() of a list
+n() de algo que no es un número⟹n() of something that is not a number
+La raíz de una fracción (puede ser simbólica)⟹The square root of a fraction (it may be symbolic)
+floor() de algo que no es un número⟹floor() of something that is not a number
+ceil() de algo que no es un número⟹ceil() of something that is not a number
+srange() con fracciones o decimales⟹srange() with fractions or decimals
+Esta forma de […]⟹This form of […]
+[a..b] con fracciones o decimales⟹[a..b] with fractions or decimals
+"sum() simbólico"⟹"Symbolic sum()"
+sum() simbólico (con variable y límites)⟹Symbolic sum() (with a variable and limits)
+round() con cifras decimales (da un número de Real Double Field)⟹round() with decimal places (it gives a Real Double Field number)
+round() de un número de Python (da un número de Real Double Field)⟹round() of a Python number (it gives a Real Double Field number)
+f"«{self._nombre}»"⟹f"“{self._nombre}”"
+: todavía no está en el laboratorio>⟹: not in the lab yet>
+x (la variable simbólica)⟹x (the symbolic variable)
