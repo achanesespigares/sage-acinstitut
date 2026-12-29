@@ -17,3 +17,16 @@ En inglés ya está bien donde se dice.
 ## Capítulo 3 · Variables simbólicas y expresiones
 
 - **Apartado 2.** «En el capítulo 1, `sqrt(2)` y `pi` no se convertían en decimales»: `sqrt(2)` no sale en el capítulo 1. (En inglés, solo `pi`).
+
+## Capítulo 7 · Derivadas
+
+- **Ejercicio 4.** Se titula «Cadena» y la respuesta dice (bien) que se usa la regla del producto: `exp(x)*cos(x)`. (En inglés, el título se cambia por *Which rule?*).
+
+## Capítulo 9 · Series, Taylor y sumas
+
+- **Apartado 1.** «Cada suma parcial es 2 − 1/2^k: le falta siempre la mitad del último término para llegar a 2». Le falta justo el último término (1/2^k), como dice bien el Punto de partida. (En inglés, corregido).
+- **Apartado 3, texto y visualizador.** `0.841468253968254` y `0.841470984807897` coinciden en cuatro cifras decimales, no en cinco (la quinta es 6 en uno y 7 en el otro). (En inglés, corregido).
+
+## Capítulo 10 · Ecuaciones y sistemas
+
+- **Conexiones.** «Un bucle `for` con un `if` dentro, como los del capítulo 2»: en el capítulo 2 no hay ni bucles ni `if`. El primer `for` sale en el capítulo 6 y el `if`, en el 4. (En inglés, corregido).

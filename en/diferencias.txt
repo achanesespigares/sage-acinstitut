@@ -5,3 +5,7 @@
 02-preparser.md | cifras | Corregido un error del original: con 3^2^2, las dos formas de agrupar dan 81. En inglés, 2^3^2 (512 o 64).
 02-preparser.md | texto | Corregido un error del original: en 7r^2 el 2 no es crudo; da un int porque Sage deja la potencia a Python cuando la base es de Python.
 02-preparser.md | texto | sqrt(2) no sale en el capítulo 1: se cita como otro ejemplo (también en el capítulo 3).
+07-derivatives.md | texto | La curvatura, con los nombres del inglés (concave up, concave down); se avisa de que en el material en español de AC Institut «convexa» es ∩ y «cóncava», ∪.
+08-integrals.md | texto | «La regla de Barrow» → «the fundamental theorem of calculus»: en inglés no se llama Barrow.
+09-series.md | texto | Corregidos dos errores del original: a la suma geométrica le falta el último término, no su mitad; el polinomio y el seno coinciden en cuatro cifras, no en cinco.
+10-equations.md | cifras | Corregido un error del original: los bucles salen en el capítulo 6 y el if en el 4, no en el 2.
