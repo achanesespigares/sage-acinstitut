@@ -30,3 +30,7 @@ En inglés ya está bien donde se dice.
 ## Capítulo 10 · Ecuaciones y sistemas
 
 - **Conexiones.** «Un bucle `for` con un `if` dentro, como los del capítulo 2»: en el capítulo 2 no hay ni bucles ni `if`. El primer `for` sale en el capítulo 6 y el `if`, en el 4. (En inglés, corregido).
+
+## Capítulo 12 · Vectores y matrices
+
+- **Conexiones.** «Las listas y el `for` del capítulo 2»: las listas, sí; el primer `for` sale en el capítulo 6. (En inglés, corregido).

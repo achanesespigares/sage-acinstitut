@@ -9,3 +9,5 @@
 08-integrals.md | texto | «La regla de Barrow» → «the fundamental theorem of calculus»: en inglés no se llama Barrow.
 09-series.md | texto | Corregidos dos errores del original: a la suma geométrica le falta el último término, no su mitad; el polinomio y el seno coinciden en cuatro cifras, no en cinco.
 10-equations.md | cifras | Corregido un error del original: los bucles salen en el capítulo 6 y el if en el 4, no en el 2.
+12-matrices.md | cifras | Corregido un error del original: el primer for sale en el capítulo 6, no en el 2.
+13-gauss.md | texto | «Rouché-Frobenius» → «Rouché–Capelli»: es el nombre del teorema en inglés.
