@@ -12,3 +12,4 @@
 12-matrices.md | cifras | Corregido un error del original: el primer for sale en el capítulo 6, no en el 2.
 13-gauss.md | texto | «Rouché-Frobenius» → «Rouché–Capelli»: es el nombre del teorema en inglés.
 18-polynomials.md | texto | «La regla de Ruffini» → «synthetic division», su nombre en inglés; se dice una vez que también se llama Ruffini’s rule.
+20-graphs.md | texto | Corregido un error del original: el polinomio característico del capítulo 16 lo calcula FLINT (matriz de QQ), no LinBox.

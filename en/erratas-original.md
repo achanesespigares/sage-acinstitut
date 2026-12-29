@@ -34,3 +34,8 @@ En inglés ya está bien donde se dice.
 ## Capítulo 12 · Vectores y matrices
 
 - **Conexiones.** «Las listas y el `for` del capítulo 2»: las listas, sí; el primer `for` sale en el capítulo 6. (En inglés, corregido).
+
+## Capítulo 20 · Grafos
+
+- **Apartado 4.** «`p = A.charpoly()` … Lo calcula LinBox, como en el capítulo 16»: en el capítulo 16 la matriz es de `QQ` y lo calcula FLINT (allí se dice bien). Aquí es de `ZZ`, y sí es LinBox. (En inglés, corregido).
+- **Ejercicio 6.** «El grafo es simétrico»: quiere decir que las aristas van en los dos sentidos. Dicho así se confunde con las simetrías del apartado 5. (En inglés, *edges work in both directions*).
