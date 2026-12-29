@@ -39,3 +39,12 @@ En inglés ya está bien donde se dice.
 
 - **Apartado 4.** «`p = A.charpoly()` … Lo calcula LinBox, como en el capítulo 16»: en el capítulo 16 la matriz es de `QQ` y lo calcula FLINT (allí se dice bien). Aquí es de `ZZ`, y sí es LinBox. (En inglés, corregido).
 - **Ejercicio 6.** «El grafo es simétrico»: quiere decir que las aristas van en los dos sentidos. Dicho así se confunde con las simetrías del apartado 5. (En inglés, *edges work in both directions*).
+
+## Capítulo 22 · Coerción
+
+- **La idea.** «Antes de sumar, multiplicar o comparar… Si no lo encuentra, da un `TypeError`»: al comparar no da error, da `False`, como dice bien el apartado 4. (En inglés, el error es solo al sumar o multiplicar).
+- **Ejercicio 7.** Se titula «Tres precisiones» y solo hay dos (200 y 30 bits). (En inglés, *Two precisions*).
+
+## Capítulo 23 · Exacto frente a aproximado
+
+- **Apartado 1, Predice.** «Las dos sumas se escriben igual»: una se escribe `1` y la otra `1.00000000000000`. (En inglés, *Both sums look like 1*).
