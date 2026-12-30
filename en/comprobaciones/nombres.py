@@ -29,11 +29,14 @@ def nombres(p):
     return {x for x in r if len(x) > 1}
 
 
+# mirados: dentro de una función no tapan nada (un parámetro y una variable local)
+VISTOS = {"27-exercise-maker.md": {"seed", "sign"}}
+
 mal = 0
 for q in sorted((RAIZ / "en" / "chapters").glob("[0-9]*.md")):
     es = next((RAIZ / "capitulos").glob(q.name[:3] + "*.md"))
     a, b = nombres(es), nombres(q)
-    tapa = sorted((b & SERIE) - a)
+    tapa = sorted((b & SERIE) - a - VISTOS.get(q.name, set()))
     if tapa:
         mal += 1
         print(f"✗ {q.name}: {', '.join(tapa)}")

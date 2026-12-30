@@ -13,7 +13,7 @@ We're going to build a real encryption system: **RSA**, one of the systems that 
 
 - the message “HELLO CLASS” turns into the number `19047920503023317300051066640304707447943`;
 - whoever has the private key turns it back into “HELLO CLASS”;
-- and whoever doesn't have it, if the primes are small, gets it with `factor`.
+- and anyone who doesn't have it can still find it with `factor`, if the primes are small.
 
 Everything you need is already in the book:
 
@@ -25,7 +25,7 @@ Everything you need is already in the book:
 
 - You choose two primes, *p* and *q*, and multiply them: *n* = *p*·*q*. You also calculate φ = (*p* − 1)(*q* − 1).
 - You choose a number *e* coprime to φ, and its inverse modulo φ: *d*, with *e*·*d* ≡ 1 (mod φ).
-- The **public key** is (*n*, *e*), and you can give it to anyone. The **private key** is *d*, and you don't show it.
+- The **public key** is (*n*, *e*), and you can give it to anyone. The **private key** is *d*, and you keep it secret.
 - To **encrypt** a number *m* less than *n*: *c* = *m*^*e* mod *n*. Anyone can do it.
 - To **decrypt**: *m* = *c*^*d* mod *n*. Only the person with *d* can do it.
 - To get *d* you need φ, and for φ you need *p* and *q*. Anyone who only has *n* has to **factor it**. With large primes, nobody knows how to do it in time.
@@ -50,7 +50,7 @@ e*d % phi
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/26-rsa-1.json","config":{"titulo":"Making the keys","etiqueta":"n = p·q · φ · inverse_mod","idea":"n = 3233 and φ = 3120. Since gcd(17, 3120) = 1, 17 has an inverse modulo 3120: d = 2753. The check, 17·2753 mod 3120 = 1, says that d really is the inverse.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true}}
+{"archivo":"datos/trazas/26-rsa-1.json","config":{"titulo":"Making the keys","etiqueta":"n = p·q · φ · inverse_mod","idea":"n = 3233 and φ = 3120. Since gcd(17, 3120) = 1, 17 has an inverse modulo 3120: d = 2753. The check, 17·2753 mod 3120 = 1, confirms that d really is the inverse.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true}}
 ```
 
 - `n` is `3233` and `phi` is `3120`.
@@ -76,14 +76,14 @@ for m in [65, 7, 3000]:
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/26-rsa-2.json","config":{"titulo":"There and back","etiqueta":"power_mod · encrypt with e · decrypt with d","idea":"power_mod(m, e, n) calculates m^e mod n without calculating the whole of m^e. 65 turns into 2790, and 2790 raised to d is 65 again. The same goes for 7 and 3000.","columnas":["m","c"],"fila_en":"cada_linea","mostrar_tipos":true}}
+{"archivo":"datos/trazas/26-rsa-2.json","config":{"titulo":"There and back","etiqueta":"power_mod · encrypt with e · decrypt with d","idea":"power_mod(m, e, n) calculates m^e mod n without ever calculating m^e itself. 65 turns into 2790, and 2790 raised to d is 65 again. The same goes for 7 and 3000.","columnas":["m","c"],"fila_en":"cada_linea","mostrar_tipos":true}}
 ```
 
 - 65 is encrypted as `2790`, and 2790 is decrypted as `65`.
 - 7 is encrypted as `2369`, and 3000 as `1780`. Both come back.
 - The encrypted number looks nothing like the original: 7 turns into 2369, much larger, and 3000 into 1780, smaller.
 
-`power_mod` doesn't calculate the whole of 65¹⁷, which has 31 digits, or 2790²⁷⁵³, which would have almost 9500. It squares and reduces modulo *n* at each step, as in chapter 17.
+`power_mod`, the function from chapter 17, never calculates 65¹⁷ itself, which has 31 digits, or 2790²⁷⁵³, which would have almost 9500. It squares and reduces modulo *n* at each step.
 
 **Check:** a number greater than or equal to *n* doesn't come back. You'll see it in challenge 6.
 
@@ -146,18 +146,18 @@ power_mod(c, d, n)
 
 - `p` is `100000000000000000039` and `q` is `300000000000000000053`: the first primes after 10²⁰ and 3 · 10²⁰.
 - `n` has 41 digits. There is room for any message of up to 20 letters, which is 40 digits.
-- `e = 65537` is the one used in practice: it's prime, and 65537 = 2¹⁶ + 1, so raising to *e* takes 16 squarings and one multiplication.
+- `e = 65537` is the value used in practice: it's prime, and 65537 = 2¹⁶ + 1, so raising to *e* takes 16 squarings and one multiplication.
 - `m` is the number for “HELLO CLASS”, with the code from step 3.
 - `c` prints `19047920503023317300051066640304707447943`.
 - `power_mod(c, d, n)` prints `1815222225101322112929`, and `to_text` of that number is `'HELLO CLASS'`.
 
-**Check:** this program runs in the lab in the browser too, with 21-digit primes.
+**Check:** this program also runs in the lab in the browser, even with 21-digit primes.
 
 ## Step 5 · Why it works
 
 **Goal:** understand why raising to *e* and then to *d* gives back the number.
 
-Since *e*·*d* ≡ 1 (mod φ), there is a *k* with *e*·*d* = 1 + *k*·φ. And Euler's theorem, which generalizes the one by Fermat from chapter 17, says that if *m* is coprime to *n*, then *m*^φ ≡ 1 (mod *n*). So *m*^(*e*·*d*) = *m* · (*m*^φ)^*k* ≡ *m*.
+Since *e*·*d* ≡ 1 (mod φ), there is a *k* with *e*·*d* = 1 + *k*·φ. And Euler's theorem, which generalizes Fermat's little theorem from chapter 17, says that if *m* is coprime to *n*, then *m*^φ ≡ 1 (mod *n*). So *m*^(*e*·*d*) = *m* · (*m*^φ)^*k* ≡ *m*.
 
 ```{code-cell} sage
 p = 61
@@ -233,7 +233,7 @@ def decrypt(c, n, d):
     return power_mod(c, d, n)
 ```
 
-The functions `to_number` and `to_text` from step 3 go in the same way, each one with its examples. An example that expects an error is written with `Traceback (most recent call last):`, a line with `...` and the error, and the doctest checks that you get that error.
+The functions `to_number` and `to_text` from step 3 go in the file too, each one with its own examples. An example that expects an error is written with `Traceback (most recent call last):`, a line with `...` and the error, and the doctest checks that you get that error.
 
 With the file saved as `classroom_rsa.py`, `sage -t classroom_rsa.py` prints, among other lines:
 
@@ -249,7 +249,7 @@ All tests passed!
 :class: afondo
 ## In depth · Breaking the key
 
-**Goal:** read a message without having the private key, only the public one.
+**Goal:** read a message without the private key, using only the public one.
 
 We've intercepted an encrypted message, `250391786898`, and we know the public key: *n* = 999985999949 and *e* = 65537.
 
@@ -279,7 +279,7 @@ All of RSA's security lies in `factor`. These are the times PARI takes to factor
 |---|---|---|---|---|---|---|
 | Time | 0.003 s | 0.004 s | 0.03 s | 0.4 s | 4 s | 41 s |
 
-From 41 digits on, every 10 extra digits multiply the time by 10. A 2048-bit RSA key has 617 digits: at this rate, not even all the computers in the world working together would get there. And the key from step 4, with 41 digits, falls in three hundredths of a second: it was a toy key.
+From 41 digits on, every 10 extra digits multiply the time by 10. A 2048-bit RSA key has 617 digits: at this rate, not even all the computers in the world working together could do it. And the key from step 4, with 41 digits, falls in three hundredths of a second: it was a toy key.
 ::::
 
 :::{admonition} In the classroom
@@ -287,7 +287,7 @@ From 41 digits on, every 10 extra digits multiply the time by 10. A 2048-bit RSA
 An activity for groups of three, with the program from step 4 and primes that each group chooses:
 
 1. Person A makes their keys and posts (*n*, *e*) on the board.
-2. Person B writes a short message, encrypts it with A's public key and passes them only the encrypted number.
+2. Person B writes a short message, encrypts it with A's public key and gives A only the encrypted number.
 3. A decrypts it with their *d*.
 4. Person C, who has seen the board and the number, tries to break it with `factor`, as in the In depth section.
 
@@ -296,7 +296,7 @@ With 3-digit primes, C wins right away. With 30-digit primes, PARI still breaks 
 
 :::{admonition} The same idea in three languages
 :class: seealso
-RSA with what comes with each language (checked with Sage 10.8, Python 3.13 with SymPy 1.14 and Julia 1.13 with Primes.jl):
+RSA with what each language gives you (checked with Sage 10.8, Python 3.13 with SymPy 1.14 and Julia 1.13 with Primes.jl):
 
 | | Sage | Python | Julia |
 |---|---|---|---|
@@ -318,7 +318,7 @@ RSA with what comes with each language (checked with Sage 10.8, Python 3.13 with
 
 ## What is still missing
 
-For challenge 1 you have to do the calculations by hand, so it helps if the numbers are small and come out clean: *n* = 187, φ = 160, *d* = 23. The numbers in a good exercise don't come out that way by chance: you choose them backward, from the solution.
+For challenge 1 you have to do the calculations by hand, so it helps if the numbers are small and work out nicely: *n* = 187, φ = 160, *d* = 23. The numbers in a good exercise don't come out that way by chance: you choose them by working backward from the solution.
 
 Can you ask Sage to make exercises like that, with small values and clean solutions, and to check them as well? That is chapter 27, **An exercise maker with clean solutions**.
 

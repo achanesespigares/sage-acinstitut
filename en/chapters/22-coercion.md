@@ -33,7 +33,7 @@ Who decides which parent the two numbers are taken to? Why can ZZ go to QQ, but 
 
 ### 1 · Toward the larger parent
 
-ZZ is inside QQ, and QQ inside RR. When you mix them, Sage takes the element of the smaller parent to the larger one.
+ZZ is inside QQ, and QQ is inside RR. When you mix them, Sage takes the element of the smaller parent to the larger one.
 
 :::{tip} Predict
 `2 + 1/3` mixes ZZ and QQ. `1/3 + 0.5` mixes QQ and RR. Which parent does each sum end up in?
@@ -56,7 +56,7 @@ type(w)
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/22-coercion-1.json","config":{"titulo":"Toward the larger parent","etiqueta":"ZZ → QQ → RR","idea":"2 + 1/3 ends up in QQ, and 1/3 + 0.5, in RR: the number from the smaller parent is taken to the larger one. A Python int enters Sage as just another integer. A Python float, on the other hand, takes the result to Python.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true}}
+{"archivo":"datos/trazas/22-coercion-1.json","config":{"titulo":"Toward the larger parent","etiqueta":"ZZ → QQ → RR","idea":"2 + 1/3 ends up in QQ, and 1/3 + 0.5 ends up in RR: the number from the smaller parent is taken to the larger one. A Python int enters Sage as just another integer. A Python float, on the other hand, takes the result to Python.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true}}
 ```
 
 - `s = a + b` is `7/3`, and `parent(s)` prints `Rational Field`: the 2 was taken to QQ before adding.
@@ -95,7 +95,7 @@ GF(7)(3) + 1/2
 - `GF(7)(1/2)` prints `4`. It's a **conversion**: you ask for it by hand, and Sage does it because this fraction does make sense in GF(7).
 - `GF(7)(3) + 1/2` gives `TypeError: unsupported operand parent(s) for +: 'Finite Field of size 7' and 'Rational Field'`. To add, Sage uses only coercions, and there isn't one between these two parents.
 
-**Trap:** the fact that `GF(7)(1/2)` works doesn't mean that `GF(7)(3) + 1/2` will. You have to ask for a conversion; Sage looks for a coercion on its own, and uses only the ones that always work.
+**Trap:** just because `GF(7)(1/2)` works doesn't mean that `GF(7)(3) + 1/2` will. You have to ask for a conversion; Sage looks for a coercion on its own, and uses only the ones that always work.
 
 ### 3 · A new parent for both
 
@@ -115,14 +115,14 @@ coercion_model.explain(x, 1/2, operator.add)
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/22-coercion-3.json","config":{"titulo":"Building the common parent","etiqueta":"pushout · common_parent · explain","idea":"x is in ZZ[x], and 1/2 in QQ. Neither one contains the other, so Sage builds QQ[x]: it replaces ZZ with QQ in the construction of ZZ[x]. The same thing happens with a matrix of integers divided by 2. explain tells you, step by step, which arrows it used.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/22-coercion-3.json","config":{"titulo":"Building the common parent","etiqueta":"pushout · common_parent · explain","idea":"x is in ZZ[x], and 1/2 is in QQ. Neither one contains the other, so Sage builds QQ[x]: it replaces ZZ with QQ in the construction of ZZ[x]. The same thing happens with a matrix of integers divided by 2. explain tells you, step by step, which arrows it used.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `x = ZZ['x'].gen()` is the *x* of the polynomials with integer coefficients, and `parent(x)` prints `Univariate Polynomial Ring in x over Integer Ring`.
 - `p = x + 1/2` is `x + 1/2`, and `parent(p)` prints `Univariate Polynomial Ring in x over Rational Field`: a parent that neither of the two terms belonged to.
 - `coercion_model.common_parent(ZZ['x'], QQ)` prints the same QQ[x]. `coercion_model` is the coercion model, the Sage object that makes these decisions.
 - `N = M/2` divides a matrix of integers by 2, and `N.parent()` prints `Full MatrixSpace of 2 by 2 dense matrices over Rational Field`. Dividing in ZZ takes you to QQ, so matrices go there too.
-- `coercion_model.explain(x, 1/2, operator.add)` prints the reasoning. The left operand is taken from ZZ[x] to QQ[x] (*Induced from base ring*), and the right one, from QQ to QQ[x] (*Polynomial base injection morphism*). It ends with *Result lives in Univariate Polynomial Ring in x over Rational Field*. After that, the console prints QQ[x] once more: it's what `explain` returns.
+- `coercion_model.explain(x, 1/2, operator.add)` prints the reasoning. The left operand is taken from ZZ[x] to QQ[x] (*Induced from base ring*), and the right one is taken from QQ to QQ[x] (*Polynomial base injection morphism*). It ends with *Result lives in Univariate Polynomial Ring in x over Rational Field*. After that, the console prints QQ[x] once more: it's what `explain` returns.
 
 This common parent is called the **pushout**. Sage knows that ZZ[x] is built by applying “polynomials in *x*” to ZZ. To combine it with QQ, it applies the same construction to the common parent of ZZ and QQ, which is QQ.
 
@@ -145,7 +145,7 @@ a + b
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/22-coercion-4.json","config":{"titulo":"Comparing in the common parent","etiqueta":"== · GF(7) · Zmod(7) · GF(5)","idea":"a == 10 takes the 10 to GF(7), where it is 3: it gives True. Between Zmod(7) and GF(7) there is a coercion, and the sum ends up in GF(7). Between GF(7) and GF(5) there is none: comparing gives False, and adding gives an error.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/22-coercion-4.json","config":{"titulo":"Comparing in the common parent","etiqueta":"== · GF(7) · Zmod(7) · GF(5)","idea":"a == 10 takes the 10 to GF(7), where it is 3, and gives True. Between Zmod(7) and GF(7) there is a coercion, and the sum ends up in GF(7). Between GF(7) and GF(5) there is none: comparing gives False, and adding gives an error.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `a + 2` prints `5`: the 2 is taken to GF(7).
@@ -174,7 +174,7 @@ q.exact_rational()
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/22-coercion-5.json","config":{"titulo":"The lower precision wins","etiqueta":"RealField · simplest_rational · exact_rational","idea":"When you add 100 bits and 53 bits, the result has 53: Sage does not make up digits it does not have. QQ(q) does not give the exact value q stores, but the simplest rational number that is written the same way, 1/3.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/22-coercion-5.json","config":{"titulo":"The lower precision wins","etiqueta":"RealField · simplest_rational · exact_rational","idea":"When you add 100 bits and 53 bits, the result has 53: Sage does not make up digits it does not have. QQ(q) does not give the exact value q stores, but the simplest rational number that rounds to q, 1/3.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `s = p + q` adds a 100-bit number and a 53-bit one, and `parent(s)` prints `Real Field with 53 bits of precision`.
@@ -208,7 +208,7 @@ Sage is the only one of the three that keeps the lower precision when you mix pr
 
 ## What is still missing
 
-`QQ(q)` gave 1/3, but `q` stores `6004799503160661/18014398509481984`. `1/10 == 0.1` gives `True`, even though 0.1 isn't exactly 1/10. And when you add precisions, digits get lost without warning.
+`QQ(q)` gave 1/3, but `q` stores `6004799503160661/18014398509481984`. `1/10 == 0.1` gives `True`, even though 0.1 isn't exactly 1/10. And when you add numbers with different precisions, digits get lost without warning.
 
 When should you work with exact numbers, and when with approximate ones? What other approximate parents does Sage have (RDF, intervals, balls)? And how do you know how many digits of a result you can trust? That is chapter 23, **Exact versus approximate**.
 
@@ -224,13 +224,13 @@ When should you work with exact numbers, and when with approximate ones? What ot
 
 5. **Vectors.** What does `vector(ZZ, [1, 2]) + vector(QQ, [1/2, 0])` print, and which parent does it live in?
 
-6. **Trace by hand.** In the lab, `v = int(5) + b` gave `16/3`. What would `v = int(5) + c` give, with `c = 0.5`? And its parent?
+6. **Trace by hand.** In the lab, `v = int(5) + b` gave `16/3`. What would `v = int(5) + c` give, with `c = 0.5`? And what would its parent be?
 
 ::::{div}
 :class: afondo
 7. **Two precisions.** What does `RealField(200)(1/7) + RealField(30)(1/7)` print, and what is its parent?
 
-8. **0.1 on the inside.** What do `QQ(0.1)`, `0.1.exact_rational()` and `QQ(0.1) == 0.1.exact_rational()` print?
+8. **Inside 0.1.** What do `QQ(0.1)`, `0.1.exact_rational()` and `QQ(0.1) == 0.1.exact_rational()` print?
 ::::
 
 ## Answers

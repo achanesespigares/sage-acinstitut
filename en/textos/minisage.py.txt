@@ -8,12 +8,12 @@ f"«{self._corto}['{k}']» (los anillos de polinomios)"⟹f"“{self._corto}['{k
 f"«{self._corto}.{nombre}» (los métodos de los padres)"⟹f"“{self._corto}.{nombre}” (the methods of parents)"
 ZZ(valor, base) con un valor que no es un texto⟹ZZ(value, base) with a value that is not a string
 n() con otra precisión⟹n() with a different precision
-Elevar un entero a una fracción cuando la raíz no es exacta (es simbólica)⟹Raising an integer to a fraction when the root is not exact (it is symbolic)
+Elevar un entero a una fracción cuando la raíz no es exacta (es simbólica)⟹Raising an integer to a fractional power when the root is not exact (it is symbolic)
 factor() con un algoritmo a elegir⟹factor() with an algorithm of your choice
 La raíz de un entero que no es un cuadrado (es un número simbólico)⟹The square root of an integer that is not a square (it is a symbolic number)
 El resto (%) de una fracción⟹The remainder (%) of a fraction
 Una potencia modular de una fracción⟹A modular power of a fraction
-Elevar una fracción a una fracción cuando la raíz no es exacta (es simbólica)⟹Raising a fraction to a fraction when the root is not exact (it is symbolic)
+Elevar una fracción a una fracción cuando la raíz no es exacta (es simbólica)⟹Raising a fraction to a fractional power when the root is not exact (it is symbolic)
 round() con otro modo⟹round() with a different mode
 Un decimal con más de 15 cifras (Sage le da más precisión)⟹A decimal with more than 15 digits (Sage gives it more precision)
 Un decimal tan grande (o que no es un número)⟹A decimal this large (or one that is not a number)

@@ -20,8 +20,8 @@ How many programs are there underneath Sage? How does Sage talk to them? Can you
 ## The idea
 
 - Sage is written in Python, and it hands out the work. The calculations are done by libraries and programs that already existed, many of them with decades of history.
-- There are two ways to talk to them. A **library** is loaded inside Sage, and the calls are direct: that is how GMP, MPFR, PARI, FLINT or GAP work. A **separate program** is started on its own, and Sage writes to it and reads the text it answers with, as a person would in a console.
-- Some allow both ways. Maxima and Singular are used as libraries in the usual calculations, and as separate programs with `maxima(...)` and `singular(...)`.
+- There are two ways to talk to them. A **library** is loaded inside Sage, and the calls are direct: that is how GMP, MPFR, PARI, FLINT and GAP work. A **separate program** runs in its own process: Sage writes to it and reads the text it answers with, as a person would in a console.
+- Some can be used either way. Maxima and Singular work as libraries for the usual calculations, and as separate programs with `maxima(...)` and `singular(...)`.
 - Each one has its own language, with its own names and its own habits: `Size` in GAP, `isprime` in PARI. Sage translates in both directions.
 - An object that comes from underneath isn't a Sage element. To bring it back you have to convert it: with `ZZ(...)`, with `.sage()`…
 
@@ -52,7 +52,7 @@ is_prime(641)
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/24-under-the-hood-1.json","config":{"titulo":"Three programs in four lines","etiqueta":"GMP · MPFR · PARI","idea":"GMP calculates the integer and the fraction; MPFR, the decimal; PARI, the factorization and the primality test. Sage only decides who to ask.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true}}
+{"archivo":"datos/trazas/24-under-the-hood-1.json","config":{"titulo":"Three programs in four lines","etiqueta":"GMP · MPFR · PARI","idea":"GMP calculates the integer and the fraction, MPFR does the decimal, and PARI does the factorization and the primality test. Sage only decides who to ask.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true}}
 ```
 
 - `a = 2^32 + 1` is `4294967297`, and `b = 1/3 + 1/6` is `1/2`. **GMP** calculates both.
@@ -65,7 +65,7 @@ This program uses only integers, fractions and decimals: the lab runs all of it 
 
 ### 2 · PARI, with no go-between
 
-`pari(...)` passes PARI a text written in its own language, GP, and returns what PARI answers. PARI is a library: it lives inside Sage, through **cypari2**.
+`pari(...)` passes PARI a string written in its own language, GP, and returns PARI's answer. PARI is a library: it lives inside Sage, through **cypari2**.
 
 ```{code-cell} sage
 p = pari('2^64 + 1')
@@ -80,20 +80,20 @@ pari.version()
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/24-under-the-hood-2.json","config":{"titulo":"Talking to PARI","etiqueta":"pari · Gen · factor · isprime · ZZ","idea":"p is not a Sage integer: it is a Gen, a PARI object, with no parent. Its methods are those of PARI, and the factorization comes out as a PARI matrix. ZZ(p) brings it back to the Sage integers.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/24-under-the-hood-2.json","config":{"titulo":"Talking to PARI","etiqueta":"pari · Gen · factor · isprime · ZZ","idea":"p is not a Sage integer: it is a Gen, a PARI object, with no parent. Its methods are PARI's, and you get the factorization as a PARI matrix. ZZ(p) brings p back to the Sage integers.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `p` prints `18446744073709551617`, but `type(p)` prints `<class 'cypari2.gen.Gen'>`. It's a **Gen**, the type of every PARI object, and it has no Sage parent.
-- `p.factor()` prints `[274177, 1; 67280421310721, 1]`. It's a PARI matrix: in the first column, the primes; in the second, the exponents. The `;` separates the rows.
-- `M = pari(2)^127 - 1` is the prime that Édouard Lucas checked by hand in 1876. `M.isprime()` prints `True`.
+- `p.factor()` prints `[274177, 1; 67280421310721, 1]`. It's a PARI matrix: the first column has the primes, and the second one has the exponents. The `;` separates the rows.
+- `M = pari(2)^127 - 1` is the number that Édouard Lucas proved prime by hand in 1876. `M.isprime()` prints `True`.
 - `ZZ(p)` prints the same number, but now `parent` says `Integer Ring`: it's back in Sage.
 - `pari.version()` prints `(2, 17, 4)`: PARI 2.17.4.
 
-**Trap:** a Gen is written just like a Sage integer, but it isn't one. Its methods are PARI's: it has `isprime` and doesn't have `is_prime`.
+**Trap:** a Gen prints just like a Sage integer, but it isn't one. Its methods are PARI's: it has `isprime` and doesn't have `is_prime`.
 
 ### 3 · Maxima, a separate program
 
-`maxima(...)` writes Maxima a text in its language and reads what it answers. This Maxima is a **separate program**: a different process from Sage's, which starts the first time you use it.
+`maxima(...)` sends Maxima a string written in its language and reads the answer. This Maxima is a **separate program**: a different process from Sage's, which starts the first time you use it.
 
 ```{code-cell} sage
 m = maxima('integrate(x^2, x)')
@@ -107,20 +107,20 @@ maxima.version()
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/24-under-the-hood-3.json","config":{"titulo":"Talking to Maxima","etiqueta":"maxima · MaximaElement · .sage()","idea":"m lives inside Maxima, and it is written the way Maxima writes it: x^3/3. With .sage(), the expression moves to the Sage symbolic ring, which writes it its own way: 1/3*x^3.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/24-under-the-hood-3.json","config":{"titulo":"Talking to Maxima","etiqueta":"maxima · MaximaElement · .sage()","idea":"m lives inside Maxima, and it prints the way Maxima writes it: x^3/3. With .sage(), the expression moves to the Sage symbolic ring, which writes it its own way: 1/3*x^3.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `m` prints `x^3/3`, in Maxima's notation.
 - `type(m)` prints `<class 'sage.interfaces.maxima.MaximaElement'>`. Its parent is the interface to Maxima: the object is a variable inside the Maxima process.
-- `maxima('factor(x^4 - 1)')` prints `(x-1)*(x+1)*(x^2+1)`, with no spaces, like Maxima.
-- `s = m.sage()` prints `1/3*x^3`, and `parent(s)` prints `Symbolic Ring`. The same expression, brought to Sage.
+- `maxima('factor(x^4 - 1)')` prints `(x-1)*(x+1)*(x^2+1)`, with no spaces, the way Maxima writes it.
+- `s = m.sage()` prints `1/3*x^3`, and `parent(s)` prints `Symbolic Ring`. It's the same expression, now in Sage.
 - `maxima.version()` prints `'5.50.0'`.
 
 The `integrate` from chapter 8 uses Maxima too, but not this one. Maxima is written in Lisp, and for the usual calculations Sage loads it as a library, inside ECL, a Lisp that runs inside Sage itself. `maxima(...)` starts another copy, separately. That is why the first call takes almost a second.
 
 ### 4 · GAP, the program for groups
 
-GAP calculates with groups. Sage loads it as a library, **libgap**, and `libgap.` gives you access to all its functions, with their names.
+GAP calculates with groups. Sage loads it as a library, **libgap**, and `libgap.` gives you access to all its functions, under their own names.
 
 ```{code-cell} sage
 G = libgap.SymmetricGroup(5)
@@ -145,7 +145,7 @@ libgap.eval('Size(AlternatingGroup(5))')
 - `S5.gap()` prints `Sym( [ 1 .. 5 ] )`: the Sage group, passed to GAP.
 - `libgap.eval('Size(AlternatingGroup(5))')` prints `60`. With `eval`, you write directly in GAP's language.
 
-GAP uses names with capital letters, like `Size` or `IsSolvable`; Sage, lowercase and underscores, like `order` or `is_solvable`. With `G` you use GAP's names, and with `S5`, Sage's.
+GAP uses names with capital letters, like `Size` or `IsSolvable`; Sage uses lowercase and underscores, like `order` or `is_solvable`. With `G` you use GAP's names, and with `S5`, Sage's.
 
 ::::{div}
 :class: afondo
@@ -153,7 +153,7 @@ GAP uses names with capital letters, like `Size` or `IsSolvable`; Sage, lowercas
 
 Singular calculates with polynomials in several variables. The polynomials in `QQ['x,y']` belong to it: Sage stores them in **libsingular**, the library version. With `singular(...)`, the separate program is started as well.
 
-A **Gröbner basis** of a system of polynomial equations is another system with the same solutions, but easier to solve, like the Gauss echelon form from chapter 13. Here, the circle x² + y² = 1 and the line x = y.
+A **Gröbner basis** of a system of polynomial equations is another system with the same solutions, but easier to solve, like the echelon form you get with Gaussian elimination in chapter 13. Here, the circle x² + y² = 1 and the line x = y.
 
 ```{code-cell} sage
 R.<x,y> = PolynomialRing(QQ, order='lex')
@@ -176,7 +176,7 @@ singular('bigint(2)^63')
 - `I.variety(AA)` prints the two solutions, x = y = −0.7071067811865475? and x = y = 0.7071067811865475?. They are ±√2/2, in AA: the algebraic numbers in QQbar (chapter 16) that are real. Singular does the calculation here too.
 - `singular(I).groebner()` does the same calculation in the separate program, and prints `2*y^2-1,` and `x-y`. Singular doesn't divide to make the first coefficient 1; Sage does.
 - `singular('2^62')` prints `4611686018427387904`, which is correct.
-- `singular('2^63')` prints `-9223372036854775808`, which is false. In Singular's language, a plain number is an `int`, a 64-bit integer of the processor, and the largest one is 2⁶³ − 1. When it goes past that, it wraps around, like an odometer, and comes out negative.
+- `singular('2^63')` prints `-9223372036854775808`, which is wrong. In Singular's language, a plain number is an `int`, a 64-bit machine integer, and the largest one is 2⁶³ − 1. When a number goes past that, it wraps around, like an odometer, and turns negative.
 - `singular('bigint(2)^63')` prints `9223372036854775808`. A Singular `bigint` has no limit: GMP stores it.
 
 Singular does warn you: `singular.eval('2^63')` prints `// ** int overflow(^), result may be wrong` before the number. But `singular(...)` keeps only the number, and the warning gets lost. When you talk directly to a program, you play by its rules, including the ones Sage normally hides.
@@ -210,12 +210,12 @@ Who does the calculations in each language (checked with Sage 10.8, Python 3.13 
 
 ## Connections
 
-- In chapter 8, `integrate` went through Maxima, and `numerical_integral`, through GSL. Here you've seen the Maxima behind it, and another one, separate.
+- In chapter 8, `integrate` went through Maxima, and `numerical_integral` went through the GSL. Here you've seen the Maxima behind it, and another one, separate.
 - In chapter 17, `is_prime` and `factor` came from PARI. Here you've talked to it without Sage in between.
 - In chapter 18, `roots(AA)` gave the exact real roots of a polynomial in one variable. `variety(AA)` does the same for a system in several.
 - In chapter 20, GAP already calculated the order of the symmetry group of the Petersen graph.
 - In chapters 21 and 22, each element had a parent. PARI's objects don't have one, and the parent of Maxima, GAP and Singular objects is the interface: that is why you have to convert them to get back.
-- In chapter 23, MPFI and Arb did the intervals and the balls. They're on the map, with the others.
+- In chapter 23, MPFI and Arb handled the intervals and the balls. They're on the map, with the others.
 
 ## What is still missing
 
@@ -253,7 +253,7 @@ How do you write those examples that check themselves? How do you use Sage in a 
 3. `15`, of type `Gen`: the result stays in PARI. To get back to Sage, `ZZ(5 + pari(10))`.
 4. `2*cos(x)*sin(x)`.
 5. `false` and `true`. The alternating group on 5 elements isn't solvable; the symmetric group on 4 is.
-6. `1267650600228229401496703205376`, exact. Maxima uses integers with no limit, like GMP. In Singular, `2^100` would be a 64-bit `int`, and it would come out wrong.
+6. `1267650600228229401496703205376`, exact. Maxima uses integers with no limit, like GMP. In Singular, `2^100` would be a 64-bit `int`, and you'd get the wrong answer.
 
 ::::{div}
 :class: afondo

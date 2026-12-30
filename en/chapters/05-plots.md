@@ -11,15 +11,15 @@ subtitle: What lies behind a curve on the screen
 
 With `f(x) = x^2 - 1`, Sage calculates `f(2) = 3`, `f(0) = -1`, `f(1/2) = -3/4`… But on the board, a function isn't a list of values: it's a **curve**, the parabola that goes down to −1 and back up. To see it at a glance, you have to draw it.
 
-In Sage, one line is enough: `plot(f, (x, -2, 2))`. The interesting part is what you don't see: to draw that curve, Sage calculates the function more than two hundred times.
+In Sage, one line is enough: `plot(f, (x, -2, 2))`. The interesting part is what you don't see: to draw that curve, Sage evaluates the function more than two hundred times.
 
 ## The question
 
-What is a plot for Sage: a picture or an object? What does it do internally to draw a curve, and who paints the picture in the end?
+What is a plot to Sage: a picture or an object? What does it do internally to draw a curve, and who paints the picture in the end?
 
 ## The idea
 
-`plot()` doesn't draw anything yet. It calculates the function at many points of the interval and stores the result in a **graphics object**, of type `Graphics`. It's a value like any other: you can store it in a variable, add it to other plots and look inside it.
+`plot()` doesn't draw anything yet. It evaluates the function at many points in the interval and stores the result in a **graphics object**, of type `Graphics`. It's a value like any other: you can store it in a variable, add it to other plots and look inside it.
 
 The picture appears at the end, when the console has to **show** that object. As in a Jupyter notebook with Sage, a line that is just a plot isn't printed: it's drawn. In the viewers in this chapter, the **Sage console** shows the picture, and the **Who does the calculation** box says who painted it:
 
@@ -37,11 +37,11 @@ p
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/05-plots-1.json","config":{"titulo":"From a function to a curve","etiqueta":"plot · Graphics","idea":"plot() calculates the function at many points and stores the result in a Graphics object: in the memory, p isn't a picture. The picture appears on the last line, when the console has to show p, and matplotlib paints it.","columnas":["p"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/05-plots-1.json","config":{"titulo":"From a function to a curve","etiqueta":"plot · Graphics","idea":"plot() evaluates the function at many points and stores the result in a Graphics object: in memory, p isn't a picture. The picture appears on the last line, when the console has to show p, and matplotlib paints it.","columnas":["p"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `plot(f, (x, -2, 2))` takes the function and the interval: `x` goes from −2 to 2. An expression works just as well: `plot(x^2 - 1, (x, -2, 2))`.
-- In the memory, `p` is `Graphics object consisting of 1 graphics primitive`: a graphics object with one piece, the curve. Its label is `Graphics`, the type of the object: plots have no parent.
+- In memory, `p` is `Graphics object consisting of 1 graphics primitive`: a graphics object with one piece, the curve. Its label is `Graphics`, the type of the object: plots have no parent.
 - The last line is `p`, by itself. It doesn't store anything: the console shows its value, and since it's a plot, it draws it. Matplotlib appears in the **Who does the calculation** box.
 
 Anywhere other than the last line, you show a plot with `show(p)` or `p.show()`. And you save it to a file with `p.save("parabola.png")`; with the extension `.pdf` or `.svg`, it's saved in those formats.
@@ -59,20 +59,20 @@ g
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/05-plots-2.json","config":{"titulo":"A picture made of pieces","etiqueta":"plot + plot + point","idea":"Each plot and each point is a Graphics object with one piece. When you add them, g has all three in the same picture: the console says “3 graphics primitives” and draws the sine, the cosine and the point where they cross.","columnas":["g"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/05-plots-2.json","config":{"titulo":"A picture made of pieces","etiqueta":"plot + plot + point","idea":"Each plot and each point is a Graphics object with one piece. When you add them, g has all three in the same picture: the console says “3 graphics primitives” and draws the sine, the cosine and a point where they cross.","columnas":["g"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `color='red'` is an **option**: a value passed to `plot` by name. There are many: `thickness=2` for the thickness, `linestyle='--'` for a dashed line, `legend_label='sin x'` for the legend.
 - `point((pi/4, sqrt(2)/2), size=60)` draws a point. The coordinates can be exact: Sage turns them into decimals when it draws.
-- `g` has **3 graphics primitives**, the three pieces. The point marks where the two curves cross, at *x* = π/4.
+- `g` has **3 graphics primitives**, the three pieces. The point marks the first place where the two curves cross, at *x* = π/4.
 
 ### 3 · What is inside the curve
 
 :::{tip} Predict
-To draw the parabola between −2 and 2, how many times does Sage calculate the value of `f`: about ten, about two hundred or thousands?
+To draw the parabola between −2 and 2, how many points does Sage use: about ten, about two hundred or thousands?
 :::
 
-You can look inside a graphics object. `p[0]` is its first piece, the curve; and `len(p[0])`, the number of points that make it up.
+You can look inside a graphics object. `p[0]` is its first piece, the curve, and `len(p[0])` is the number of points that make it up.
 
 ```{code-cell} sage
 f(x) = x^2 - 1
@@ -88,7 +88,7 @@ m = len(L)
 
 - `n` is `1`: the plot has a single piece.
 - `L` is that piece, a line: `Line defined by 235 points`.
-- `m` is `235`. To draw the parabola, Sage has calculated `f` at 235 values of `x`.
+- `m` is `235`. To draw the parabola, Sage has joined 235 points.
 
 `plot()` starts with **200 points** spread over the interval, with a bit of randomness so that they don't always fall in the same places. Then it looks for the stretches where the curve bends and splits them with points in between, over and over, up to five times in a row. That is why the number isn't round, and why in your Sage it will be a little different every time: 229, 232, 240… (this book fixes the randomness so that the viewer always gives the same result). With `plot_points=20` it starts with 20, but for the parabola Sage ends up adding many more: you get about 60.
 
@@ -118,7 +118,7 @@ In a Sage notebook or in SageMathCell, a 3D plot isn't a photo: it's drawn with 
 :class: afondo
 ### 5 · Plots with controls: interact
 
-In a Sage notebook, `@interact` turns a function into a small program with controls: every parameter with a default value becomes a slider, and when you move it, Sage runs the function again and redraws.
+In a Sage notebook, `@interact` turns a function into a small program with controls: every parameter with a default value becomes a control (here, a slider), and when you move it, Sage runs the function again and redraws.
 
 ```{anywidget} ../widgets/traza-sage.mjs
 {"config":{"tipo":"sagereal","titulo":"The parabola with a slider","etiqueta":"@interact · only in real Sage","idea":"interact needs a Sage notebook or SageMathCell: the viewer can't run it step by step. Press the button, move the slider and watch how the parabola changes with a.","codigo":"@interact\ndef _(a=slider(-2, 2, 1/2, default=1)):\n    show(plot(a*x^2, (x, -2, 2), ymin=-4, ymax=4))"}}
@@ -140,16 +140,16 @@ The parabola *y* = *x*² − 1 between −2 and 2 (checked with Sage 10.8, SymPy
 |---|---|---|---|
 | Drawing it | `plot(x^2 - 1, (x, -2, 2))` | `plot(x**2 - 1, (x, -2, 2))` | `plot(x -> x^2 - 1, -2, 2)` |
 | Who paints it | matplotlib | matplotlib | GR (by default) |
-| Points it calculates | about 230: it starts with 200 and adds more where the curve bends | 1000, evenly spaced | 89: it chooses them by how much the curve bends |
+| Points in the curve | about 230: it starts with 200 and adds more where the curve bends | 1,000, evenly spaced | 89: it chooses them by how much the curve bends |
 | Putting two curves together | `p + q` | `p.extend(q)` | `plot!(…)` adds to the last picture |
 
-All three turn the curve into a broken line; what changes is how many points they use and how they space them. SymPy, with no further options, spaces 1000 evenly. Sage and Julia look at the shape of the curve and put more points where they are needed.
+All three turn the curve into a broken line; what changes is how many points they use and how they space them. SymPy, by default, spaces 1,000 points evenly. Sage and Julia look at the shape of the curve and put more points where they are needed.
 :::
 
 ## Connections
 
-- Plots will be with you all through Part II: the tangent line of derivatives, the area under the curve of integrals, the Taylor polynomials getting closer to a function.
-- `point`, `line` and `polygon` draw vectors and regions in Part III, and `graph.plot()` draws the graphs of Part IV.
+- Plots will be with you all through Part II: the tangent line for derivatives, the area under the curve for integrals, and the Taylor polynomials getting closer and closer to a function.
+- With `point`, `line` and `polygon` you can draw vectors and regions, if you want to see what Part III calculates, and `graph.plot()` draws the graphs in Part IV.
 - The fact that a curve is a broken line is the first appearance of an idea that comes back in Part V: exact versus approximate. `f` is exact; its picture isn't.
 
 ## What is still missing
@@ -158,7 +158,7 @@ The parabola of `x^2 - 1` crosses the *x*-axis at two points, and you can see th
 
 ## Exercises
 
-1. **Reading the object.** What does Sage show in the memory for `plot(x^3, (x, -1, 1))`? And for `plot(x^3, (x, -1, 1)) + plot(x, (x, -1, 1))`?
+1. **Reading the object.** What does Sage show in memory for `plot(x^3, (x, -1, 1))`? What about `plot(x^3, (x, -1, 1)) + plot(x, (x, -1, 1))`?
 
 2. **Options.** Draw `cos(x)` between 0 and 2π in green, with thickness 3 and a dashed line.
 
@@ -181,13 +181,13 @@ The parabola of `x^2 - 1` crosses the *x*-axis at two points, and you can see th
 
 1. `Graphics object consisting of 1 graphics primitive`, and for the sum, `Graphics object consisting of 2 graphics primitives`.
 2. `plot(cos(x), (x, 0, 2*pi), color='green', thickness=3, linestyle='--')`.
-3. `plot(x^2, (x, -2, 2)) + plot(2*x - 1, (x, -2, 2)) + point((1, 1), size=60)`. The line is the **tangent** to the parabola at the point (1, 1): it touches it there without crossing it. It will be back in the chapter on derivatives.
-4. About 60, different every time (58, 60, 63…). `plot` starts with 20 points and, since with so few the parabola looks broken, it splits the stretches and adds many more.
+3. `plot(x^2, (x, -2, 2)) + plot(2*x - 1, (x, -2, 2)) + point((1, 1), size=60)`. The line is the **tangent** to the parabola at the point (1, 1): it touches the parabola there without crossing it. It will be back in the chapter on derivatives.
+4. About 60, different every time (58, 60, 63…). `plot` starts with 20 points and, since with so few the parabola looks jagged, it splits the stretches and adds many more.
 5. The V of the absolute value, correct. `plot` calls `av` with numbers (decimals), never with `x`, so the `if` can always decide.
 6. A bowl, a paraboloid: it goes up in every direction. Its lowest point is the origin, (0, 0, 0).
 
 ::::{div}
 :class: afondo
-7. `show(plot(a*sin(x), (x, 0, 2*pi), ymin=-2, ymax=2))`. `a` stretches or shrinks the wave vertically: it's its **amplitude**. With a negative `a`, the wave is flipped.
+7. `show(plot(a*sin(x), (x, 0, 2*pi), ymin=-2, ymax=2))`. `a` stretches or shrinks the wave vertically, and |*a*| is its **amplitude**. With a negative `a`, the wave is flipped upside down.
 8. Nothing: `save` doesn't return any value, so the console prints nothing. The file ends up in the folder Sage is working in, in the format given by the extension: here, SVG.
 ::::

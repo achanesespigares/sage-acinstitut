@@ -54,14 +54,14 @@ r == 1
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/23-exact-and-approximate-1.json","config":{"titulo":"Ten times one tenth","etiqueta":"QQ versus RR · rounding adds up","idea":"In QQ, ten times 1/10 is exactly 1. In RR, 0.1 is already rounded, and each sum rounds again: r is written 1.00000000000000, but r == 1 gives False. It is 1.11 · 10⁻¹⁶ short.","columnas":["k","s","r"],"fila_en":"cada_linea","mostrar_tipos":true}}
+{"archivo":"datos/trazas/23-exact-and-approximate-1.json","config":{"titulo":"Ten times one tenth","etiqueta":"QQ versus RR · rounding adds up","idea":"In QQ, ten times 1/10 is exactly 1. In RR, 0.1 is already rounded, and each addition rounds again: r is printed as 1.00000000000000, but r == 1 gives False. It is 1.11 · 10⁻¹⁶ short.","columnas":["k","s","r"],"fila_en":"cada_linea","mostrar_tipos":true}}
 ```
 
 - `s` prints `1`, and `s == 1` prints `True`. In QQ nothing is lost.
 - `r` prints `1.00000000000000`, but `r == 1` prints `False`.
 - `1 - r` prints `1.11022302462516e-16`: what got lost along the way.
 
-0.1 can't be written exactly in binary, just as 1/3 can't in decimal: RR stores the nearest binary fraction. Each sum rounds again, and the errors add up. RR writes only 15 digits, and the error is further out: that is why you can't see it.
+0.1 can't be written exactly in binary, just as 1/3 can't in decimal: RR stores the nearest binary fraction. Each addition rounds again, and the errors add up. RR shows only 15 digits, and the error is further out: that is why you can't see it.
 
 This program uses only ZZ, QQ and RR: the lab runs all of it in the browser.
 
@@ -81,17 +81,17 @@ RDF(2).sqrt()
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/23-exact-and-approximate-2.json","config":{"titulo":"RR, RDF and RealField(200)","etiqueta":"precision · MPFR · the processor","idea":"RR and RDF store 53 bits, but RR writes 15 digits and RDF, 17, like Python. RealField(200) stores 200 bits. Between RR and RDF there is a coercion in both directions, so the result ends up in the parent of the number on the left.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/23-exact-and-approximate-2.json","config":{"titulo":"RR, RDF and RealField(200)","etiqueta":"precision · MPFR · the processor","idea":"RR and RDF store 53 bits, but RR shows 15 digits and RDF shows up to 17, like Python. RealField(200) stores 200 bits. Between RR and RDF there is a coercion in both directions, so the result ends up in the parent of the number on the left.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `a = RR(1/3)` is `0.333333333333333`. **MPFR** calculates it.
-- `b = RDF(1/3)` is `0.3333333333333333`. RDF uses the processor's double-precision decimals (`double`, in C): the processor itself does the calculations, without any library.
+- `b = RDF(1/3)` is `0.3333333333333333`. RDF uses the processor's double-precision numbers (`double`, in C): the processor itself does the calculations, without any library.
 - `c = RealField(200)(1/3)` is `0.33333333333333333333333333333333333333333333333333333333333`, with 200 bits.
-- `RDF.prec()` prints `53`: RR and RDF store the same bits. RR writes 15 digits and RDF, 17, like Python's `float`.
+- `RDF.prec()` prints `53`: RR and RDF store the same number of bits. RR shows 15 digits and RDF shows up to 17, like Python's `float`.
 - `a + b` prints `0.666666666666667`, in RR, and `b + a` prints `0.6666666666666666`, in RDF. There is a coercion from RR to RDF and from RDF to RR. When there is one in both directions, the parent of the number on the left wins.
-- `sum([RDF(0.1)]*10)` prints `0.9999999999999999`. With 17 digits, you can now see the error from section 1.
+- `sum([RDF(0.1)]*10)` prints `0.9999999999999999`. With more digits, you can now see the error from section 1.
 
-**Trap:** the fact that RR writes fewer digits doesn't mean it stores fewer. Both store 53 bits; RDF writes the 17 digits you need to recover the stored number, and RR, only 15.
+**Trap:** just because RR shows fewer digits doesn't mean it stores fewer. Both store 53 bits; RDF shows as many digits as you need to recover the stored number (up to 17), and RR shows only 15.
 
 ### 3 · Intervals: two numbers instead of one
 
@@ -110,7 +110,7 @@ J == 1
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/23-exact-and-approximate-3.json","config":{"titulo":"An interval that contains the exact value","etiqueta":"RIF · lower · upper · the final ?","idea":"RIF(1/3) is written 0.3333333333333334?: the ? says that the last digit is not certain. 3·I contains 1, but other numbers too, so J == 1 cannot give True. Sage only says True when it is sure.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/23-exact-and-approximate-3.json","config":{"titulo":"An interval that contains the exact value","etiqueta":"RIF · lower · upper · the final ?","idea":"RIF(1/3) is printed as 0.3333333333333334?: the ? says that the last digit is not certain. 3·I contains 1, but other numbers too, so J == 1 cannot give True. Sage only says True when it is sure.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `I` prints `0.3333333333333334?`. The final `?` means that every digit is certain except the last one, which can be off by one.
@@ -121,7 +121,7 @@ J == 1
 
 ### 4 · Balls: a center and a radius
 
-`RBF` is the parent of **balls** of real numbers. Each element is a center and a radius, and the exact value is within one radius of the center. **Arb** calculates it, the ball arithmetic library that is now part of FLINT.
+`RBF` is the parent of **balls** of real numbers. Each element is a center and a radius, and the exact value is within one radius of the center. The calculations are done by **Arb**, the ball arithmetic library that is now part of FLINT.
 
 ```{code-cell} sage
 B = RBF(1/3)
@@ -136,7 +136,7 @@ RealBallField(100)(pi)
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/23-exact-and-approximate-4.json","config":{"titulo":"Center and radius","etiqueta":"RBF · mid · rad · Arb","idea":"RBF(1/3) is written [0.3333333333333333 +/- 7.04e-17]: a center and a bound on the error. When you multiply by 3, the radius grows, and the ball still contains 1. With 100 bits, π comes out with 30 digits that are certain.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/23-exact-and-approximate-4.json","config":{"titulo":"Center and radius","etiqueta":"RBF · mid · rad · Arb","idea":"RBF(1/3) is printed as [0.3333333333333333 +/- 7.04e-17]: a center and a bound on the error. When you multiply by 3, the radius grows, and the ball still contains 1. With 100 bits, you get π with 30 digits that are certain.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `B` prints `[0.3333333333333333 +/- 7.04e-17]`: the center and, after `+/-`, the radius rounded up.
@@ -144,9 +144,9 @@ RealBallField(100)(pi)
 - `C = 3*B` prints `[1.00000000000000 +/- 3.89e-16]`: the radius has grown, because multiplying makes the error grow too.
 - `C.contains_exact(1)` prints `True`: the exact 1 is inside the ball.
 - `RBF(2).sqrt()` prints `[1.414213562373095 +/- 2.99e-16]`.
-- `RealBallField(100)(pi)` prints `[3.14159265358979323846264338328 +/- 2.25e-30]`: with 100 bits, 30 digits that are certain.
+- `RealBallField(100)(pi)` prints `[3.14159265358979323846264338328 +/- 2.25e-30]`: with 100 bits, you get 30 digits that are certain.
 
-Intervals and balls say the same thing in two ways. An interval gives both endpoints; a ball, the center and how far away from it you can be. At high precision, balls are usually faster, because the radius needs only a few bits.
+Intervals and balls say the same thing in two ways. An interval gives both endpoints; a ball gives the center and how far from it the value can be. At high precision, balls are usually faster, because the radius needs only a few bits.
 
 ::::{div}
 :class: afondo
@@ -167,18 +167,18 @@ n(v)
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/23-exact-and-approximate-5.json","config":{"titulo":"A false result with all its digits","etiqueta":"Rump · RR · RealField(100) · RIF · QQ","idea":"RR gives −1.18 · 10²¹, and with 100 bits you get 1.17260394005317…: two false results, written with all their digits. With 53 bits, the interval writes 0.?e22: no digit is certain. With 130 bits it gets it right, and QQ gives the exact value, −54767/66192.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/23-exact-and-approximate-5.json","config":{"titulo":"A wrong result with all its digits","etiqueta":"Rump · RR · RealField(100) · RIF · QQ","idea":"RR gives −1.18 · 10²¹, and with 100 bits you get 1.17260394005317…: two wrong results, written with all their digits. With 53 bits, the interval gives 0.?e22: no digit is certain. With 130 bits, the interval gets it right, and QQ gives the exact value, −54767/66192.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `rump(RR(77617), RR(33096))` prints `-1.18059162071741e21`.
-- With 100 bits, it prints `1.1726039400531786318588349045`: 29 digits, all of them false. With more precision, the result doesn't get closer: it changes completely.
-- `rump(RIF(77617), RIF(33096))` prints `0.?e22`. The interval goes from about −5.9 · 10²¹ to 4.7 · 10²¹, and Sage says it just as it is: it doesn't know a single digit.
+- With 100 bits, it prints `1.1726039400531786318588349045`: 29 digits, all of them wrong. With more precision, the result doesn't get closer: it changes completely.
+- `rump(RIF(77617), RIF(33096))` prints `0.?e22`. The interval goes from about −5.9 · 10²¹ to 4.7 · 10²¹, and Sage tells you plainly: it doesn't know a single digit.
 - With a 130-bit interval, it prints `-0.827396059946821368141165095479816291999?`, and those digits you can trust.
 - `v = rump(77617, 33096)` is calculated with integers and fractions, and it's `-54767/66192`. `n(v)` prints `-0.827396059946821`.
 
-It happens because the large terms cancel out almost completely. There are terms of about 10³⁷, and the result is below 1. With 53 bits you store about 16 digits of each term, and what is left after the cancellation is only the rounding error. With `RealField` you can check that it takes 122 bits: with 121, the result is still 1.17…
+This happens because the large terms cancel out almost completely. There are terms of about 10³⁷, and the result is below 1. With 53 bits you store about 16 digits of each term, and what is left after the cancellation is only the rounding error. With `RealField` you can check that it takes 122 bits: with 121, the result is still 1.17…
 
-A plain approximation gives you a number and no warning. An interval gives you the number and how much it's worth. An exact calculation, when it's possible, gives you the answer beyond any doubt.
+A plain approximation gives you a number and no warning. An interval gives you the number and how far you can trust it. An exact calculation, when it's possible, gives you the answer beyond any doubt.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -234,15 +234,15 @@ How many programs are there underneath Sage? How do you talk to each one? Can yo
 
 ## Answers
 
-1. `0.142857142857143` and `0.14285714285714285`: both store 53 bits, but RR writes 15 digits and RDF, 17.
+1. `0.142857142857143` and `0.14285714285714285`: both store 53 bits, but RR shows 15 digits and RDF shows 17.
 2. `0.6666666666666667?`. Every digit is certain except the last one.
 3. `5.?` and `(4.00000000000000, 6.00000000000000)`. The sum of a number between 1 and 2 and another one between 3 and 4 is between 4 and 6. That is what `5.?` means: a 5 whose last digit can be off by one.
 4. `True`: the ball `[1.00000000000000 +/- 4.17e-16]` contains 1.
 5. `5.00000000000000` and `True`. 0.5 = 1/2 can be written exactly in binary, and adding 0.5 doesn't round anything.
-6. `3.1416`: about 6 digits fit in 20 bits.
+6. `3.1416`: about 6 digits fit in 20 bits, and Sage shows 5.
 
 ::::{div}
 :class: afondo
 7. `0.?e1`: with `.endpoints()` you can see that the interval goes from −6.83 to 1.17, so no digit is certain. With 120 bits it still isn't enough; with 130, it is.
-8. `(0.000000000000000, 1.00000000000000)` and `(-1.00000000000000, 1.00000000000000)`. `x^2` knows that it's a square and is never negative. `x*x` treats the two factors as if they were different numbers in the interval, and −1·1 = −1. Intervals don't remember that the two `x`s are the same one.
+8. `(0.000000000000000, 1.00000000000000)` and `(-1.00000000000000, 1.00000000000000)`. `x^2` knows that it's a square and is never negative. `x*x` treats the two factors as if they were different numbers in the interval, and −1·1 = −1. Intervals don't remember that the two `x`s are the same.
 ::::

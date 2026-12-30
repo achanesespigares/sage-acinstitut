@@ -3,9 +3,9 @@ title: Mirar y ver · SageMath
 subtitle: how your code thinks
 ---
 
-A book for learning SageMath by watching how each program thinks: line by line, with the memory in full view. *Mirar y ver* is Spanish for “to look and to see”. It is the fourth book in the collection, after the ones on Python, R and Julia, and it follows the same method. Each idea starts from an everyday situation, is built with code and is checked by watching the program run.
+A book for learning SageMath by watching how each program thinks: line by line, with the memory in full view. *Mirar y ver* is Spanish for “to look and to see”. This is the fourth book in the collection, after the ones on Python, R and Julia, and it follows the same method. Each idea starts from an everyday situation, is built with code and is checked by watching the program run.
 
-SageMath, or just Sage, is a free mathematics system. On the outside, you write it almost like Python. On the inside, it brings together hundreds of specialized free programs that work as a team: one factors, another integrates, another stores the huge numbers. This book tells you about both sides: how to ask Sage for something, and who does it internally.
+SageMath, or just Sage, is a free, open-source mathematics system. On the outside, it looks almost like Python. On the inside, it brings together hundreds of specialized open-source programs that work as a team: one factors, another integrates, another stores the huge numbers. This book tells you about both sides: how to ask Sage for something, and who does the work internally.
 
 ## One book, two routes
 
@@ -20,7 +20,7 @@ Choose your route here. Your choice is remembered throughout the book, and you c
 {}
 ```
 
-## What is here now
+## What's here now
 
 The book is complete: five parts and two projects. Start with [How to read this book](chapters/00-how-to-read.md) and go on to [Sage as an exact calculator](chapters/01-calculator.md). In the [lab](chapters/lab.md) you can write your own Sage program and watch it run step by step, right here in the browser, or send it to full Sage with one button. The complete plan:
 

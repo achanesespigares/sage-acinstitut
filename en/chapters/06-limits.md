@@ -9,9 +9,9 @@ subtitle: Getting close to a point without ever stepping on it
 
 ## Starting point
 
-The function *f*(*x*) = (*x*² − 1)/(*x* − 1) doesn't exist at *x* = 1: you get 0/0. But in the picture you don't notice anything. It's the line *y* = *x* + 1, with a hole so small that you can't see it, right at the point (1, 2).
+The function *f*(*x*) = (*x*² − 1)/(*x* − 1) isn't defined at *x* = 1: you get 0/0. But in the picture you don't notice anything. It's the line *y* = *x* + 1, with a hole so small that you can't see it, right at the point (1, 2).
 
-Ask Sage for `f(1)` and it answers with an error. Ask it for `limit(f(x), x=1)` and it answers `2`. Both answers are correct, and they don't contradict each other: the first one says what the function **is** at 1; the second, what value it **gets close to** when *x* gets close to 1.
+Ask Sage for `f(1)` and it answers with an error. Ask it for `limit(f(x), x=1)` and it answers `2`. Both answers are correct, and they don't contradict each other: the first one is about the function's value **at** 1; the second one says what value it **gets close to** when *x* gets close to 1.
 
 ## The question
 
@@ -21,8 +21,8 @@ What does “getting close” mean for a program that only knows how to calculat
 
 There are two ways to look for a limit with Sage, and it helps to know both:
 
-- **Getting close with numbers.** Calculate *f* at points closer and closer to the one you want, for example 1.1, 1.01, 1.001…, and look at the value they tend to. It's what you would do with a calculator. It gives you a clue, but not a proof.
-- **Asking for the exact limit** with `limit`. Sage doesn't try numbers: it passes the expression to **Maxima**, which applies the rules of calculus (factoring, comparing orders of infinity, using known limits) and returns the exact value or says that it doesn't exist.
+- **Getting close with numbers.** Evaluate *f* at points closer and closer to the one you want, for example 1.1, 1.01, 1.001…, and see what value the results approach. It's what you would do with a calculator. It gives you a clue, but not a proof.
+- **Asking for the exact limit** with `limit`. Sage doesn't try numbers: it passes the expression to **Maxima**, which applies the rules of calculus (factoring, comparing rates of growth, using known limits) and returns the exact value or says that it doesn't exist.
 
 When the limit exists and matches the value of the function at the point, the function is **continuous** there.
 
@@ -30,7 +30,7 @@ When the limit exists and matches the value of the function at the point, the fu
 
 ### 1 · Getting close without arriving
 
-To see the approach with exact fractions, we stick to Sage numbers: *t* = 1 + 1/10, 1 + 1/100… That way no decimal gets in the way.
+To see the approach with exact fractions, we stick to Sage numbers: *t* = 1 + 1/10, 1 + 1/100… That way, no decimals interfere.
 
 ```{code-cell} sage
 def f(t):
@@ -43,7 +43,7 @@ f(1)
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/06-limits-1.json","config":{"titulo":"Closer and closer to 1","etiqueta":"for · exact fractions","idea":"With t = 1 + 1/10^k, f(t) gives exactly 2 + 1/10^k: it gets as close to 2 as we like. But at t = 1 the calculation is 0/0, and Sage stops with an error: the function doesn't exist right there.","columnas":["k","t"],"fila_en":"cada_linea","mostrar_tipos":true}}
+{"archivo":"datos/trazas/06-limits-1.json","config":{"titulo":"Closer and closer to 1","etiqueta":"for · exact fractions","idea":"With t = 1 + 1/10^k, f(t) gives exactly 2 + 1/10^k: it gets as close to 2 as we like. But at t = 1 the calculation is 0/0, and Sage stops with an error: the function isn't defined right there.","columnas":["k","t"],"fila_en":"cada_linea","mostrar_tipos":true}}
 ```
 
 - On each pass, `t` gets closer to 1: `11/10`, `101/100`, `1001/1000`, `10001/10000`.
@@ -54,7 +54,7 @@ The table suggests that the limit is 2, but it doesn't prove it: four values are
 
 ### 2 · The exact limit
 
-`limit(expression, x=a)` calculates the limit as `x` tends to `a`. For infinity, Sage writes `oo`: two letter o's, like an 8 lying on its side.
+`limit(expression, x=a)` calculates the limit as `x` approaches `a`. In Sage, you write infinity as `oo`: two letter o's, like an 8 lying on its side.
 
 ```{code-cell} sage
 f(x) = (x^2 - 1)/(x - 1)
@@ -68,19 +68,19 @@ d = limit((2*x^2 + 1)/(x^2 - 3), x=oo)
 {"archivo":"datos/trazas/06-limits-2.json","config":{"titulo":"Four exact limits","etiqueta":"limit · oo","idea":"limit doesn't try numbers: Sage passes the expression to Maxima, which reasons with the rules of calculus and returns the exact value. Look at the “Who does the calculation” box on each line with limit.","columnas":["a","b","c","d"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
-- `a` is `2`: the hole in the line. Since *x*² − 1 = (*x* − 1)(*x* + 1), away from *x* = 1 the fraction is *x* + 1, which at 1 is 2.
-- `b` is `1`: the fundamental limit of trigonometry. Near 0, sin *x* and *x* are almost equal.
+- `a` is `2`: the hole in the line. Since *x*² − 1 = (*x* − 1)(*x* + 1), away from *x* = 1 the fraction is *x* + 1, which is 2 at *x* = 1.
+- `b` is `1`: the fundamental trigonometric limit. Near 0, sin *x* and *x* are almost equal.
 - `c` is `e`, the exact number *e*, not 2.718… It's the classic definition of *e*.
-- `d` is `2`. At infinity, the terms of highest degree are in charge: 2*x*²/*x*².
+- `d` is `2`. At infinity, the highest-degree terms dominate: 2*x*²/*x*².
 
 On all four lines, the **Who does the calculation** box says Maxima. And all four results are in `SR`: they are exact numbers, as in chapter 3. `limit` can also be written `lim`, which is shorter.
 
 ### 3 · From the right and from the left
 
-You can get close to a point from both sides. With `dir='+'`, Sage only looks at the values of *x* greater than the point; with `dir='-'`, at the smaller ones. If the two one-sided limits don't match, there is no limit.
+You can get close to a point from both sides. With `dir='+'`, Sage only looks at the values of *x* greater than the point; with `dir='-'`, it only looks at the values less than the point. If the two one-sided limits don't match, there is no limit.
 
 :::{tip} Predict
-Near 0, 1/*x* is huge. From the right it's positive, and from the left, negative. What will Sage answer if you don't tell it which side?
+Near 0, 1/*x* is huge. From the right it's positive, and from the left it's negative. What will Sage answer if you don't tell it which side?
 :::
 
 ```{code-cell} sage
@@ -91,18 +91,18 @@ d = limit(abs(x)/x, x=0)
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/06-limits-3.json","config":{"titulo":"The two sides of a point","etiqueta":"dir='+' · dir='-'","idea":"From the right, 1/x grows without limit (+Infinity); from the left, it decreases without limit (-Infinity). If you don't say which side, Sage answers just Infinity: infinity, but with no sign. With abs(x)/x, the sides give 1 and -1, and Sage answers ind.","columnas":["a","b","c","d"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/06-limits-3.json","config":{"titulo":"The two sides of a point","etiqueta":"dir='+' · dir='-'","idea":"From the right, 1/x increases without bound (+Infinity); from the left, it decreases without bound (-Infinity). If you don't say which side, Sage answers just Infinity: infinity, but with no sign. With abs(x)/x, the sides give 1 and -1, and Sage answers ind.","columnas":["a","b","c","d"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `a` is `+Infinity` and `b` is `-Infinity`: the two one-sided limits, each with its sign.
-- `c` is `Infinity`, with no sign. For Maxima it's **complex infinity**: the size grows without limit, but the sign isn't settled. It isn't the same as `+Infinity`.
+- `c` is `Infinity`, with no sign. For Maxima it's **complex infinity**: the size grows without bound, but the sign isn't settled. It isn't the same as `+Infinity`.
 - `d` is `ind`. `abs(x)/x` is 1 to the right of 0 and −1 to the left: the one-sided limits exist, but they don't match.
 
-The documentation of `limit` explains the three special words it can return: `ind` means *indefinite but bounded*, that is, there is no limit even though the function doesn't run off to infinity; `und`, *undefined*; and `Infinity`, complex infinity.
+The documentation for `limit` explains the three special words it can return: `ind` means *indefinite but bounded*, that is, there is no limit even though the function doesn't run off to infinity; `und` means *undefined*; and `Infinity` is complex infinity.
 
 ### 4 · Continuity
 
-A function is **continuous** at a point *a* if three things are true: *f*(*a*) exists, the limit as *x* tends to *a* exists, and the two are equal. In Sage you check it with two lines: `f(a)` and `limit(f(x), x=a)`.
+A function is **continuous** at a point *a* if three things are true: *f*(*a*) is defined, the limit as *x* approaches *a* exists, and the two are equal. In Sage you check it with two lines: `f(a)` and `limit(f(x), x=a)`.
 
 | Function at the point | `f(a)` | `limit(f(x), x=a)` | Continuous? |
 |---|---|---|---|
@@ -113,7 +113,7 @@ A function is **continuous** at a point *a* if three things are true: *f*(*a*) e
 
 The removable discontinuity gets its name because it can be fixed: all you have to do is define *f*(1) = 2, the value of the limit, and the function becomes continuous. For the jump and the asymptote, no value can fix anything.
 
-`floor(x)` is the **integer part**, the nearest integer below: `floor(2.7)` is `2`. It jumps suddenly at every integer.
+`floor(x)` is the **greatest integer function**, which rounds down to an integer: `floor(2.7)` is `2`. It jumps suddenly at every integer.
 
 ::::{div}
 :class: afondo
@@ -153,9 +153,9 @@ Be careful with SymPy: `limit(1/x, x, 0)` gives `oo`, as if the limit existed, b
 
 ## Connections
 
-- The derivative in the next chapter is a limit: that of the slope of the secant line when its two points come together.
+- The derivative in the next chapter is a limit: the limit of the slope of the secant line as its two points come together.
 - Limits at infinity come back with the series in chapter 9, to find out whether an infinite sum gives a number.
-- `oo` is an element of the extended real line, one more parent in Sage (*The Infinity Ring*). Part V explains how it gets along with the others.
+- `oo` is an element of the extended real line, one more parent in Sage (*The Infinity Ring*). Part V explains how Sage's parents get along with each other.
 
 ## What is still missing
 
@@ -163,7 +163,7 @@ The hole in (*x*² − 1)/(*x* − 1) was filled with its limit. Now think of th
 
 ## Exercises
 
-1. **Direct limits.** What are `limit(x^2, x=3)` and `limit((x^2 - 4)/(x - 2), x=2)`?
+1. **Straightforward limits.** What are `limit(x^2, x=3)` and `limit((x^2 - 4)/(x - 2), x=2)`?
 
 2. **At infinity.** What are `limit(exp(-x), x=oo)` and `limit(x^2, x=oo)`?
 
@@ -173,7 +173,7 @@ The hole in (*x*² − 1)/(*x* − 1) was filled with its limit. Now think of th
 
 5. **With or without a sign.** What does `limit(1/x^2, x=0)` give? Why does it have a sign this time?
 
-6. **Trace by hand.** What does this program print? (Exact fractions: there are no decimals).
+6. **Trace by hand.** What does this program print? (Exact fractions: there are no decimals.)
 
    ```sage
    def g(t):

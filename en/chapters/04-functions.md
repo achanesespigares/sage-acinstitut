@@ -9,7 +9,7 @@ subtitle: The f on the board, Python's def and how they differ
 
 ## Starting point
 
-The previous chapter ended with an error. With `p = x^2 + 1`, `p(x=2)` gave `5`, but `p(2)` complained: an expression doesn't know which one is its variable.
+The previous chapter ended with an error. With `p = x^2 + 1`, `p(x=2)` gave `5`, but `p(2)` complained: an expression doesn't know what its variable is.
 
 On the board we write *f*(*x*) = *x*² + 1 and then *f*(2) = 5, without a second thought. Write it like that in Sage:
 
@@ -18,7 +18,7 @@ f(x) = x^2 + 1
 f(2)
 ```
 
-Sage answers `5`. In Python, the first line would be a syntax error: you can't assign anything to a call. What has Sage done with it?
+Sage answers `5`. In Python, the first line would be a syntax error: you can't assign a value to a function call. What has Sage done with it?
 
 ## The question
 
@@ -28,10 +28,10 @@ What is a function in Sage? Is the `f` on the board the same thing as a Python f
 
 Two kinds of functions live side by side in Sage, and they look so much alike that it's easy to mix them up:
 
-- **The symbolic function**, `f(x) = x^2 + 1`. It's an expression in SR that knows which one is its variable: Sage prints it as `x |--> x^2 + 1`, “*x* goes to *x*² + 1”. When you call it, it replaces the `x` with the value, and the result is always an expression in SR.
-- **The Python function**, with `def` or with `lambda`. It's a piece of program: when you call it, Python runs its lines with the value you give it. The result is whatever those calculations give, and its parent depends on the value that goes in.
+- **The symbolic function**, `f(x) = x^2 + 1`. It's an expression in SR that knows what its variable is: Sage prints it as `x |--> x^2 + 1`, “*x* goes to *x*² + 1”. When you call it, it replaces the `x` with the value, and the result is always an expression in SR.
+- **The Python function**, with `def` or with `lambda`. It's a piece of code: when you call it, Python runs its lines with the value you give it. The result is whatever those calculations give, and its parent depends on the value that goes in.
 
-The first is a formula; the second, a set of instructions. With numbers both give the same thing, but they don't behave the same way.
+The first is a formula; the second is a set of instructions. With numbers both give the same thing, but they don't behave the same way.
 
 ## Building it
 
@@ -57,7 +57,7 @@ The preparser turns the first line into two Python statements:
 __tmp__=var("x"); f = symbolic_expression(x**Integer(2) + Integer(1)).function(x)
 ```
 
-First it makes sure that `x` is a symbolic variable, with `var("x")`. Then it builds the expression `x^2 + 1` and, with `.function(x)`, tells it which one is its variable. That is why `f` has the label `x ↦ SR`: it's the short form this book uses for the parent of symbolic functions, which Sage calls *Callable function ring with argument x*. The full name appears when you move the mouse over the label.
+First it makes sure that `x` is a symbolic variable, with `var("x")`. Then it builds the expression `x^2 + 1` and, with `.function(x)`, tells it what its variable is. That is why `f` has the label `x ↦ SR`: it's the short form this book uses for the parent of symbolic functions, which Sage calls *Callable function ring with argument x*. The full name appears when you move the mouse over the label.
 
 - `a` is `5` and `b` is `5/4`, both in `SR`, as when we substituted in chapter 3.
 - `c` is `(x + 1)^2 + 1`. If you give it an expression, `f` puts it where the `x` was, without expanding anything.
@@ -67,10 +67,10 @@ The variable doesn't have to be `x`: `g(t) = t^3` creates the symbolic variable 
 
 ### 2 · Python's def
 
-`def` defines a Python function: a name, some parameters and some lines that run every time you call it. `lambda` is the same thing on a single line, for functions that only return a calculation.
+`def` defines a Python function: a name, some parameters and some lines that run every time you call it. `lambda` is the same thing on a single line, for functions that only return the result of a calculation.
 
 :::{tip} Predict
-`g` does the same calculation as the `f` from before. Which parent will `g(2)` be in: in `SR`, like `f(2)`, or in a different one?
+`g` does the same calculation as the `f` from before. Which parent will `g(2)` be in: `SR`, like `f(2)`, or a different one?
 :::
 
 ```{code-cell} sage
@@ -93,7 +93,7 @@ c = h(0.5)
 
 The viewer shows the difference from the symbolic `f`: in the call to `g`, the program **goes into** the function, runs its line with the value of `n` and **comes back** with the result. A symbolic function has no lines to run, only a formula to substitute into.
 
-This program doesn't use `x`, so the lab runs all of it, in the browser too. And if you pass `x` to `g`, that also works: `g(x)` gives the expression `x^2 + 1`, because `x^2 + 1` is a calculation like any other. The difference shows up when the function does more than a calculation, as you'll see in section 4.
+This program doesn't use `x`, so the lab can run all of it, even in the browser. And if you pass `x` to `g`, that also works: `g(x)` gives the expression `x^2 + 1`, because `x^2 + 1` is a calculation like any other. The difference shows up when the function does more than a calculation, as you'll see in section 4.
 
 :::{important} Two functions, two parents
 `f(2)` and `g(2)` have the same value, 5, but `f(2)` is in `SR` and `g(2)` in `ZZ`. A symbolic function always gives expressions. A Python function gives whatever its calculations give, and that depends on what you pass to it.
@@ -121,13 +121,13 @@ d = f(u(2))
 - `f(u(x))` is the composition *f* ∘ *u*: `u(x)` gives `x + 1`, and `f` squares it. Result: `(x + 1)^2`.
 - `f(u(2))` first calculates `u(2) = 3` and then `f(3) = 9`.
 
-Every time you define `f(x) = …`, the name `f` starts storing the new function: the `f` in this program is no longer the one from section 1. And the same goes for the variables: `F(x, y) = …` leaves `y` turned into a symbolic variable, even if it stored something else before.
+Every time you define `f(x) = …`, the name `f` starts storing the new function: the `f` in this program is no longer the one from section 1. And the same goes for the variables: `F(x, y) = …` turns `y` into a symbolic variable, even if it stored something else before.
 
 ::::{div}
 :class: afondo
 ### 4 · An if that doesn't know what to do with x
 
-Python functions can make decisions with `if`. This one is the absolute value: if `t` is positive or zero, it returns it as is; if not, it changes its sign.
+Python functions can make decisions with `if`. This one is the absolute value: if `t` is positive or zero, the function returns it as is; if not, it changes the sign.
 
 ```{code-cell} sage
 def av(t):
@@ -140,13 +140,13 @@ b = av(x)
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/04-functions-4.json","config":{"titulo":"The absolute value of a letter","etiqueta":"def · if · x","idea":"With -3, the condition -3 >= 0 is false and av returns 3. With x, the condition x >= 0 is neither true nor false: Sage can't be sure of it, so the if takes it as false and av(x) returns -x, without any warning.","columnas":["a","b"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/04-functions-4.json","config":{"titulo":"The absolute value of a letter","etiqueta":"def · if · x","idea":"With -3, the condition -3 >= 0 is false and av returns 3. With x, the condition x >= 0 is neither true nor false: Sage can't be sure of it, so the if treats it as false and av(x) returns -x, without any warning.","columnas":["a","b"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `av(-3)` gives `3`, in `ZZ`. The condition `-3 >= 0` is false and the function returns `-t`, that is, `3`.
 - `av(x)` gives `-x`. And this is wrong: the absolute value of `x` isn't `-x`.
 
-What happened? With `x`, `t >= 0` isn't a question that has an answer: it's the inequality `x >= 0`, an object in SR, like the equations in chapter 3. The `if` needs a yes or a no, so it asks Sage for its truth value, just like `bool(x >= 0)`. Sage can't be sure that `x >= 0` is true for every `x`, and it answers `False`. The function goes down the “no” path and returns `-x`, without any error to warn you.
+What happened? With `x`, `t >= 0` isn't a question that has an answer: it's the inequality `x >= 0`, an object in SR, like the equations in chapter 3. The `if` needs a yes or a no, so it asks Sage for the truth value of the inequality, just as `bool(x >= 0)` does. Sage can't be sure that `x >= 0` is true for every `x`, and it answers `False`. The function goes down the “no” path and returns `-x`, without any error to warn you.
 
 The correct symbolic function exists, and it's called `abs`: `abs(x)` gives `abs(x)`, the absolute value on the board, and `abs(-3)` gives `3`. The lesson holds for any `def` with an `if`: with numbers it works; with letters, the `if` decides something that can't be decided.
 ::::
@@ -162,13 +162,13 @@ The function *f*(*x*) = *x*² + 1, applied to 2 and to the letter *x* (checked w
 | `f` applied to the letter *x* | `f(x)` gives `x^2 + 1` | `f(x)` gives `x**2 + 1` | `f(x)` gives `1 + x^2` (with `@variables x`) |
 | Function as a program | `def g(n): return n^2 + 1` | `def g(n): return n**2 + 1` | `function g(n) n^2 + 1 end` |
 
-In Julia, `f(x) = x^2 + 1` is an ordinary function of the language: the same line as in Sage, but with no preparser and no stored formula. With a number it calculates, and with a Symbolics variable it builds the expression. Sage is the only one of the three that tells apart two kinds of functions with two different parents.
+In Julia, `f(x) = x^2 + 1` is an ordinary function of the language: the same line as in Sage, but with no preparser and no stored formula. With a number it calculates, and with a Symbolics variable it builds the expression. Sage is the only one of the three that distinguishes between two kinds of functions, with two different parents.
 :::
 
 ## Connections
 
-- Symbolic functions are the ones you'll differentiate and integrate in Part II: `diff(f, x)` and `integral(f, x)` work with the formula, not with a program.
-- Python functions, with `def`, are the ones you'll write for the algorithms in Parts III and IV: Gauss step by step, Euclid's algorithm, RSA.
+- Symbolic functions are what you'll differentiate and integrate in Part II: `diff(f, x)` and `integral(f, x)` work with the formula, not with a program.
+- Python functions, with `def`, are what you'll write for your own calculations: the slope of a secant, Riemann sums and, in the projects, RSA.
 - The composition *f* ∘ *u* will be back with the chain rule, in the chapter on derivatives.
 
 ## What is still missing
@@ -207,7 +207,7 @@ Now you have functions: `f(x) = x^2 + 1` gives `f(2) = 5`, `f(3) = 10`, `f(4) = 
 :class: afondo
 7. **What bool() can be sure of.** What do `bool(x >= 0)` and `bool(x^2 >= 0)` give? What would `av(x^2)` return, with the `av` from section 4?
 
-8. **From expression to function.** With `p = x^2 - 1`, what does `p(3)` give? And `p.function(x)(3)`?
+8. **From expression to function.** With `p = x^2 - 1`, what does `p(3)` give? What about `p.function(x)(3)`?
 ::::
 
 ## Answers
@@ -215,12 +215,12 @@ Now you have functions: `f(x) = x^2 + 1` gives `f(2) = 5`, `f(3) = 10`, `f(4) = 
 1. `5` and `0`, both in `SR`: the results of a symbolic function are always expressions.
 2. `'__tmp__=var("x"); f = symbolic_expression(Integer(3)*x - Integer(1)).function(x)'`.
 3. `8` in `ZZ`, `8/27` in `QQ` and `x^3` in `SR`. The parent is decided by what goes in.
-4. `10` and `2*x + 2`. Pynac combines the expression as soon as it builds it.
+4. `10` and `2*x + 2`. Pynac puts the expression in order as soon as it builds it.
 5. `6`, in `SR`. The preparser has written `var("b,h")`, so `b` is now the symbolic variable `b`, and whatever it stored before is lost. `A` is printed as `(b, h) |--> 1/2*b*h`.
 6. `a` is `4`: `g(5) = 2` and `f(2) = 4`. `b` is `22`: `f(5) = 25` and `g(25) = 22`. Both are in `SR`, and the order matters: *f* ∘ *g* isn't *g* ∘ *f*.
 
 ::::{div}
 :class: afondo
 7. `False` and `True`: Sage can't be sure that `x` is positive, but it can be sure that `x^2` isn't negative. That is why `av(x^2)` returns `x^2`, which is correct this time.
-8. `p(3)` gives an error, because an expression doesn't know which one is its variable: you have to write `p(x=3)`. `p.function(x)(3)` gives `8`: `.function(x)` turns the expression into the function `x |--> x^2 - 1`.
+8. `p(3)` gives an error, because an expression doesn't know what its variable is: you have to write `p(x=3)`. `p.function(x)(3)` gives `8`: `.function(x)` turns the expression into the function `x |--> x^2 - 1`.
 ::::

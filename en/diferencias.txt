@@ -20,3 +20,25 @@
 26-rsa.md | cifras | El alfabeto inglés no tiene Ñ: de la N en adelante los códigos bajan uno. «HOLA AULA» → «HELLO CLASS», y el SOS interceptado se ha vuelto a cifrar. Los números están calculados con Sage.
 26-rsa.md | texto | Reto 6 con LOCK (da HE) en vez de HOLA (da LP); reto 5 con 1819 (HI) en vez de 2211 (LA). Corregido: el orden de p y q no cambia nada.
 27-exercise-maker.md | texto | El reto 7 cuenta ecuaciones, no hojas.
+00-how-to-read.md | texto | Corregido un error del original: el recuadro de los tres lenguajes está en todos los capítulos desde el 1, no en algunos.
+01-calculator.md | texto | Corregidos dos errores del original: factorizar también vale con fracciones (se pone preguntar si es primo); SR sale en la parte I, no en la II.
+02-preparser.md | texto | Corregido un error del original: preparse_file crea al principio todos los números, no solo los repetidos.
+03-symbolic.md | texto | Corregido un error del original: Sage solo llama a Maxima para confirmar que una igualdad es cierta.
+04-functions.md | texto | Corregido un error del original: Gauss y Euclides no van con def; se citan la pendiente de la secante, las sumas de Riemann y RSA.
+05-plots.md | cifras | El 1000 lleva coma de millares. Corregidos errores del original: 235 son los puntos de la curva, no las veces que se calcula f; las curvas se cortan dos veces; no todo parámetro da un deslizador; en la parte III no hay dibujos.
+06-limits.md | texto | Corregido un error del original: la parte V no habla de oo.
+07-derivatives.md | texto | Corregido un error del original: los coeficientes de Taylor son las derivadas divididas por factoriales. «Curvatura» → «concavity».
+08-integrals.md | texto | Corregidos errores del original: la integral numérica siempre contesta, pero no siempre acierta; x^x no tiene primitiva con una fórmula cerrada.
+09-series.md | texto | Corregidos errores del original: el coeficiente es el de (x − a)^k; en la línea que da error no sale el recuadro; el capítulo 11 no usa series.
+11-differential-equations.md | texto | Corregido un error del original: y′ = x² + y² es una ecuación de Riccati, no «la».
+12-matrices.md | texto | Corregido un error del original: N^12 no hace doce productos (hace cuatro).
+13-gauss.md | cifras | «Distinto de 0» → «nonzero». Corregido un error del original: el resto es de unas 10⁻¹⁶, no 10⁻¹⁷.
+15-kernel.md | texto | Corregido un error del original: el rango por filas y por columnas coincide en toda matriz, no solo en las cuadradas.
+16-eigenvalues.md | texto | Corregidos errores del original: M no es un bloque de Jordan, lo es su forma; «ningún vector» es «ninguno que no sea 0»; la precisión que se pierde es la raíz cuadrada.
+17-primes.md | texto | Corregido un error del original: SymPy también tiene un anillo para los restos (lo mismo en el capítulo 18).
+18-polynomials.md | texto | AA no sale en el capítulo 16; sale QQbar.
+21-parents.md | texto | Corregido un error del original: lo que Sage apunta de un padre vale mientras ese padre exista, no toda la sesión.
+22-coercion.md | texto | Corregido un error del original: QQ(q) es el racional más sencillo que se redondea a q, no el que se escribe igual.
+23-exact-and-approximate.md | texto | Corregido un error del original: RDF escribe hasta 17 cifras, no siempre 17.
+26-rsa.md | texto | Corregido un error del original: el capítulo 17 no explica los cuadrados sucesivos.
+27-exercise-maker.md | texto | Corregidos dos errores del original: las cuentas del paso 1 son de enteros de Sage, porque a sale de una lista de Sage; con determinante ±1, Gauss puede dar fracciones, aunque se puede hacer sin ellas.

@@ -11,7 +11,7 @@ subtitle: Points, lines and paths, and a matrix that knows everything about them
 
 Chapter 19 ended with a figure: 23 people as points and one line for each pair, 253 in all. If you only join the pairs who know each other, or the cities with a direct road, you get a different drawing, with fewer lines.
 
-That drawing is a **graph**. The points are called **vertices**, and the lines, **edges**. What matters isn't where the points are drawn, but who is joined to whom.
+That drawing is a **graph**. The points are called **vertices**, and the lines are called **edges**. What matters isn't where the points are drawn, but who is joined to whom.
 
 ## The question
 
@@ -19,7 +19,7 @@ How do you store a graph in a program? How do you find the shortest path between
 
 ## The idea
 
-- A graph can be stored as a **dictionary of neighbors**: each vertex, with the list of vertices it's joined to.
+- A graph can be stored as a **dictionary of neighbors**: each vertex comes with the list of the vertices it's joined to.
 - **Breadth-first search** (BFS) finds the distances from a vertex: first its neighbors, then the neighbors of its neighbors…
 - Sage has the class **`Graph`** and a catalog of famous graphs, **`graphs`**. With them, counting, finding paths or comparing graphs takes a single line.
 - The **adjacency matrix** turns the graph into a matrix of 0s and 1s. Its powers, its characteristic polynomial and its determinant count things about the graph.
@@ -33,7 +33,7 @@ Six vertices, from A to F, and seven edges. The dictionary `neighbors` says, for
 The search uses a **queue**: a list where you join at the end and leave from the front. The first to arrive is the first to be served.
 
 :::{tip} Predict
-A is at distance 0 from itself. B and C, at distance 1. At what distance is F?
+A is at distance 0 from itself. B and C are at distance 1. How far away is F?
 :::
 
 ```{code-cell} sage
@@ -50,7 +50,7 @@ dist
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/20-graphs-1.json","config":{"titulo":"First the neighbors, then the neighbors of the neighbors","etiqueta":"breadth-first search · queue · dictionary","idea":"The queue starts with A. Each time, the first one leaves, and those of its neighbors that don't have a distance yet join at the end, with one more unit. When it's over, dist says how far each vertex is from A: F, at 3.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true}}
+{"archivo":"datos/trazas/20-graphs-1.json","config":{"titulo":"First the neighbors, then the neighbors of the neighbors","etiqueta":"breadth-first search · queue · dictionary","idea":"The queue starts with A. Each time, the first one leaves, and its neighbors that don't have a distance yet join at the end, with a distance one greater. When it's over, dist says how far each vertex is from A: F is at distance 3.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true}}
 ```
 
 - A leaves, and B and C join, with distance `1`.
@@ -83,15 +83,15 @@ G.plot(layout='circular')
 
 - `G.order()` prints `6`: the **order** is the number of vertices.
 - `G.size()` prints `7`: the **size** is the number of edges.
-- `G.degree('C')` prints `3`: the **degree** of a vertex is the number of edges that leave it.
+- `G.degree('C')` prints `3`: the **degree** of a vertex is the number of edges that meet at it.
 - `G.shortest_path('A', 'F')` prints `['A', 'B', 'D', 'F']`, and `G.distance('A', 'F')` prints `3`, like `dist['F']` in section 1. Sage does a breadth-first search too, but from A and from F at the same time, until they meet (its algorithm is called `BFS_Bid`, for *bidirectional*).
 - `G.plot(layout='circular')` draws the graph with the vertices in a circle. Without `layout`, Sage places them with a bit of randomness, and the drawing may change from one time to the next. But the graph is the same: all that matters is who is joined to whom.
 
-**Trap:** `G.order()`, `G.size()` and `G.distance('A', 'F')` give **Python** integers, not Sage ones. And `G` doesn't have a parent like ZZ or QQ, but its class, `Graph`. What this chapter leaves open comes from there.
+**Trap:** `G.order()`, `G.size()` and `G.distance('A', 'F')` give **Python** integers, not Sage ones. And the label on `G` isn't a parent, like ZZ or QQ, but its class, `Graph`. What this chapter leaves open comes from there.
 
 ### 3 · Counting edges: the handshake
 
-If in a room with 23 people each one shakes hands with all the others, how many handshakes are there? It's the **complete graph** on 23 vertices, where every pair is joined.
+If each person in a room of 23 shakes hands with everyone else, how many handshakes are there? It's the **complete graph** on 23 vertices, where every pair is joined.
 
 ```{code-cell} sage
 K = graphs.CompleteGraph(23)
@@ -144,13 +144,13 @@ P.spanning_trees_count()
 - `p = A.charpoly()` is a polynomial in ZZ[x] of degree 10. **LinBox** calculates it, because the matrix is over ZZ (the one in chapter 16, over QQ, was FLINT's job).
 - `p.factor()` prints `(x - 3) * (x + 2)^4 * (x - 1)^5`. This time **NTL** factors it: for polynomials in ZZ[x] of degree less than 30, Sage chooses this library.
 - The eigenvalues are 3, −2 (four times) and 1 (five times). The 3 is the degree: in a graph where every vertex has degree *d*, *d* is always an eigenvalue.
-- `P.spanning_trees_count()` prints `2000`. A **spanning tree** is a way of keeping 9 of the 15 edges without closing any cycle and without leaving any vertex loose.
+- `P.spanning_trees_count()` prints `2000`. A **spanning tree** is a way of keeping 9 of the 15 edges without forming any cycles and without leaving any vertex out.
 
 To count them, Sage uses **Kirchhoff's theorem**: the number of spanning trees is the determinant of a 9×9 matrix of integers, which FLINT calculates. The eigenvalues give the same number: (1/10)·5⁴·2⁵ = 2000.
 
 ::::{div}
 :class: afondo
-### 5 · Two graphs that are the same one
+### 5 · Two graphs that are the same
 
 The **Kneser graph** K(5, 2) is built in a different way. Its vertices are the pairs from {1, 2, 3, 4, 5}, binomial(5, 2) = 10, and two pairs are joined if they have no number in common.
 
@@ -165,11 +165,11 @@ P.automorphism_group().order()
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/20-graphs-5.json","config":{"titulo":"Petersen, in disguise","etiqueta":"Kneser · isomorphism · symmetries","idea":"K(5, 2) has 10 vertices and 15 edges, like Petersen. And it's more than a resemblance: there is a way of renaming its vertices that turns one into the other. Petersen has 120 symmetries, as many as the ways of reordering 1, 2, 3, 4 and 5.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/20-graphs-5.json","config":{"titulo":"Petersen, in disguise","etiqueta":"Kneser · isomorphism · symmetries","idea":"K(5, 2) has 10 vertices and 15 edges, like Petersen. And it's more than a resemblance: there is a way of renaming its vertices that turns one into the other. Petersen has 120 symmetries, as many as there are ways to reorder 1, 2, 3, 4 and 5.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `K.order()` prints `10`, and `K.size()` prints `15`.
-- `K.neighbors(Set([1, 2]))` prints `[{3, 4}, {3, 5}, {4, 5}]`: the pairs that touch neither the 1 nor the 2. Each vertex has degree binomial(3, 2) = 3, as in Petersen.
+- `K.neighbors(Set([1, 2]))` prints `[{3, 4}, {3, 5}, {4, 5}]`: the pairs that contain neither 1 nor 2. Each vertex has degree binomial(3, 2) = 3, as in Petersen.
 - `K.is_isomorphic(P)` prints `True`. Two graphs are **isomorphic** if you can rename the vertices of one to get exactly the other.
 - `P.automorphism_group().order()` prints `120`. A **symmetry** of the graph (an *automorphism*) is a renaming that leaves it the same, and the Petersen graph has 120.
 
@@ -198,24 +198,24 @@ NetworkX counts the trees with decimals: its determinant has a rounding error, l
 
 - The complete graph on 23 vertices has binomial(23, 2) = 253 edges: the pairs in the birthday problem from chapter 19.
 - The adjacency matrix is a matrix of integers like those in chapter 12, and its characteristic polynomial and its eigenvalues are the ones from chapter 16.
-- Factoring the characteristic polynomial connects with chapter 18. But this time it's in ZZ[x], and it isn't done by PARI but by NTL.
+- Factoring the characteristic polynomial connects with chapter 18. But this time it's in ZZ[x], and NTL does it, not PARI.
 - The 120 symmetries of the Petersen graph are the 5! = 120 permutations from chapter 19.
 
 ## What is still missing
 
-Up to now, every Sage value carried a label: `ZZ`, `QQ`, `GF(7)`, `QQ[x]`, `Mat(10×10, ZZ)`… It's its **parent**, the set it belongs to. But `G` has no parent, and its label is its class, `Graph`. And `G.order()` gives a Python integer, not one in ZZ.
+Up to now, every Sage value has carried a label: `ZZ`, `QQ`, `GF(7)`, `QQ[x]`, `Mat(10×10, ZZ)`… That label is its **parent**, the set it belongs to. But `G` has no parent, and its label is its class, `Graph`. And `G.order()` gives a Python integer, not one in ZZ.
 
-What exactly is a parent? Why do an integer and a matrix have one, and a graph doesn't? And what does Sage do when you add two things with different parents, like `1 + 1/2`? That is Part V, which starts with chapter 21, **Parents and elements**.
+What exactly is a parent? Why do an integer and a matrix have one, when a graph doesn't? And what does Sage do when you add two things with different parents, like `1 + 1/2`? That is Part V, which starts with chapter 21, **Parents and elements**.
 
 ## Exercises
 
-1. **A hexagon.** What do `C = graphs.CycleGraph(6)`, `C.order()` and `C.size()` give?
+1. **A hexagon.** With `C = graphs.CycleGraph(6)`, what do `C.order()` and `C.size()` give?
 
-2. **Ten people.** What does `graphs.CompleteGraph(10).size()` give? And the sum of its degrees?
+2. **Ten people.** What does `graphs.CompleteGraph(10).size()` give? And what is the sum of its degrees?
 
 3. **No crossings.** A graph is **planar** if it can be drawn without any edges crossing. What do `graphs.CompleteGraph(4).is_planar()` and `graphs.CompleteGraph(5).is_planar()` give?
 
-4. **Coloring.** The **chromatic number** is the smallest number of colors you need to paint the vertices so that no two neighbors have the same one. What does `chromatic_number()` give for `graphs.CycleGraph(5)`, `graphs.CycleGraph(6)` and `graphs.PetersenGraph()`?
+4. **Coloring.** The **chromatic number** is the smallest number of colors you need to paint the vertices so that no two neighbors have the same color. What does `chromatic_number()` give for `graphs.CycleGraph(5)`, `graphs.CycleGraph(6)` and `graphs.PetersenGraph()`?
 
 5. **Trees of K₄.** What does `graphs.CompleteGraph(4).spanning_trees_count()` give?
 
@@ -223,9 +223,9 @@ What exactly is a parent? Why do an integer and a matrix have one, and a graph d
 
 ::::{div}
 :class: afondo
-7. **Cayley's formula.** What does `spanning_trees_count()` give for `graphs.CompleteGraph(5)` and `graphs.CompleteGraph(6)`? Compare them with 5³ and 6⁴.
+7. **Cayley's formula.** What does `spanning_trees_count()` give for `graphs.CompleteGraph(5)` and `graphs.CompleteGraph(6)`? Compare the results with 5³ and 6⁴.
 
-8. **One bridge less.** In the program from section 3, add `M.delete_edge('A', 'B')` after creating `M`. What do `M.degree()`, `M.is_eulerian()` and `M.is_eulerian(path=True)` give?
+8. **One fewer bridge.** In the program from section 3, add `M.delete_edge('A', 'B')` after creating `M`. What do `M.degree()`, `M.is_eulerian()` and `M.is_eulerian(path=True)` give?
 ::::
 
 ## Answers
@@ -234,7 +234,7 @@ What exactly is a parent? Why do an integer and a matrix have one, and a graph d
 2. `45` = binomial(10, 2). The sum of the degrees is 10·9 = `90`, twice 45.
 3. `True` and `False`: K₄ can be drawn without crossings, as a triangle with a point in the middle; K₅ can't.
 4. `3`, `2` and `3`. An even cycle can be painted by alternating two colors; an odd one needs a third.
-5. `16` = 4²: of the 6 edges of K₄, there are 16 ways to keep 3 that join the 4 vertices without cycles.
+5. `16` = 4²: there are 16 ways to keep 3 of the 6 edges of K₄ so that they join the 4 vertices without cycles.
 6. `{'F': 0, 'D': 1, 'E': 1, 'B': 2, 'C': 2, 'A': 3}`: edges work in both directions, and A is at distance 3 from F.
 
 ::::{div}

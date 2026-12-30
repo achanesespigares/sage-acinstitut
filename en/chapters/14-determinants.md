@@ -19,20 +19,20 @@ How do you calculate the determinant and the inverse in Sage, and what are they 
 
 ## The idea
 
-- **`A.det()`** (or `A.determinant()`) gives the determinant. With matrices over `QQ`, **FLINT** calculates it; with matrices over GF(*p*), **LinBox**.
-- **`A.inverse()`**, `A^-1` or `~A` give the inverse *A*⁻¹, the one that satisfies *A*·*A*⁻¹ = I. FLINT calculates this one too.
+- **`A.det()`** (or `A.determinant()`) gives the determinant. With matrices over `QQ`, **FLINT** calculates it; with matrices over GF(*p*), **LinBox** does.
+- **`A.inverse()`**, `A^-1` or `~A` gives the inverse *A*⁻¹, the one that satisfies *A*·*A*⁻¹ = I. FLINT calculates this one too.
 - With the inverse, the system *A*·*x* = *b* is solved in one stroke: *x* = *A*⁻¹·*b*.
 
-And before that, **Cramer's** rule: a 2×2 system is solved with three determinants and two divisions.
+But first comes **Cramer's** rule: a 2×2 system is solved with three determinants and two divisions.
 
 ## Building it
 
 ### 1 · Cramer by hand
 
-For *x* + 2*y* = 5, 3*x* − *y* = 1: *D* is the determinant of the coefficients; *D*ₓ, the same one with the column of *x* replaced by the constant terms; *D*ᵧ, with the column of *y* replaced. Then *x* = *D*ₓ/*D* and *y* = *D*ᵧ/*D*.
+For *x* + 2*y* = 5, 3*x* − *y* = 1: *D* is the determinant of the coefficients; *D*ₓ is the same determinant with the *x* column replaced by the constant terms, and *D*ᵧ is the same with the *y* column replaced. Then *x* = *D*ₓ/*D* and *y* = *D*ᵧ/*D*.
 
 :::{tip} Predict
-*D* = 1·(−1) − 2·3. What is it? What would happen if it were 0?
+*D* = 1·(−1) − 2·3. What is its value? What would happen if it were 0?
 :::
 
 ```{code-cell} sage
@@ -51,8 +51,8 @@ y = Dy/D
 ```
 
 - `D` is `-7`: 1·(−1) − 2·3 = −1 − 6.
-- `Dx` is `-7`: the column of *x*, (1, 3), replaced by (5, 1): 5·(−1) − 2·1.
-- `Dy` is `-14`: the column of *y*, (2, −1), replaced by (5, 1): 1·1 − 5·3.
+- `Dx` is `-7`: the *x* column, (1, 3), replaced by (5, 1): 5·(−1) − 2·1.
+- `Dy` is `-14`: the *y* column, (2, −1), replaced by (5, 1): 1·1 − 5·3.
 - `x` is `1` and `y` is `2`, both in `QQ`: dividing Sage integers gives fractions, even when they divide exactly.
 
 If *D* were 0, the divisions would give a `ZeroDivisionError`: there is no unique solution. Cramer's rule is good for 2×2 and 3×3; for large matrices it's much slower than Gauss. This program uses only integers and fractions, and the lab runs all of it in the browser.
@@ -79,7 +79,7 @@ C = matrix(QQ, [[0, 1], [1, 0]])
 - `s` is `-7`: swapping two rows changes the **sign** of the determinant.
 - `(B*C).det() == B.det()*C.det()` prints `True`: det(*B*·*C*) = 2 and det(*B*)·det(*C*) = (−2)·(−1) = 2.
 
-Other rules, checked with Sage: the determinant of the transpose is the same (`A.transpose().det()` gives `7`); that of a triangular matrix is the product of the diagonal; and multiplying a 3×3 matrix by 2 multiplies the determinant by 2³ = 8 (`(2*A).det()` gives `56`).
+Other rules, checked with Sage: the determinant of the transpose is the same (`A.transpose().det()` gives `7`); the determinant of a triangular matrix is the product of its diagonal entries; and multiplying a 3×3 matrix by 2 multiplies the determinant by 2³ = 8 (`(2*A).det()` gives `56`).
 
 ### 3 · The inverse
 
@@ -94,7 +94,7 @@ R.submatrix(0, 3) == Ai
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/14-determinants-3.json","config":{"titulo":"Undoing a matrix","etiqueta":"inverse · Gauss–Jordan","idea":"A⁻¹ has sevenths in every box: it is 1/7 times a matrix of integers, and 7 is det(A). A⁻¹·b gives the solution (1, 2, 3). Gauss on [A | I] leaves [I | A⁻¹]: the right half is the inverse.","columnas":["Ai","x"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/14-determinants-3.json","config":{"titulo":"Undoing a matrix","etiqueta":"inverse · Gauss–Jordan","idea":"A⁻¹ has sevenths in every entry: it is 1/7 times a matrix of integers, and 7 is det(A). A⁻¹·b gives the solution (1, 2, 3). Gauss on [A | I] leaves [I | A⁻¹]: the right half is the inverse.","columnas":["Ai","x"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `Ai` is `[-1/7 3/7 2/7]` / `[3/7 -2/7 1/7]` / `[5/7 -1/7 -3/7]`. All the denominators are 7, the determinant: the inverse of a matrix of integers is 1/det times a matrix of integers.
@@ -122,7 +122,7 @@ M.inverse()
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/14-determinants-4.json","config":{"titulo":"Det = 0, no way back","etiqueta":"singular matrices · QQ against GF(5)","idea":"det(B) = 0: B has no inverse. C has det −5 and can be inverted in QQ, with fifths. The same matrix in GF(5) has det 0, because −5 leaves remainder 0 when divided by 5: there it has no inverse, and Sage gives an error.","columnas":["d","Ci","e"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/14-determinants-4.json","config":{"titulo":"Det = 0, no way back","etiqueta":"singular matrices · QQ versus GF(5)","idea":"det(B) = 0: B has no inverse. C has det −5 and can be inverted in QQ, with fifths. The same matrix in GF(5) has det 0, because −5 leaves remainder 0 when divided by 5: there it has no inverse, and Sage gives an error.","columnas":["d","Ci","e"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `d` is `0`. `B.inverse()` would give `ZeroDivisionError: input matrix must be nonsingular`: *B* is **singular**.
@@ -130,7 +130,7 @@ M.inverse()
 - `e` is `0`, in GF(5). The box says LinBox: in Sage's code, the determinant of these matrices calls `linbox_det` when *p* is prime and greater than 2.
 - The last line gives `ZeroDivisionError: input matrix must be nonsingular`. To invert, you have to divide by the determinant, and in GF(5), −5 = 0.
 
-A matrix is invertible if its determinant has an inverse **in its ring**. In `QQ`, all it takes is that it isn't 0. In GF(5) too, but there −5 **is** 0. In `ZZ`, it would have to be ±1 (although `inverse` of a matrix over `ZZ` always returns one over `QQ`: exercise 8 explains it).
+A matrix is invertible if its determinant has an inverse **in its ring**. In `QQ`, it just has to be different from 0. The same goes for GF(5), but there −5 **is** 0. In `ZZ`, it would have to be ±1 (although the `inverse` of a matrix over `ZZ` is always a matrix over `QQ`: exercise 8 explains why).
 
 ::::{div}
 :class: afondo
@@ -148,12 +148,12 @@ e = (gR - g)/g
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/14-determinants-5.json","config":{"titulo":"Almost singular","etiqueta":"Hilbert · QQ against RR","idea":"The determinant of the 10×10 Hilbert matrix has 53 digits in its denominator. Its exact inverse has integers of up to 13 digits. In RR, the last box comes back with a relative error of one ten-thousandth, even though every number has 16 digits.","columnas":["g","gR","e"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/14-determinants-5.json","config":{"titulo":"Almost singular","etiqueta":"Hilbert · QQ versus RR","idea":"The determinant of the 10×10 Hilbert matrix has 53 digits in its denominator. Its exact inverse has integers of up to 13 digits. In RR, the last entry comes back with a relative error of about one ten-thousandth, even though every number has 16 digits.","columnas":["g","gR","e"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
-- `d` is 1 divided by a 53-digit integer: it isn't 0, but almost.
-- `g` is `44914183600`: the last box of the exact inverse. All the boxes of *H*⁻¹ are **integers**, the largest with 13 digits.
-- `gR` is `4.49089405783196e10`: the same box calculated in `RR`. It's close, but not equal.
+- `d` is 1 divided by a 53-digit integer: it isn't 0, but it's very close.
+- `g` is `44914183600`: the last entry of the exact inverse. All the entries of *H*⁻¹ are **integers**, the largest with 13 digits.
+- `gR` is `4.49089405783196e10`: the same entry calculated in `RR`. It's close, but not equal.
 - `e` is `-0.000116734208664518`: a relative error of more than one ten-thousandth, even though every number in `RR` has about 16 digits.
 
 When you invert an almost singular matrix, the small rounding errors are **amplified** enormously: here about 12 of the 16 digits are lost. With 12×12, the error is already 6%. With exact fractions nothing is lost: `QQ` gives the exact integers, even if it takes longer.
@@ -161,7 +161,7 @@ When you invert an almost singular matrix, the small rounding errors are **ampli
 
 :::{admonition} The same idea in three languages
 :class: seealso
-Determinant and inverse of the matrix *A* in this chapter, the singular matrix *B* and the last box of the inverse of the 10×10 Hilbert matrix (checked with Sage 10.8, SymPy 1.14 and Julia 1.13):
+Determinant and inverse of the matrix *A* in this chapter, the singular matrix *B* and the last entry of the inverse of the 10×10 Hilbert matrix (checked with Sage 10.8, SymPy 1.14 and Julia 1.13):
 
 | | Sage | Python with SymPy | Julia |
 |---|---|---|---|
@@ -170,19 +170,19 @@ Determinant and inverse of the matrix *A* in this chapter, the singular matrix *
 | *B*⁻¹ (det 0) | `ZeroDivisionError: input matrix must be nonsingular` | `NonInvertibleMatrixError` | `SingularException` |
 | Hilbert 10×10 | exact `44914183600`; in `RR`, `4.49089405783196e10` | `44914183600` | with fractions, `44914183600//1`; with `Float64`, `4.4910393592051476e10` |
 
-By default Julia calculates the determinant with decimals (by LU factorization) and gives `7.000000000000001` for a matrix of integers. With the decimals of the Hilbert matrix, Julia and Sage go wrong **differently** (4.49104·10¹⁰ against 4.49089·10¹⁰): each one piles up its own rounding, and neither gets the fifth digit right.
+By default Julia calculates the determinant with decimals (by LU factorization) and gives `7.000000000000001` for a matrix of integers. With the decimals of the Hilbert matrix, Julia and Sage go wrong **differently** (4.49104·10¹⁰ versus 4.49089·10¹⁰): each one piles up its own rounding errors, and neither gets the fifth digit right.
 :::
 
 ## Connections
 
-- The determinant settles the Rouché–Capelli case in chapter 13 for square matrices: det ≠ 0 is the same as maximum rank and a unique solution.
-- The inverse with `rref` on [*A* | I] is Gauss's method from chapter 13, applied to three systems at once (one for each column of I).
+- The determinant settles the Rouché–Capelli case in chapter 13 for square matrices: det ≠ 0 is the same as full rank and a unique solution.
+- The inverse with `rref` on [*A* | I] is Gaussian elimination from chapter 13, applied to three systems at once (one for each column of I).
 - In GF(*p*) from chapter 12, a matrix is invertible if its determinant isn't a multiple of *p*.
 - The Hilbert matrix repeats the lesson from chapter 1: the decimals in `RR` have about 16 digits, and an ill-conditioned calculation eats them up.
 
 ## What is still missing
 
-A singular matrix flattens space: *B* takes all of space to a plane, because its rank is 2. Which vectors are lost along the way (the ones that end up at 0)? And which vectors come out (the ones that make up that plane)? They are the **kernel** and the **image**, two vector spaces with their bases. That is chapter 15, **Kernel, image and bases**.
+A singular matrix flattens space: *B* takes all of space to a plane, because its rank is 2. Which vectors are lost along the way (the ones that end up at 0)? And which vectors come out (the ones that make up that plane)? Those are the **kernel** and the **image**, two vector spaces with their bases. That is chapter 15, **Kernel, image and bases**.
 
 ## Exercises
 
@@ -208,7 +208,7 @@ A singular matrix flattens space: *B* takes all of space to a plane, because its
 ## Answers
 
 1. `1` and `[ 3 -1]` / `[-5  2]`. The determinant is 1, so dividing by it doesn't create fractions: the inverse of a 2×2 matrix is [*d* −*b*; −*c* *a*]/det.
-2. `24` = 2·3·4, the product of the diagonal.
+2. `24` = 2·3·4, the product of the diagonal entries.
 3. Multiplying the matrix by 2 multiplies **each of the 3 rows** by 2, and each row multiplies the determinant by 2: 2³·7 = 56.
 4. `[ 0  1]` / `[-1  0]`: it rotates by 90° in the opposite direction, undoing the rotation.
 5. `2` and `[4 6]` / `[2 4]`. In GF(7), −5 = 2, which isn't 0, and 1/2 = 4 (because 2·4 = 8 leaves remainder 1). `M*M.inverse()` gives `[1 0]` / `[0 1]`.
@@ -217,5 +217,5 @@ A singular matrix flattens space: *B* takes all of space to a plane, because its
 ::::{div}
 :class: afondo
 7. `1/7`. Since *A*·*A*⁻¹ = I, det(*A*)·det(*A*⁻¹) = det(I) = 1, and det(*A*⁻¹) = 1/det(*A*).
-8. `[ 1 -1]` / `[-1  2]`, in `Full MatrixSpace of 2 by 2 dense matrices over Rational Field`. The entries are integers, but Sage's documentation says that the inverse is given over the **fraction field** of the ring (*over the fraction field*), and that of `ZZ` is `QQ`: it doesn't check whether the determinant is ±1. To have it in `ZZ`, you convert it: `matrix(ZZ, M.inverse())`.
+8. `[ 1 -1]` / `[-1  2]`, in `Full MatrixSpace of 2 by 2 dense matrices over Rational Field`. The entries are integers, but Sage's documentation says that the inverse is given “over the **fraction field**” of the ring, and the fraction field of `ZZ` is `QQ`: Sage doesn't check whether the determinant is ±1. To get it in `ZZ`, you convert it: `matrix(ZZ, M.inverse())`.
 ::::

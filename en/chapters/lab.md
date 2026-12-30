@@ -11,7 +11,7 @@ In the other books in the collection, the lab runs your code in the browser itse
 | **Sage in the browser** | Your program, run and drawn right here, as in the chapters | Works with integers, fractions and decimals; it grows with the book |
 | **Real Sage on the page** | Full Sage in SageMathCell, Sage's public server, without leaving this page | Works |
 | **Sage in the cloud with a notebook** | CoCalc, for saving your work | Works, with an account |
-| **Sage on your computer** | Sage installed on your own machine: the proper way to work | Works |
+| **Sage on your computer** | Sage installed on your own machine: the way to do serious work | Works |
 :::
 
 ## 1 · Sage in the browser
@@ -23,9 +23,9 @@ Write your program, or pick an example, and press **Run and watch**. The **Real 
 ```
 
 :::{note} How it works internally
-Sage is Python plus hundreds of compiled programs (PARI, FLINT, Maxima, GAP…), and that doesn't fit in a browser. What runs here is real Python, thanks to [Pyodide](https://pyodide.org/), with a **mini-Sage** written for this book. It does the same as Sage with integers (`ZZ`), fractions (`QQ`) and 53-bit decimals (`RR`): each value with its parent, the coercion between them and the same way of printing them. Before that, your program goes through the **Sage preparser**, the very one Sage uses, copied as is. The tracer is also the same one that draws the chapters.
+Sage is Python plus hundreds of compiled programs (PARI, FLINT, Maxima, GAP…), and that doesn't fit in a browser. What runs here is real Python, thanks to [Pyodide](https://pyodide.org/), with a **mini-Sage** written for this book. It does the same thing Sage does with integers (`ZZ`), fractions (`QQ`) and 53-bit decimals (`RR`): each value with its parent, the coercion between them and the same way of printing them. Before that, your program goes through the **Sage preparser**, the very one Sage uses, copied as is. The tracer is also the same one that draws the chapters.
 
-To keep it from straying even a hair from Sage, a test bench runs each program with the mini-Sage and with the real Sage, and compares the two traces step by step: values, parents, console, errors and who does the calculation. When there is something it can't do, such as a symbolic variable or an integral, **it says so** and sends you to real Sage, instead of making up a result.
+To keep it from straying even a hair from Sage, a test suite runs each program with mini-Sage and with real Sage, and compares the two traces step by step: values, parents, console, errors and who does the calculation. When there is something it can't do, such as a symbolic variable or an integral, **it says so** and sends you to real Sage, instead of making up a result.
 :::
 
 ## 2 · Real Sage on the page
@@ -44,7 +44,7 @@ To save what you do and come back another day, [CoCalc](https://cocalc.com/featu
 
 ## 4 · Sage on your computer
 
-This is the proper way to work. The [official installation guide](https://doc.sagemath.org/html/en/installation/index.html) recommends:
+This is the way to do serious work. The [official installation guide](https://doc.sagemath.org/html/en/installation/index.html) recommends:
 
 - **macOS**: the Sage app prepared by the 3-manifolds project, signed and ready to install, or conda as on Linux.
 - **Linux**: conda. With [Miniforge](https://github.com/conda-forge/miniforge) installed, type in the terminal:

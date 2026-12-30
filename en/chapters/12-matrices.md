@@ -9,9 +9,9 @@ subtitle: Over ℚ, ℝ and GF(p), and why it matters where the entries live
 
 ## Starting point
 
-A shop sells three products at 1, 2 and 3 euros. A customer takes 4 of the first, returns 1 of the second and buys half a kilo of the third. What they pay is 1·4 + 2·(−1) + 3·½ = 7/2 euros: you multiply the numbers in two lists position by position and add up. That is the **dot product** of two vectors.
+A store sells three products at 1, 2 and 3 euros. A customer takes 4 of the first, returns 1 of the second and buys half a kilo of the third. What they pay is 1·4 + 2·(−1) + 3·½ = 7/2 euros: you multiply the numbers in two lists position by position and add up the results. That is the **dot product** of two vectors.
 
-**Vectors** are lists of numbers that can be added and multiplied by numbers. **Matrices** are tables of numbers that transform vectors: they rotate, stretch, mix. They are how we write systems of equations, the rotations in a video game or the solutions of the spring in chapter 11.
+**Vectors** are lists of numbers that can be added and multiplied by numbers. **Matrices** are tables of numbers that transform vectors: they rotate, stretch, mix. They are how we write systems of equations, the rotations in a video game or the solutions of the spring equation in chapter 11.
 
 ## The question
 
@@ -24,13 +24,13 @@ In Sage, a vector or a matrix **has a parent**, like the numbers in chapter 1. T
 - `vector(QQ, [1, 2, 3])` lives in *Vector space of dimension 3 over Rational Field*. This book shortens it to **`QQ^3`**, which is how you write it in Sage.
 - `matrix(QQ, [[1, 2], [3, 4]])` lives in *Full MatrixSpace of 2 by 2 dense matrices over Rational Field*. This book shortens it to **`Mat(2×2, QQ)`**.
 
-The ring decides how the calculations are done, and also **who** does them: matrices of integers and fractions are handled by FLINT; those over GF(*p*), by LinBox; those of decimals, entry by entry with MPFR.
+The ring decides how the calculations are done, and also **who** does them: FLINT handles matrices of integers and fractions; LinBox handles matrices over GF(*p*); and matrices of decimals are calculated entry by entry with MPFR.
 
 ## Building it
 
 ### 1 · The dot product by hand
 
-Before using `vector`, the dot product with Python lists and a loop: multiply position by position and keep adding.
+Before using `vector`, let's calculate the dot product with Python lists and a loop: multiply position by position and keep adding.
 
 ```{code-cell} sage
 u = [1, 2, 3]
@@ -69,7 +69,7 @@ r = u.norm()
 - `u` is `(1, 2, 3)`, with parentheses, and its label is `QQ^3`: the vectors with 3 rational components.
 - `w` is `(5, 1, 7/2)`: the sum, component by component.
 - `d` is `(2, 4, 6)`: each component times 2.
-- `p` is `7/2`, in `QQ`: between two vectors, `*` is the **dot product**. A vector times a vector gives a number.
+- `p` is `7/2`, in `QQ`: with two vectors, `*` is the **dot product**. A vector times a vector gives a number.
 - `r` is `sqrt(14)`, in `SR`: the length of the vector, √(1² + 2² + 3²), exact.
 
 In calculations with vectors over `QQ`, the **Who does the calculation** box says GMP: Sage's code (`vector_rational_dense.pyx`) stores each component as a GMP fraction and adds with `mpq_add`.
@@ -79,7 +79,7 @@ In calculations with vectors over `QQ`, the **Who does the calculation** box say
 A matrix is written as a list of rows. The product of two matrices combines rows of the first with columns of the second.
 
 :::{tip} Predict
-For numbers, 2·3 = 3·2. Will *A*·*B* be equal to *B*·*A* with matrices?
+For numbers, 2·3 = 3·2. Will *A*·*B* be equal to *B*·*A* for matrices too?
 :::
 
 ```{code-cell} sage
@@ -93,7 +93,7 @@ y = A*vector(QQ, [1, 1])
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/12-matrices-3.json","config":{"titulo":"A·B isn't B·A","etiqueta":"matrix · product · transpose","idea":"B swaps things: on the right (A·B) it swaps the columns of A; on the left (B·A), the rows. That is why A·B and B·A are different. A matrix times a vector gives another vector.","columnas":["C","D","t","y"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/12-matrices-3.json","config":{"titulo":"A·B isn't B·A","etiqueta":"matrix · product · transpose","idea":"B swaps things: on the right (A·B) it swaps the columns of A; on the left (B·A) it swaps the rows. That is why A·B and B·A are different. A matrix times a vector gives another vector.","columnas":["C","D","t","y"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `A` is the table `[1 2]` / `[3 4]`, with the label `Mat(2×2, QQ)`.
@@ -146,7 +146,7 @@ Q == identity_matrix(RR, 2)
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/12-matrices-5.json","config":{"titulo":"A full turn, or almost","etiqueta":"SR against RR","idea":"In SR, R¹² is exactly the identity. In RR, each of the products rounds, and after twelve rotations there are leftovers of 10⁻¹⁶ off the diagonal: Q isn't the identity.","columnas":["P","Q"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/12-matrices-5.json","config":{"titulo":"A full turn, or almost","etiqueta":"SR versus RR","idea":"In SR, R¹² is exactly the identity. In RR, each of the products rounds, and after twelve rotations there are leftovers of 10⁻¹⁶ off the diagonal: Q isn't the identity.","columnas":["P","Q"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `R` is `[1/2*sqrt(3) -1/2]` / `[1/2 1/2*sqrt(3)]`, in `Mat(2×2, SR)`: Sage has calculated cos(π/6) = √3/2 and sin(π/6) = 1/2 exactly.
@@ -155,7 +155,7 @@ Q == identity_matrix(RR, 2)
 - `Q` is `[0.999999999999999 -3.88578058618805e-16]` / `[3.88578058618805e-16 0.999999999999999]`: almost the identity, but not quite.
 - `Q == identity_matrix(RR, 2)` prints `False`.
 
-It's the same phenomenon as `0.1 + 0.2 == 0.3` in chapter 1, multiplied by twelve products. In a video game that rotates an object a little in every frame, those errors pile up and the object ends up deformed; that is why it's common to “fix” the matrix every so often. With exact entries there's no need.
+It's the same phenomenon as `0.1 + 0.2 == 0.3` in chapter 1, repeated in every product. In a video game that rotates an object a little in every frame, those errors pile up and the object ends up deformed; that is why it's common to “fix” the matrix every so often. With exact entries there's no need.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -168,23 +168,23 @@ Dot product, matrix product and a matrix modulo 5 (checked with Sage 10.8, SymPy
 | *A*·*B* | `matrix(QQ, [[1, 2], [3, 4]])*matrix(QQ, [[0, 1], [1, 0]])` gives `[2 1]` / `[4 3]` | `Matrix([[1, 2], [3, 4]])*Matrix([[0, 1], [1, 0]])` gives `Matrix([[2, 1], [4, 3]])` | `[1 2; 3 4] * [0 1; 1 0]` gives `[2 1; 4 3]` |
 | *M*² in GF(5) | `matrix(GF(5), [[1, 2], [3, 4]])^2` gives `[2 0]` / `[0 2]` | `(Matrix([[1, 2], [3, 4]])**2).applyfunc(lambda e: e % 5)` gives `Matrix([[2, 0], [0, 2]])` | `mod.([1 2; 3 4]^2, 5)` gives `[2 0; 0 2]` |
 
-Sage is the only one of the three in which the matrix **knows** that it lives in GF(5): SymPy and Julia calculate with integers and reduce at the end. In Julia, lists in square brackets already are vectors and matrices: `[1 2; 3 4]` is a matrix, and `'` transposes.
+Sage is the only one of the three in which the matrix **knows** that it lives in GF(5): SymPy and Julia calculate with integers and reduce at the end. In Julia, lists in square brackets are already vectors and matrices: `[1 2; 3 4]` is a matrix, and `'` transposes.
 :::
 
 ## Connections
 
 - The coercion from chapter 1 (ZZ ⊂ QQ → RR) works the same way with matrices: *A*/2 takes a matrix of integers to `QQ`.
 - The lists from chapter 2 and the `for` from chapter 6 do the dot product by hand; `vector` does it in a single operation.
-- The solutions of the spring in chapter 11, *K*₁ sin *x* + *K*₂ cos *x*, behave like the vectors (*K*₁, *K*₂): you can add them and multiply them by numbers.
+- The solutions of the spring equation in chapter 11, *K*₁ sin *x* + *K*₂ cos *x*, behave like the vectors (*K*₁, *K*₂): you can add them and multiply them by numbers.
 - The system *x* + *y* = 5, *x* − *y* = 1 from chapter 10 is *A*·(*x*, *y*) = (5, 1), with *A* = `[1 1]` / `[1 -1]`.
 
 ## What is still missing
 
-`solve` solved systems in chapter 10, but without saying **how**. With matrices, a system is *A*·*x* = *b*, and it's solved with Gauss's method: making zeros row by row. What steps does Sage take, and how can you tell whether the system has one solution, infinitely many or none? That is chapter 13, **Systems, rank and Gauss step by step**.
+`solve` solved systems in chapter 10, but without saying **how**. With matrices, a system is *A*·*x* = *b*, and you solve it with Gaussian elimination: making zeros row by row. What steps does Sage take, and how can you tell whether the system has one solution, infinitely many or none? That is chapter 13, **Systems, rank and Gauss step by step**.
 
 ## Exercises
 
-1. **Without naming the ring.** What is the parent of `vector([1, 2, 3])`? And that of `vector([1.0, 2, 3])`?
+1. **Without naming the ring.** What is the parent of `vector([1, 2, 3])`? What about the parent of `vector([1.0, 2, 3])`?
 
 2. **Cross product.** With `u` and `v` from section 2, what does `u.cross_product(v)` give? Check that it's perpendicular to `u`.
 
@@ -215,5 +215,5 @@ Sage is the only one of the three in which the matrix **knows** that it lives in
 ::::{div}
 :class: afondo
 7. `TypeError: unsupported operand parent(s) for +: 'Full MatrixSpace of 2 by 2 dense matrices over Rational Field' and 'Full MatrixSpace of 2 by 2 dense matrices over Finite Field of size 5'`. There is no coercion between QQ and GF(5): 1/2 is a number in QQ, but in GF(5) it's 3 (because 2·3 = 6 leaves remainder 1). Sage doesn't guess which of the two meanings you want.
-8. A `TypeError` of the same kind, with `'Full MatrixSpace of 2 by 3 dense matrices over Rational Field'` twice. To multiply, the number of columns of the first has to be the number of rows of the second, and 3 ≠ 2.
+8. A `TypeError` of the same kind, with `'Full MatrixSpace of 2 by 3 dense matrices over Rational Field'` twice. To multiply, the first matrix must have as many columns as the second has rows, and 3 ≠ 2.
 ::::

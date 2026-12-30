@@ -15,7 +15,7 @@ That is a **differential equation**: an equation in which the unknown isn't a nu
 
 ## The question
 
-How do you solve a differential equation with Sage? And what can you do when it has no solution with a formula?
+How do you solve a differential equation with Sage? And what can you do when the solution has no formula?
 
 ## The idea
 
@@ -54,14 +54,14 @@ for k in [1..4]:
 ```
 
 - On the first pass, *y* goes from `1` to `1 + 1/4·1 = 5/4`.
-- Each pass adds to *y* a quarter of itself, so it multiplies it by 5/4. After 4 passes, *y* is (5/4)⁴ = `625/256` = 2.44140625.
+- Each pass adds to *y* a quarter of its value, so *y* is multiplied by 5/4. After 4 passes, *y* is (5/4)⁴ = `625/256` = 2.44140625.
 - Euler **falls short**. The curve *y* = e^*x* bends upward (it's concave up, ∪), and each step follows the tangent line, which stays below the curve.
 
-With *n* steps of size 1/*n*, Euler gives (1 + 1/*n*)^*n*: the limit that defines *e*, from chapter 6. With 100 steps you get 2.7048: the error goes down, but slowly: it's almost halved each time the number of steps doubles. The program uses only fractions, and the lab runs all of it in the browser.
+With *n* steps of size 1/*n*, Euler gives (1 + 1/*n*)^*n*: the limit that defines *e*, from chapter 6. With 100 steps you get 2.7048. The error goes down, but slowly: it's almost halved each time the number of steps doubles. The program uses only fractions, and the lab runs all of it in the browser.
 
 ### 2 · `desolve`: the exact solution
 
-To write the equation, Sage needs to know that *y* is a **function** of *x*, not a number: that is what `function('y')(x)` does. After that, `diff(y, x)` is *y*′.
+To write the equation, you have to tell Sage that *y* is a **function** of *x*, not a number: that is what `function('y')(x)` does. After that, `diff(y, x)` is *y*′.
 
 ```{code-cell} sage
 y = function('y')(x)
@@ -76,12 +76,12 @@ v = s(x=1)
 ```
 
 - `y` is `y(x)`: a function of *x* with no formula yet, in the symbolic ring `SR`.
-- `eq` is `diff(y(x), x) == y(x)`: the equation, with the derivative not calculated.
+- `eq` is `diff(y(x), x) == y(x)`: the equation, with the derivative left unevaluated.
 - `g` is `_C*e^x`. There are **infinitely many** solutions, one for each value of the constant `_C`: 2·e^*x*, −e^*x*, 0… They all satisfy *y*′ = *y*.
 - `s` is `e^x`. `ics` (short for *initial conditions*) fixes *y*(0) = 1, and of all the solutions only the one that passes through that point is left.
-- `v` is `e`: the exact value at *x* = 1, the one Euler approximated with 2.44.
+- `v` is `e`: the exact value at *x* = 1, the one that Euler's method approximated as 2.44.
 
-On the lines with `desolve`, the **Who does the calculation** box says Maxima. The constant is called `_C`, with an underscore, so that it doesn't clash with any of the student's variables.
+On the lines with `desolve`, the **Who does the calculation** box says Maxima. The constant is called `_C`, with an underscore, so that it doesn't clash with any of your variables.
 
 ### 3 · Second order: the spring
 
@@ -96,14 +96,14 @@ plot(s, (x, 0, 4*pi))
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/11-differential-equations-3.json","config":{"titulo":"A spring that oscillates","etiqueta":"desolve · second order","idea":"A second-order equation has two constants, _K1 and _K2, and needs two conditions: where it starts (y = 1) and with what velocity (y′ = 0). The solution is cos(x): it oscillates and never stops.","columnas":["g","s"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/11-differential-equations-3.json","config":{"titulo":"A spring that oscillates","etiqueta":"desolve · second order","idea":"The solution of a second-order equation has two constants, _K1 and _K2, and needs two conditions: where it starts (y = 1) and with what velocity (y′ = 0). The solution is cos(x): it oscillates and never stops.","columnas":["g","s"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `g` is `_K2*cos(x) + _K1*sin(x)`: all the solutions are combinations of cosine and sine, with **two** constants.
-- For a second-order equation, `ics` has three numbers: the point *x*₀ = 0, the value *y*(0) = 1 and the derivative *y*′(0) = 0. The mass is let go from 1 with no velocity.
+- For a second-order equation, `ics` has three numbers: the point *x*₀ = 0, the value *y*(0) = 1 and the derivative *y*′(0) = 0. The mass is released from 1 with zero velocity.
 - `s` is `cos(x)`. The picture shows two complete oscillations between 0 and 4π.
 
-An equation of order *n* has *n* constants, and you need *n* conditions to fix them.
+The solution of an equation of order *n* has *n* constants, and you need *n* conditions to fix them.
 
 ### 4 · `desolve_rk4`: the numerical solution
 
@@ -127,13 +127,13 @@ list_plot(p, plotjoined=True, marker='o') + plot(exp(x), (x, 0, 1), color='red')
 - `d` is `-7.188925772227961e-05`, that is, −0.0000719: RK4 falls short by about 7 hundred-thousandths. Euler's error was 0.28, almost 4000 times larger.
 - In the picture, the RK4 points land right on the red curve e^*x*.
 
-The error of RK4 goes down by a factor of almost **16** each time you halve the step (2⁴ = 16: hence the “order 4”; with steps of 1/8 and 1/16 you get 7·10⁻⁵ → 5·10⁻⁶ → 3·10⁻⁷). Euler's, by a factor of only about 2.
+The error of RK4 goes down by a factor of almost **16** each time you halve the step (2⁴ = 16: hence the “order 4”; as you move on to steps of 1/8 and 1/16, the error goes 7·10⁻⁵ → 5·10⁻⁶ → 3·10⁻⁷). Euler's goes down by a factor of only about 2.
 
 ::::{div}
 :class: afondo
 ### 5 · When there is no formula, or you can't solve for y
 
-Not every differential equation has a solution with known functions, and not every solution can be solved for *y*.
+Not every differential equation has a solution in terms of known functions, and not every solution can be solved for *y*.
 
 ```{code-cell} sage
 y = function('y')(x)
@@ -147,11 +147,11 @@ desolve(diff(y, x) == x^2 + y^2, y)
 {"archivo":"datos/trazas/11-differential-equations-5.json","config":{"titulo":"Implicit, numerical or nothing","etiqueta":"desolve · NotImplementedError","idea":"y′ = x/y has a solution, but desolve gives it without solving for y: an equation with y(x). It doesn't know how to solve y′ = x² + y²: it gives an error. desolve_rk4 can calculate it, point by point.","columnas":["s","r"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
-- `s` is `1/2*y(x)^2 == 1/2*x^2 + _C`. It's an **implicit** solution: an equation that *y* satisfies, not solved for *y*. If you solve it, *y* = ±√(*x*² + 2*C*): hyperbolas. You have to check whether the result contains `==`.
+- `s` is `1/2*y(x)^2 == 1/2*x^2 + _C`. It's an **implicit** solution: an equation that *y* satisfies, not solved for *y*. If you do solve it for *y*, you get *y* = ±√(*x*² + 2*C*): hyperbolas. You have to check whether the result contains `==`.
 - `r` is `[1.0, 0.35028929428543765]`: RK4 calculates *y*(1) ≈ 0.350 for *y*′ = *x*² + *y*², *y*(0) = 0, without any formula. With steps of 0.1 you get 0.35023: the first three decimal digits no longer change.
 - The last line gives an error: `NotImplementedError: Maxima was unable to solve this ODE. Consider to set option contrib_ode to True.` Maxima doesn't know how to solve this equation with its usual methods.
 
-The error suggests `contrib_ode=True`, a wider set of methods in Maxima. With it, `desolve` does give a formula, but one of more than 200 characters, with Bessel functions (`bessel_J`), special functions that appear in physics. It's the **Riccati** equation, and its exact solution exists, but not with high school functions.
+The error suggests `contrib_ode=True`, a wider set of methods in Maxima. With it, `desolve` does give a formula, but one of more than 200 characters, with Bessel functions (`bessel_J`), special functions that appear in physics. It's a **Riccati** equation, and its exact solution exists, but not in terms of high school functions.
 
 Other programs don't have it easy either: SymPy 1.14 gives an internal error (`TypeError`) with this equation, and Symbolics, in Julia, returns `1 / (C₁*exp(0))`, a constant, which is **not** a solution (its derivative is 0, and *x*² + *y*² isn't). That is why you should always check: substitute the solution into the equation, or compare it with the numerical one.
 ::::
@@ -167,7 +167,7 @@ Solving *y*′ = *y*, with and without an initial condition, *y*″ + *y* = 0 an
 | *y*″ + *y* = 0 | `_K2*cos(x) + _K1*sin(x)` | `Eq(y(x), C1*sin(x) + C2*cos(x))` | `C₁*cos(x)*exp(0) + C₂*exp(0)*sin(x)` |
 | *y*′ = *x*² + *y*² | `NotImplementedError` (with `contrib_ode=True`, Bessel functions) | `TypeError` | `1 / (C₁*exp(0))`, which isn't a solution |
 
-The three tools agree on linear equations with constant coefficients. Symbolics leaves `exp(0)` without simplifying it to 1, and it needs `using Nemo` to solve. With the Riccati equation, each one fails in its own way, and Julia's is the worst: it gives a wrong answer without any warning.
+The three tools agree on linear equations with constant coefficients. Symbolics doesn't simplify `exp(0)` to 1, and it needs `using Nemo` to solve equations. With the Riccati equation, each one fails in its own way, and Julia's failure is the worst: it gives a wrong answer without any warning.
 :::
 
 ## Connections
@@ -179,7 +179,7 @@ The three tools agree on linear equations with constant coefficients. Symbolics 
 
 ## What is still missing
 
-Every solution of the spring is written with **two numbers**, *K*₁ and *K*₂. Choosing a solution means choosing a pair of numbers, like a point in the plane or an arrow. That structure, objects that can be added and multiplied by numbers, is a **vector space**, and it works just as well for arrows, polynomials or solutions of equations. Part III starts there: chapter 12, **Vectors and matrices**.
+Every solution of the spring equation is written with **two numbers**, *K*₁ and *K*₂. Choosing a solution means choosing a pair of numbers, like a point in the plane or an arrow. That structure, objects that can be added and multiplied by numbers, is a **vector space**, and it works just as well for arrows, polynomials or solutions of equations. Part III starts there: chapter 12, **Vectors and matrices**.
 
 ## Exercises
 
@@ -199,7 +199,7 @@ Every solution of the spring is written with **two numbers**, *K*₁ and *K*₂.
 :class: afondo
 7. **Euler and *e*.** With *n* steps of 1/*n*, Euler gives (1 + 1/*n*)^*n*. What do `(9/8)^8` and `n((1 + 1/100)^100)` give? Where are they heading?
 
-8. **The logistic equation.** A limited population satisfies *y*′ = *y*(1 − *y*). What does `desolve(diff(y, x) == y*(1 - y), y)` give? Is it explicit or implicit?
+8. **The logistic equation.** A population with limited growth satisfies *y*′ = *y*(1 − *y*). What does `desolve(diff(y, x) == y*(1 - y), y)` give? Is it explicit or implicit?
 ::::
 
 ## Answers

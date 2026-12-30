@@ -11,7 +11,7 @@ subtitle: Infinite sums that give a number, and functions that turn into polynom
 
 Add 1 + 1/2 + 1/4 + 1/8 + … without stopping. Each term is half the previous one, and the sum never goes past 2: it's always short by exactly the last term. Now add 1 + 1/2 + 1/3 + 1/4 + … The terms also get as small as you like, but this sum grows without limit.
 
-The two sums look very much alike, and one gives a number and the other doesn't. Telling them apart is the first problem in this chapter. The second is the reverse: writing a function like sin *x* as an infinite sum of powers.
+The two sums look very much alike, but one gives a number and the other doesn't. Telling them apart is the first problem in this chapter. The second is the reverse: writing a function like sin *x* as an infinite sum of powers.
 
 ## The question
 
@@ -19,7 +19,7 @@ How does Sage know whether an infinite sum gives a number, and which one? What i
 
 ## The idea
 
-A **series** is an infinite sum. You can't add it term by term to the end, because there is no end. What you do is look at the **partial sums**: the sum of the first *n* terms. If they get close to a number as *n* grows, the series **converges** and that number is its sum. If not, it **diverges**.
+A **series** is an infinite sum. You can't add it term by term to the end, because there is no end. What you do is look at the **partial sums**: the sum of the first *n* terms. If they approach a number as *n* grows, the series **converges** and that number is its sum. If not, it **diverges**.
 
 Sage has two ways of working with this:
 
@@ -32,7 +32,7 @@ A **Taylor polynomial** is the same thing, but with powers of *x*: the sum of th
 
 ### 1 · Partial sums
 
-We add the first seven terms of the two series, with exact fractions: `s` is the geometric series 1 + 1/2 + 1/4 + …, and `h`, the **harmonic** series 1 + 1/2 + 1/3 + …
+We add the first seven terms of the two series, with exact fractions: `s` is the geometric series 1 + 1/2 + 1/4 + …, and `h` is the **harmonic** series 1 + 1/2 + 1/3 + …
 
 ```{code-cell} sage
 s = 0
@@ -44,12 +44,12 @@ for k in [0..6]:
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/09-series-1.json","config":{"titulo":"Two sums that grow differently","etiqueta":"partial sums · fractions","idea":"The geometric series s always stays just below 2: 127/64 is 2 − 1/64. The harmonic series h also grows less and less, but it doesn't stop: after 7 terms it has reached 363/140 ≈ 2.59, and with more terms it would go past any number.","columnas":["k","s","h"],"fila_en":"cada_linea","mostrar_tipos":true}}
+{"archivo":"datos/trazas/09-series-1.json","config":{"titulo":"Two sums that grow differently","etiqueta":"partial sums · fractions","idea":"The geometric series s always stays just below 2: 127/64 is 2 − 1/64. The harmonic series h also grows more and more slowly, but it never stops: after 7 terms it has reached 363/140 ≈ 2.59, and with more terms it would go past any number.","columnas":["k","s","h"],"fila_en":"cada_linea","mostrar_tipos":true}}
 ```
 
 - `s` goes `1`, `3/2`, `7/4`, `15/8`… Each partial sum is 2 − 1/2^*k*: it's always short of 2 by exactly the last term.
 - `h` goes `1`, `3/2`, `11/6`, `25/12`… With seven terms it is `363/140`, a little more than 2.59.
-- Both grow less and less, and in seven terms you can't see the difference. We need another kind of reasoning, and that is why we ask Sage for the exact sum.
+- Both grow more and more slowly, and in seven terms you can't see the difference. We need another kind of reasoning, and that is why we ask Sage for the exact sum.
 
 With fractions, the partial sums are exact, with no rounding: the lab runs all of this program in the browser.
 
@@ -71,20 +71,20 @@ sum(1/k, k, 1, oo)
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/09-series-2.json","config":{"titulo":"Infinitely many terms, one exact number","etiqueta":"sum · oo","idea":"Maxima knows the classic series: the geometric one gives 2, the one with the squares π²/6, the alternating harmonic one log(2), and the one with x^k/k! is e^x. The harmonic series doesn't give any number: Sage stops with “Sum is divergent”.","columnas":["a","b","c","d"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/09-series-2.json","config":{"titulo":"Infinitely many terms, one exact number","etiqueta":"sum · oo","idea":"Maxima knows the classic series: the geometric one gives 2, the one with the squares gives π²/6, the alternating harmonic one gives log(2), and the one with x^k/k! gives e^x. The harmonic series doesn't give any number: Sage stops with “Sum is divergent”.","columnas":["a","b","c","d"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `a` is `2`, with the label `ZZ`: when the sum is an integer, Sage returns it as a Sage integer.
 - `b` is `1/6*pi^2`. It's the **Basel problem**, which Euler solved in 1734: the sum of the reciprocals of the squares is π²/6.
 - `c` is `log(2)`. The harmonic series with alternating signs does converge, to the natural logarithm of 2.
-- `d` is `e^x`. The series of *x*^*k*/*k*! is the exponential: it's its Taylor series.
+- `d` is `e^x`. The series with the terms *x*^*k*/*k*! adds up to the exponential: it's the Taylor series of e^*x*.
 - The last line, the harmonic series without the signs, gives `ValueError: Sum is divergent.` There is no number to give.
 
-On every line with `sum`, the **Who does the calculation** box says Maxima. With a final number instead of `oo`, `sum` gives the finite sum: `sum(k, k, 1, 100)` is `5050`.
+On every line where `sum` gives a result, the **Who does the calculation** box says Maxima. With a final number instead of `oo`, `sum` gives the finite sum: `sum(k, k, 1, 100)` is `5050`.
 
 ### 3 · Taylor: functions that turn into polynomials
 
-`taylor(f, x, a, n)` calculates the **Taylor polynomial** of degree *n* of *f* around *x* = *a*: the polynomial that looks most like *f* near *a*. Its coefficients come from the derivatives in chapter 7: the one for *x*^*k* is *f*^(*k*)(*a*)/*k*!.
+`taylor(f, x, a, n)` calculates the **Taylor polynomial** of degree *n* of *f* around *x* = *a*: the polynomial that looks most like *f* near *a*. Its coefficients come from the derivatives in chapter 7: the coefficient of (*x* − *a*)^*k* is *f*^(*k*)(*a*)/*k*!.
 
 ```{code-cell} sage
 p = taylor(sin(x), x, 0, 7)
@@ -95,13 +95,13 @@ plot(sin(x), (x, -4, 4), color='black') + plot(p, (x, -4, 4), color='red', ymin=
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/09-series-3.json","config":{"titulo":"The sine as a polynomial","etiqueta":"taylor · degree 7","idea":"p is x − x³/6 + x⁵/120 − x⁷/5040. At x = 1 it gives 4241/5040, which matches sin 1 in four decimal digits. In the picture, the red polynomial hugs the black sine near 0 and pulls away as you move farther out.","columnas":["a","b","c"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/09-series-3.json","config":{"titulo":"The sine as a polynomial","etiqueta":"taylor · degree 7","idea":"p is x − x³/6 + x⁵/120 − x⁷/5040. At x = 1 it gives 4241/5040, which matches sin 1 to four decimal places. In the picture, the red polynomial hugs the black sine near 0 and pulls away as you move farther out.","columnas":["a","b","c"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `p` is `-1/5040*x^7 + 1/120*x^5 - 1/6*x^3 + x`: the first four terms of the sine series. Sage writes them starting with the one of highest degree.
 - `a` is `4241/5040`: the polynomial at *x* = 1, an exact fraction.
-- `b` is `0.841468253968254` and `c`, the real sine, `0.841470984807897`. They match in the first four decimal digits.
-- The picture shows why: near 0, you can't tell the red curve (the polynomial) from the black one (the sine). Far from 0, at ±4, the polynomial gets away.
+- `b` is `0.841468253968254` and `c`, the real sine, is `0.841470984807897`. They match in the first four decimal digits.
+- The picture shows why: near 0, you can't tell the red curve (the polynomial) from the black one (the sine). Far from 0, at ±4, the polynomial pulls away from the sine.
 
 With a higher degree, the polynomial hugs the sine over a longer stretch. The math libraries in computers calculate the sine, the exponential or the logarithm with well-chosen polynomials: not exactly Taylor's, but from the same family.
 
@@ -123,17 +123,17 @@ b = n(log(3))
 {"archivo":"datos/trazas/09-series-4.json","config":{"titulo":"Higher degree, worse result","etiqueta":"taylor · radius of convergence","idea":"At x = 1/2, raising the degree brings the polynomial closer to log(3/2). At x = 2 the opposite happens: 5.07, then −64.8, then −34,359. The series of log(1 + x) only converges if −1 < x ≤ 1: its radius of convergence is 1, and 2 is outside.","columnas":["a","b"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
-- `A` is `[0.407291666666667, 0.405434647817460, 0.405465092734177]`: with each degree, closer to `a`, the true value, `0.405465108108164`.
+- `A` is `[0.407291666666667, 0.405434647817460, 0.405465092734177]`: as the degree goes up, the values get closer to `a`, the true value, `0.405465108108164`.
 - `B` is `[5.06666666666667, -64.8253968253968, -34359.7080921143]`. The true value is `b`, `1.09861228866811`, and the polynomial moves farther and farther away, changing sign.
 
-The series of log(1 + *x*) is *x* − *x*²/2 + *x*³/3 − … At *x* = 2, its terms are 2^*k*/*k*: instead of getting small, they grow without limit. The series only converges when −1 < *x* ≤ 1, an interval of **radius** 1 around the center. Outside that **radius of convergence**, a Taylor polynomial of higher degree doesn't help: it makes things worse.
+The series of log(1 + *x*) is *x* − *x*²/2 + *x*³/3 − … At *x* = 2, its terms have size 2^*k*/*k*: instead of getting small, they grow without limit. The series only converges when −1 < *x* ≤ 1, an interval of **radius** 1 around the center. Outside that **radius of convergence**, a Taylor polynomial of higher degree doesn't help: it makes things worse.
 
 At *x* = 1, on the edge, the series converges (slowly) to log 2: it's the alternating harmonic series from section 2.
 ::::
 
 :::{admonition} The same idea in three languages
 :class: seealso
-The series of the squares, the harmonic series and the Taylor polynomial of sin *x* (checked with Sage 10.8, SymPy 1.14 and Julia 1.13 with Symbolics 7.49):
+The sum of the reciprocals of the squares, the harmonic series and the Taylor polynomial of sin *x* (checked with Sage 10.8, SymPy 1.14 and Julia 1.13 with Symbolics 7.49):
 
 | | Sage | Python with SymPy | Julia with Symbolics |
 |---|---|---|---|
@@ -142,19 +142,19 @@ The series of the squares, the harmonic series and the Taylor polynomial of sin 
 | Taylor of sin *x* | `taylor(sin(x), x, 0, 7)` | `series(sin(x), x, 0, 8)` | `taylor(sin(x), x, 0, 0:7)` |
 | Result | `-1/5040*x^7 + 1/120*x^5 - 1/6*x^3 + x` | `x - x**3/6 + x**5/120 - x**7/5040 + O(x**8)` | `x - (1//6)*(x^3) + (1//120)*(x^5) - (1//5040)*(x^7)` |
 
-Faced with a sum that diverges, Sage stops with an error; SymPy answers `oo`. SymPy also writes the term `O(x**8)`, a reminder that what is missing starts at *x*⁸ (in SymPy, the last number is the first degree that is **not** included). Symbolics writes fractions with `//`, Julia's slash for rationals.
+Faced with a sum that diverges, Sage stops with an error; SymPy answers `oo`. SymPy also writes the term `O(x**8)`, a reminder that what is missing starts at *x*⁸ (in SymPy, the last number is the first degree that is **not** included). Symbolics writes fractions with `//`, the way Julia writes rational numbers.
 :::
 
 ## Connections
 
 - Partial sums are the discrete version of the Riemann sums in chapter 8, and convergence is the limit from chapter 6 applied to a sequence.
 - The Taylor coefficients are the derivatives from chapter 7 divided by factorials. With `taylor` you see it at a glance.
-- Series come back in the differential equations of chapter 11, where many solutions can only be written as a series.
+- Series also come up with differential equations, the subject of chapter 11: many of their solutions can only be written as a series.
 - π²/6 also appears in number theory: the probability that two integers chosen at random are coprime is 6/π².
 
 ## What is still missing
 
-The Taylor polynomial of sin *x* gets close to the sine; but what if we want the exact point where a function is 0? For *x*² − 2 = 0 the answer is √2, but what about *x*⁵ − *x* − 1 = 0, or a system of three equations with three unknowns? Solving is chapter 10, **Equations and systems**, with `solve` for the exact solutions and `find_root` for the numerical ones.
+The Taylor polynomial of sin *x* gets close to the sine; but what if we want the exact point where a function is 0? For *x*² − 2 = 0 the answer is √2, but what about *x*⁵ − *x* − 1 = 0, or a system of three equations with three unknowns? Solving equations is the subject of chapter 10, **Equations and systems**, with `solve` for the exact solutions and `find_root` for the numerical ones.
 
 ## Exercises
 
@@ -190,11 +190,11 @@ The Taylor polynomial of sin *x* gets close to the sine; but what if we want the
 2. `3/2` and an error: `ValueError: Sum is divergent.` The ratio is 2: the terms grow.
 3. `1/90*pi^4`. Euler calculated this one too.
 4. `-1/720*x^6 + 1/24*x^4 - 1/2*x^2 + 1`. Only even powers appear: the cosine is an even function, cos(−*x*) = cos *x*.
-5. `1/120*x^5 + 1/24*x^4 + 1/6*x^3 + 1/2*x^2 + x + 1`. At *x* = 1 it gives `2.71666666666667`, and `n(e)` is `2.71828182845905`: they match in two decimal digits.
+5. `1/120*x^5 + 1/24*x^4 + 1/6*x^3 + 1/2*x^2 + x + 1`. At *x* = 1 it gives `2.71666666666667`, and `n(e)` is `2.71828182845905`: they match to two decimal places.
 6. `1/2`, `2/3`, `3/4` and `4/5`. Each term is 1/*k* − 1/(*k* + 1), so the sum **telescopes**: what is left is 1 − 1/(*n* + 1), which tends to 1.
 
 ::::{div}
 :class: afondo
 7. `pi - 1/6*(pi - x)^3 - x`. Around π, the polynomial is written with powers of *x* − π; Sage arranges it in its own way and writes `(pi - x)`.
-8. Yes, but slowly and jumping back and forth: with degrees 5, 10 and 20, the polynomial gives `0.783333333333333`, `0.645634920634921` and `0.668771403175428`, above and below log 2, which is `0.693147180559945`. On the edge of the radius of convergence, the series converges, but each term only improves the result a little.
+8. Yes, but slowly and jumping back and forth: with degrees 5, 10 and 20, the polynomial gives `0.783333333333333`, `0.645634920634921` and `0.668771403175428`, above and below log 2, which is `0.693147180559945`. At the edge of the interval of convergence, the series converges, but each term only improves the result a little.
 ::::

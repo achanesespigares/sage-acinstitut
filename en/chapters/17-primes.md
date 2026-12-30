@@ -1,6 +1,6 @@
 ---
 title: Primes, gcd and congruences
-subtitle: Whole numbers, on the inside
+subtitle: Inside the integers
 ---
 
 ```{anywidget} ../widgets/rutas.mjs
@@ -13,9 +13,9 @@ Chapter 16 ended with the matrix *F* = [1 1; 1 0] and the Fibonacci numbers held
 
 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584…
 
-They are integers, and integers have questions of their own. What is the largest number that divides two of them at once? Which ones are **prime**? What happens if you only look at the **remainder** of each one when dividing by 7?
+They are integers, and integers have questions of their own. What is the largest number that divides two of them at once? Which ones are **prime**? What happens if you only look at the **remainder** each one leaves when divided by 7?
 
-Those three questions are the three pieces of elementary number theory: the **greatest common divisor**, the **primes** and the **congruences**.
+Those three questions are the three pieces of elementary number theory: the **greatest common divisor**, **primes** and **congruences**.
 
 ## The question
 
@@ -23,9 +23,9 @@ How does Sage calculate the gcd, how does it decide whether a number is prime an
 
 ## The idea
 
-- **`gcd(a, b)`** is the greatest common divisor, and **`xgcd(a, b)`** writes it as a combination of *a* and *b* (Bézout's identity). Internally, Euclid's algorithm.
+- **`gcd(a, b)`** is the greatest common divisor, and **`xgcd(a, b)`** writes it as a combination of *a* and *b* (Bézout's identity). Internally, they use Euclid's algorithm.
 - **`is_prime(n)`** decides whether *n* is prime, and **`factor(n)`** breaks it down into primes. PARI does both.
-- **`Zmod(n)`** is the remainders when dividing by *n*, with their own addition and their own multiplication: **modular** arithmetic. There, 3 + 5 = 1 if you work modulo 7.
+- **`Zmod(n)`** is the set of remainders when dividing by *n*, with their own addition and their own multiplication: **modular** arithmetic. There, 3 + 5 = 1 if you work modulo 7.
 
 ## Building it
 
@@ -34,7 +34,7 @@ How does Sage calculate the gcd, how does it decide whether a number is prime an
 The gcd of two numbers doesn't change if you subtract the smaller from the larger, or if you take the smaller away as many times as it fits: gcd(*a*, *b*) = gcd(*b*, *a* mod *b*). If you repeat, the second number goes down to 0, and then the first one is the gcd.
 
 :::{tip} Predict
-2584 divided by 144: how many times does it fit, and what remainder is left?
+How many times does 144 go into 2584, and what remainder is left?
 :::
 
 ```{code-cell} sage
@@ -52,7 +52,7 @@ a
 
 - The console prints one division on each pass: `2584 = 17 · 144 + 136`, `144 = 1 · 136 + 8` and `136 = 17 · 8 + 0`.
 - `a // b` is the quotient and `a % b` the remainder, both in ZZ.
-- `a, b = b, a % b` changes both at once: the divisor becomes the dividend, and the remainder, the divisor.
+- `a, b = b, a % b` changes both at once: the divisor becomes the dividend, and the remainder becomes the divisor.
 - When `b` reaches 0, the loop ends and `a` is `8`.
 
 It only takes three divisions, even though 2584 has four digits: Euclid's algorithm is very fast. And the result is no coincidence: 2584 is *F*₁₈, 144 is *F*₁₂ and 8 is *F*₆, with 6 = gcd(18, 12). This program uses only integers, and the lab runs all of it in the browser.
@@ -72,8 +72,8 @@ inverse_mod(5, 12)
 {"archivo":"datos/trazas/17-primes-2.json","config":{"titulo":"Bézout","etiqueta":"gcd · xgcd · lcm · inverse_mod","idea":"xgcd gives the gcd and two numbers s and t with s·2584 + t·144 = 8: here s = −1 and t = 18. The gcd times the lcm is the product. And since gcd(5, 12) = 1, 5 has an inverse modulo 12: 5 itself, because 25 = 2·12 + 1.","columnas":["g","s","t","m"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
-- `gcd(2584, 144)` prints `8`. **GMP** calculates it: Sage ends up in its function `mpz_gcd`.
-- `xgcd(2584, 144)` gives three numbers: `g` = `8`, `s` = `-1` and `t` = `18`. Internally, `mpz_gcdext`, also from GMP.
+- `gcd(2584, 144)` prints `8`. **GMP** calculates it: Sage ends up calling its `mpz_gcd` function.
+- `xgcd(2584, 144)` gives three numbers: `g` = `8`, `s` = `-1` and `t` = `18`. Internally, it calls `mpz_gcdext`, also from GMP.
 - `s*2584 + t*144` prints `8`: −2584 + 2592 = 8. This is **Bézout's identity**: the gcd can always be written as *s*·*a* + *t*·*b*, with *s* and *t* integers.
 - `m` is `46512`, the **least common multiple**, and `gcd(2584, 144)*m == 2584*144` prints `True`.
 - `inverse_mod(5, 12)` prints `5`: 5·5 = 25 = 2·12 + 1, so 5 is its own **inverse** modulo 12.
@@ -101,9 +101,9 @@ is_prime(fibonacci(83))
 - `factor(fibonacci(30))` prints `2^3 * 5 * 11 * 31 * 61`.
 - `is_prime(fibonacci(83))` prints `True`: *F*₈₃ = 99194853094755497, with 17 digits, is prime.
 
-There is a rule behind this: if *m* divides *n*, *F*ₘ divides *F*ₙ. That is why, if *n* = 15 = 3·5, *F*₁₅ is a multiple of *F*₃ = 2 and of *F*₅ = 5, and it can't be prime. The 4 is the exception because *F*₂ = 1 doesn't count as a divisor.
+There is a rule behind this: if *m* divides *n*, *F*ₘ divides *F*ₙ. That is why, if *n* = 15 = 3·5, *F*₁₅ is a multiple of *F*₃ = 2 and of *F*₅ = 5, and it can't be prime. The exception is 4, because *F*₂ = 1 doesn't count as a divisor.
 
-`is_prime` is answered by **PARI**, with the function `isprime`. And it isn't a guess: by default, Sage asks for a **proof** that the number is prime. The one for *F*₈₃ takes less time than reading the number.
+**PARI** does the work for `is_prime`, with its `isprime` function. And it isn't a guess: by default, Sage asks for a **proof** that the number is prime. The one for *F*₈₃ takes less time than reading the number.
 
 ### 4 · Congruences: the arithmetic of remainders
 
@@ -131,7 +131,7 @@ power_mod(3, 100, 7)
 - `a^-1` prints `5`: 3·5 = 15 ≡ 1 (mod 7). Dividing is possible.
 - The list of the Fibonacci numbers modulo 7 is `[0, 1, 1, 2, 3, 5, 1, 6, 0, 6, 6, 5, 4, 2, 6, 1, 0, 1]`: from position 16 on it starts over, 0, 1…
 - `F^8` is `[6 0; 0 6]`: 6 ≡ −1, so *F*⁸ = −I. **LinBox** multiplies it, as with the matrices over GF(*p*) in chapter 12.
-- `F.multiplicative_order()` prints `16`: the first power that gives the identity. That is why the sequence repeats every 16.
+- `F.multiplicative_order()` prints `16`: the first power that gives the identity. That is why the sequence repeats every 16 terms.
 - `power_mod(3, 100, 7)` prints `4`. With Fermat you get it without calculating 3¹⁰⁰: 100 = 6·16 + 4, so 3¹⁰⁰ ≡ 3⁴ = 81 ≡ 4.
 
 `Zmod(7)` and `GF(7)` have the same arithmetic: since 7 is prime, every remainder that isn't 0 has an inverse, and the remainders form a **field**. With a modulus that isn't prime, such as 9, `Zmod(9)` is a ring where 3 has no inverse.
@@ -155,11 +155,11 @@ factor(n)
 {"archivo":"datos/trazas/17-primes-5.json","config":{"titulo":"561 passes itself off as a prime","etiqueta":"Carmichael · Fermat · is_prime","idea":"2⁵⁶⁰ and 5⁵⁶⁰ give 1 modulo 561, as if 561 were prime. It isn't: 561 = 3·11·17. The only values of a that give it away are the multiples of 3, 11 or 17. It is a Carmichael number, and is_prime isn't fooled.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
-- `Mod(2, n)^(n - 1)` prints `1`, and so does 5: 561 passes the Fermat test.
+- `Mod(2, n)^(n - 1)` prints `1`, and with 5 it does too: 561 passes the Fermat test.
 - `is_prime(n)` prints `False`, and `factor(n)` prints `3 * 11 * 17`.
-- The list of the *a* between 2 and 20 that **do** give 561 away is `[3, 6, 9, 11, 12, 15, 17, 18]`: exactly the multiples of 3, of 11 or of 17.
+- The list of values of *a* between 2 and 20 that **do** give 561 away is `[3, 6, 9, 11, 12, 15, 17, 18]`: exactly the multiples of 3, of 11 or of 17.
 
-561 is the first **Carmichael number**: a composite *n* with *a*ⁿ⁻¹ ≡ 1 for **every** *a* that has no factors in common with *n*. A Fermat test with *a* = 2, 5, 7… never catches it. Only an *a* that shares a factor with 561 gives it away, and that already means having found a divisor.
+561 is the first **Carmichael number**: a composite *n* with *a*ⁿ⁻¹ ≡ 1 for **every** *a* that has no factors in common with *n*. A Fermat test with *a* = 2, 5, 7… never catches it. Only an *a* that shares a factor with 561 gives it away, and by then you've already found a divisor.
 
 That is why `is_prime` doesn't use Fermat. It calls the function `isprime` in PARI, which **proves** whether the number is prime, combining several certification algorithms. If you only want a quick test, without a proof, there is `is_pseudoprime(n)`: it uses the Baillie–PSW test, and no composite number is known that fools it. For 561 it also gives `False`.
 ::::
@@ -177,25 +177,25 @@ gcd, Bézout, primes and remainders (checked with Sage 10.8, SymPy 1.14 and Juli
 | Inverse | `inverse_mod(5, 12)` gives `5` | `mod_inverse(5, 12)` gives `5` | `invmod(5, 12)` gives `5` |
 | Power | `power_mod(3, 100, 7)` gives `4` | `pow(3, 100, 7)` (from Python) gives `4` | `powermod(3, 100, 7)` gives `4` |
 
-Only Sage has a ring for the remainders, `Zmod(7)`, where `3^6` already gives `1`. In SymPy and Julia you work with integers and take the remainder each time. When there is no inverse, Sage gives a `ZeroDivisionError`, SymPy a `ValueError` and Julia a `DomainError`.
+Sage has a ring for the remainders, `Zmod(7)`, where `3^6` already gives `1`. In SymPy and Julia, the usual way is to work with integers and take the remainder each time. When there is no inverse, Sage gives a `ZeroDivisionError`, SymPy a `ValueError` and Julia a `DomainError`.
 :::
 
 ## Connections
 
-- `//` and `%` are the ones from chapter 1, with exact GMP integers.
+- `//` and `%` are the same operators as in chapter 1, with exact GMP integers.
 - The matrices over GF(*p*) in chapters 12 and 14 are matrices with entries in `Zmod(p)`: the inverse modulo 5 in chapter 14 is the `inverse_mod` in this chapter.
 - The matrix *F* from chapter 16 comes back with entries in `Zmod(7)`: there *F*⁸ = −I and *F*¹⁶ = I. The order of a matrix is to its powers what the period is to the sequence.
 - Fermat with `power_mod` does the same thing as *B*¹⁰ = *P*·*D*¹⁰·*P*⁻¹ in chapter 16: it avoids an enormous power by moving to a place where it's easy.
 
 ## What is still missing
 
-Integers have a gcd, primes and remainders. **Polynomials** do too: you can divide them with a quotient and a remainder, they have a gcd, and they break down into “prime polynomials”, the **irreducible** ones. But the result depends on where the coefficients live. *x*⁴ + 1 can't be factored with rational coefficients; modulo 2, on the other hand, it's (*x* + 1)⁴, and modulo 3, 5, 7… it also splits into two pieces. How can a polynomial be irreducible and yet factor modulo every prime? Chapter 18, **Polynomials and rings**.
+Integers have a gcd, primes and remainders. **Polynomials** do too: you can divide them with a quotient and a remainder, they have a gcd, and they break down into “prime polynomials”, the **irreducible** ones. But the result depends on where the coefficients live. *x*⁴ + 1 can't be factored with rational coefficients; modulo 2, on the other hand, it's (*x* + 1)⁴, and modulo 3, 5, 7… it also splits into two pieces. How can a polynomial be irreducible and yet factor modulo every prime? That is chapter 18, **Polynomials and rings**.
 
 ## Exercises
 
 1. **Two more Fibonacci numbers.** What does `gcd(610, 55)` give? Which Fibonacci numbers are 610, 55 and the result?
 
-2. **A small Bézout.** What does `xgcd(7, 3)` give? How do you read the inverse of 3 modulo 7 in it?
+2. **A small Bézout.** What does `xgcd(7, 3)` give? How can you read off the inverse of 3 modulo 7 from it?
 
 3. **Fermat's mistake.** Fermat believed that all the numbers 2^(2^*k*) + 1 were prime. What does `factor(2^32 + 1)` give?
 

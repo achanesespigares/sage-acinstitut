@@ -19,7 +19,7 @@ But there is one difference: a polynomial depends on **where its coefficients li
 
 ## The question
 
-How does Sage store a polynomial, and how is it different from a symbolic expression? Why is the same *x*⁴ + 1 irreducible in one place, and in another it splits?
+How does Sage store a polynomial, and how is it different from a symbolic expression? Why can the same *x*⁴ + 1 be irreducible in one place and split in another?
 
 ## The idea
 
@@ -73,13 +73,13 @@ p.factor()
 
 - `R.<x> = QQ[]` isn't Python. The preparser rewrites it as `R = QQ['x']; (x,) = R._first_ngens(1)`: it creates the ring `R` and asks it for its variable, *x*.
 - `R` has the label `ring`: it's *Univariate Polynomial Ring in x over Rational Field*.
-- `p` has the label `QQ[x]`. Its calculations are done by **FLINT**, with its polynomials with rational coefficients (`fmpq_poly`).
+- `p` has the label `QQ[x]`. **FLINT** does the calculations, with its type for polynomials with rational coefficients (`fmpq_poly`).
 - `p(3)` prints `0`.
 - `q` is `x^2 + x - 2` and `r` is `0`: the same as synthetic division.
 - `p.roots()` prints `[(3, 1), (1, 1), (-2, 1)]`: each root with its **multiplicity**.
 - `p.factor()` prints `(x - 3) * (x - 1) * (x + 2)`. To factor in QQ[x], Sage calls **PARI**.
 
-How is it different from the symbolic *x* in chapter 3? In SR, *x* is just any symbol, and Sage doesn't know that (*x*² − 1)/(*x* − 1) has to be a polynomial. In QQ[x], *p* is a list of coefficients, and division, the gcd and factoring have a precise meaning, as with integers.
+How is it different from the symbolic *x* in chapter 3? In SR, *x* is just a symbol, and Sage doesn't know that (*x*² − 1)/(*x* − 1) has to be a polynomial. In QQ[x], *p* is a list of coefficients, and division, the gcd and factoring have a precise meaning, as with integers.
 
 ### 3 · Euclid with polynomials
 
@@ -121,7 +121,7 @@ for p in [2, 3, 5, 7, 17]:
 {"archivo":"datos/trazas/18-polynomials-4.json","config":{"titulo":"Irreducible here, split there","etiqueta":"change_ring · GF(p)[x]","idea":"In QQ[x], x⁴ + 1 is irreducible. In GF(2)[x] it is (x + 1)⁴; in GF(3), GF(5) and GF(7) it splits into two factors of degree 2; in GF(17), into four of degree 1.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
-- `f.is_irreducible()` prints `True`, and `f.factor()` prints `x^4 + 1`, unsplit.
+- `f.is_irreducible()` prints `True`, and `f.factor()` prints `x^4 + 1`, in one piece.
 - `2 (x + 1)^4`: in GF(2), (*x* + 1)⁴ = *x*⁴ + 4*x*³ + 6*x*² + 4*x* + 1, and 4 and 6 are even, so they are 0.
 - `3 (x^2 + x + 2) * (x^2 + 2*x + 2)`, `5 (x^2 + 2) * (x^2 + 3)` and `7 (x^2 + 3*x + 1) * (x^2 + 4*x + 1)`: two factors of degree 2, different in each case.
 - `17 (x + 2) * (x + 8) * (x + 9) * (x + 15)`: four factors of degree 1. Modulo 17, *x*⁴ + 1 has four roots: 2, 8, 9 and 15 (for example, 2⁴ + 1 = 17 ≡ 0).
@@ -163,11 +163,11 @@ Why does it never fail? In GF(*p*), with an odd *p*, the product of two numbers 
 
 :::{admonition} The same idea in three languages
 :class: seealso
-Polynomials in QQ and in GF(3) (checked with Sage 10.8, SymPy 1.14 and Julia 1.13 with Nemo 0.57):
+Polynomials over QQ and over GF(3) (checked with Sage 10.8, SymPy 1.14 and Julia 1.13 with Nemo 0.57):
 
 | | Sage | Python with SymPy | Julia with Nemo |
 |---|---|---|---|
-| The ring | `R.<x> = QQ[]` | there is no ring: `x = symbols('x')` | `R, x = polynomial_ring(QQ, :x)` |
+| The ring | `R.<x> = QQ[]` | no ring needed: `x = symbols('x')` | `R, x = polynomial_ring(QQ, :x)` |
 | Division | `p.quo_rem(x - 3)` gives `(x^2 + x - 2, 0)` | `div(p, x - 3)` gives `(x**2 + x - 2, 0)` | `divrem(p, x - 3)` gives `(x^2 + x - 2, 0)` |
 | Bézout | `xgcd(p, q)` gives `(x - 1, -1/4, 1/4*x - 1/2)` | `gcdex(p, q)` gives `(-1/4, x/4 - 1/2, x - 1)` | `gcdx(p, q)` gives `(x - 1, -1//4, 1//4*x - 1//2)` |
 | In QQ | `factor(x^4 + 1)` doesn't split it | `factor(x**4 + 1)` doesn't split it | `factor(x^4 + 1)` doesn't split it |
@@ -179,13 +179,13 @@ SymPy writes the remainders modulo 3 as −1, 0 and 1, not as 0, 1 and 2: *x*² 
 ## Connections
 
 - Synthetic division is Horner's method: evaluating *p*(3) takes three multiplications and three additions.
-- The gcd, Bézout and factoring for polynomials copy those of the integers in chapter 17: both are **Euclidean rings**, where you can divide with a remainder.
+- The gcd, Bézout and factoring work for polynomials just as they do for the integers in chapter 17: both are **Euclidean domains**, where you can divide with a remainder.
 - The characteristic polynomial in chapter 16 lived in `QQ[x]`: that is why `p.factor()` gave `(x - 4) * x * (x + 1)`.
 - `solve` in chapter 10 looked for roots in SR; `roots()` looks for them in the ring you ask for, and `(x^2 - 2).roots()` in QQ gives `[]` (exercise 2).
 
 ## What is still missing
 
-In section 4, (*x* + 1)⁴ lost its middle coefficients modulo 2. The same thing happens with the fifth power: in QQ[x], (*x* + 1)⁵ is *x*⁵ + 5*x*⁴ + 10*x*³ + 10*x*² + 5*x* + 1, and in GF(5)[x] it's just *x*⁵ + 1. Where do those numbers come from, 1, 5, 10, 10, 5, 1? Why are all the ones in the middle multiples of 5? They are **binomial coefficients**: they count the ways of choosing things. Chapter 19, **Combinatorics and probability**.
+In section 4, (*x* + 1)⁴ lost its middle coefficients modulo 2. The same thing happens with the fifth power: in QQ[x], (*x* + 1)⁵ is *x*⁵ + 5*x*⁴ + 10*x*³ + 10*x*² + 5*x* + 1, and in GF(5)[x] it's just *x*⁵ + 1. Where do those numbers, 1, 5, 10, 10, 5, 1, come from? Why are all the numbers in the middle multiples of 5? They are **binomial coefficients**: they count the ways of choosing things. That is chapter 19, **Combinatorics and probability**.
 
 ## Exercises
 
@@ -211,7 +211,7 @@ In section 4, (*x* + 1)⁴ lost its middle coefficients modulo 2. The same thing
 ## Answers
 
 1. `(x^2 + 2*x - 3, 0)`: *x* = 2 is a root, and *x*³ − 7*x* + 6 = (*x* − 2)(*x*² + 2*x* − 3) = (*x* − 2)(*x* − 1)(*x* + 3).
-2. `[]` and `[(-1.414213562373095?, 1), (1.414213562373095?, 1)]`. √2 isn't rational, so in QQ there are no roots; in AA, the real algebraic numbers, relatives of the QQbar in chapter 16, there are.
+2. `[]` and `[(-1.414213562373095?, 1), (1.414213562373095?, 1)]`. √2 isn't rational, so there are no roots in QQ, but there are in AA, the real algebraic numbers (the real numbers in the QQbar of chapter 16).
 3. Both print `x + 1`, but the first one lives in *Fraction Field of Univariate Polynomial Ring in x over Rational Field*, the field of fractions of polynomials. `//` is integer division, as with numbers, and it stays in QQ[x].
 4. `x^2 - 1`. *x*⁴ − 1 = (*x*² − 1)(*x*² + 1) and *x*⁶ − 1 = (*x*² − 1)(*x*⁴ + *x*² + 1), and the second factors have nothing in common.
 5. `[x^2 + x + 1]`: it's the only polynomial of degree 2 with no roots in GF(2), because it is 1 at *x* = 0 and at *x* = 1.
@@ -220,5 +220,5 @@ In section 4, (*x* + 1)⁴ lost its middle coefficients modulo 2. The same thing
 ::::{div}
 :class: afondo
 7. `(x^2 - a*x + 1) * (x^2 + a*x + 1)`, with *a* = √2: the first of the three ways in section 5, now in a ring that contains √2.
-8. `3`. There are 9 monic polynomials of degree 2 in GF(3), and 6 of them split (the ones that have roots, (*x* − *a*)(*x* − *b*)): that leaves 9 − 6 = 3 irreducibles. In general there are (*p*² − *p*)/2.
+8. `3`. There are 9 monic polynomials of degree 2 over GF(3), and 6 of them split (the ones that have roots, (*x* − *a*)(*x* − *b*)): that leaves 9 − 6 = 3 irreducibles. In general there are (*p*² − *p*)/2.
 ::::

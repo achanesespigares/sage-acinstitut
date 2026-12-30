@@ -9,7 +9,7 @@ subtitle: Every Sage value knows which set it belongs to, and that set is an obj
 
 ## Starting point
 
-Since chapter 1, every value in this book has carried a label: `ZZ`, `QQ`, `RR`, `GF(7)`, `QQ[x]`, `Mat(10×10, ZZ)`… It's its **parent**: the mathematical set it belongs to.
+Since chapter 1, every value in this book has carried a label: `ZZ`, `QQ`, `RR`, `GF(7)`, `QQ[x]`, `Mat(10×10, ZZ)`… That label is its **parent**: the mathematical set it belongs to.
 
 Chapter 20 ended with an exception. A graph has no parent, and its label is its class, `Graph`. So a parent isn't something that every Sage object has. It's something Sage gives to numbers, polynomials, matrices… to the **elements** of an algebraic structure.
 
@@ -20,7 +20,7 @@ What exactly is a parent? What can you ask it? Why are there two different paren
 ## The idea
 
 - A **parent** is a Sage object that represents a set with its structure: the integers, the rational numbers, a finite field, a polynomial ring, a space of matrices.
-- An **element** is a value that belongs to a parent, and knows it: `parent(a)` returns it.
+- An **element** is a value that belongs to a parent, and it knows which one: `parent(a)` returns it.
 - You can ask the parent mathematical questions: whether it's a field, how many elements it has, what its zero is.
 - With a parent you can **convert** a value (`QQ(3)`) and ask whether a value **belongs** to it (`3 in QQ`).
 - Each parent is **unique**: writing `GF(7)` twice gives the same object.
@@ -53,15 +53,15 @@ ZZ(b)
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/21-parents-1.json","config":{"titulo":"The parent of each value","etiqueta":"parent · in · conversion","idea":"4/2 is 2, but it is a division, and its parent is QQ. Even so, c in ZZ says True: there is an integer equal to c. ZZ(c) converts it and changes its parent. With 1/2 there is no equal integer, and ZZ(b) gives an error.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true}}
+{"archivo":"datos/trazas/21-parents-1.json","config":{"titulo":"The parent of each value","etiqueta":"parent · in · conversion","idea":"4/2 is 2, but it is a division, and its parent is QQ. Even so, c in ZZ says True: there is an integer equal to c. ZZ(c) converts it and changes its parent. No integer is equal to 1/2, so ZZ(b) gives an error.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true}}
 ```
 
-- `parent(a)` prints `Integer Ring`, and `parent(b)` prints `Rational Field`. They are the full names of `ZZ` and `QQ`.
+- `parent(a)` prints `Integer Ring`, and `parent(b)` prints `Rational Field`. These are the full names of `ZZ` and `QQ`.
 - `a in QQ` prints `True`: every integer is a rational number.
 - `b in ZZ` prints `False`: no integer is equal to 1/2.
 - `c = 4/2` is `2`, but `parent(c)` prints `Rational Field`. Dividing integers always gives a rational number, even if the result is an integer.
 - Even so, `c in ZZ` prints `True`.
-- `d = ZZ(c)` converts `c` into a real integer: `parent(d)` prints `Integer Ring`.
+- `d = ZZ(c)` converts `c` into an actual integer: `parent(d)` prints `Integer Ring`.
 - `QQ(a)` prints `3`, but now it's a rational number.
 - `ZZ(b)` gives `TypeError: no conversion of this rational to integer`. There is no integer equal to 1/2.
 
@@ -85,7 +85,7 @@ GF(7).list()
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/21-parents-2.json","config":{"titulo":"Questions for the parent","etiqueta":"is_field · cardinality · characteristic","idea":"ZZ isn't a field, because 2 has no integer inverse. QQ and GF(7) are. GF(7) has 7 elements, and ZZ, infinitely many. In GF(7), adding 1 seven times gives 0: its characteristic is 7.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/21-parents-2.json","config":{"titulo":"Questions for the parent","etiqueta":"is_field · cardinality · characteristic","idea":"ZZ isn't a field, because 2 has no integer inverse. QQ and GF(7) are. GF(7) has 7 elements, and ZZ has infinitely many. In GF(7), adding 1 seven times gives 0: its characteristic is 7.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `ZZ.is_field()` prints `False`: in the integers, 2 has no inverse. `QQ.is_field()` and `GF(7).is_field()` print `True`.
@@ -96,7 +96,7 @@ GF(7).list()
 
 ### 3 · Only one parent for each set
 
-An element stores its parent, and you can ask it with `c.parent()`. Python's operator `is` asks whether two things are **the same object** in memory, not just whether they are equal.
+An element stores its parent, and you can ask for it with `c.parent()`. Python's operator `is` asks whether two things are **the same object** in memory, not just whether they are equal.
 
 ```{code-cell} sage
 c = GF(7)(3)
@@ -110,12 +110,12 @@ Z(3) == c
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/21-parents-3.json","config":{"titulo":"The same parent, always","etiqueta":"parent() · is · GF against Zmod","idea":"Every time you write GF(7), Sage returns the same object. Zmod(7) has the same seven remainders, but it is a different parent. Even so, the 3 in one and the 3 in the other are considered equal.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/21-parents-3.json","config":{"titulo":"The same parent, always","etiqueta":"parent() · is · GF versus Zmod","idea":"Every time you write GF(7), Sage returns the same object. Zmod(7) has the same seven remainders, but it is a different parent. Even so, the 3 in one and the 3 in the other are considered equal.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `c.parent()` prints `Finite Field of size 7`.
 - `c.parent() is GF(7)` prints `True`. The second `GF(7)` doesn't create a new field: Sage stores each parent only once and returns it whenever you ask for it.
-- `c + 5` prints `1`, and `c^-1` prints `5`: an element's calculations are decided by its parent. In GF(7), 3 + 5 = 8 = 1 and 3·5 = 15 = 1.
+- `c + 5` prints `1`, and `c^-1` prints `5`: an element's parent decides how its calculations are done. In GF(7), 3 + 5 = 8 = 1 and 3·5 = 15 = 1.
 - `Z == GF(7)` prints `False`. `Zmod(7)` is *Ring of integers modulo 7*: the remainders modulo 7 seen as a ring. `GF(7)` is the field with 7 elements. They have the same elements, but they are two different parents.
 - `Z(3) == c` prints `True`: the 3 in one and the 3 in the other are considered equal. To compare them, Sage has to take both to the same parent. Chapter 22 explains how.
 
@@ -141,7 +141,7 @@ parent(G)
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/21-parents-4.json","config":{"titulo":"One parent on top of another","etiqueta":"QQ['x'] · MatrixSpace · base_ring","idea":"QQ['x'] is built on QQ, and MatrixSpace(GF(7), 2) on GF(7). There are 7⁴ = 2401 matrices that are 2×2 over GF(7). The Petersen graph has no parent: parent(G) returns its class.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/21-parents-4.json","config":{"titulo":"One parent on top of another","etiqueta":"QQ['x'] · MatrixSpace · base_ring","idea":"QQ['x'] is built on QQ, and MatrixSpace(GF(7), 2) on GF(7). The number of 2×2 matrices over GF(7) is 7⁴ = 2401. The Petersen graph has no parent: parent(G) returns its class.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `R = QQ['x']` is the ring of polynomials in *x* with rational coefficients. `R.base_ring()` prints `Rational Field`.
@@ -168,7 +168,7 @@ Z.category()
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/21-parents-5.json","config":{"titulo":"The category changes","etiqueta":"Fields() · category · Zmod","idea":"When Zmod(11) is created, Sage only knows that it is a finite commutative ring. When you ask whether it is a field, it checks that 11 is prime, answers True and writes it down: the category becomes that of finite fields.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/21-parents-5.json","config":{"titulo":"The category changes","etiqueta":"Fields() · category · Zmod","idea":"When Zmod(11) is created, Sage only knows that it is a finite commutative ring. When you ask whether it is a field, Sage checks that 11 is prime, answers True and writes it down: from then on, its category is finite fields.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `ZZ in Fields()` prints `False`, and `QQ in Fields()` prints `True`. `Fields()` is the category of fields.
@@ -176,7 +176,7 @@ Z.category()
 - `Z in Fields()` prints `True`: to answer, Sage checks whether 11 is prime.
 - The second time, `Z.category()` starts with `Join of Category of finite enumerated fields`. Sage has written down what it found out: in its code, if the order is prime, `is_field` calls `_refine_category_(Fields())`. Now `Zmod(11)` is in the category of finite fields.
 
-Since each parent is unique, what is written down holds for the whole session: any `Zmod(11)` you write afterward already shows up as a field. That is why this program uses 11 and not 7: chapter 17 already worked with `Zmod(7)`, and Sage already knew it was a field.
+Since each parent is unique, what is written down holds for as long as that parent exists: any `Zmod(11)` you write while you still have `Z` already shows up as a field. That is why this program uses 11 and not 7: chapter 17 already worked with `Zmod(7)`, and in the same session Sage would already know it is a field.
 
 With `GF(11)` there's no need: it's built as a field from the start. That is why, when you work with a prime, `GF(p)` is better than `Zmod(p)`. With `Zmod(9)`, the answer is `False`, because 3·3 = 9 = 0 and 3 has no inverse (exercise 8).
 ::::
@@ -241,6 +241,6 @@ Who decides which parent the two numbers are taken to? Why can ZZ go to QQ, but 
 
 ::::{div}
 :class: afondo
-7. `7`, `7` and `False`. The characteristic of a polynomial ring is that of its coefficients, and a polynomial ring is never a field: *t* has no inverse.
+7. `7`, `7` and `False`. A polynomial ring has the same characteristic as its ring of coefficients, and it is never a field: *t* has no inverse.
 8. `False`, `0` and `ZeroDivisionError: inverse of Mod(3, 9) does not exist`. 3 multiplied by itself gives 0, so it can't have an inverse; it's the error from exercise 4 in chapter 17.
 ::::

@@ -1,6 +1,6 @@
 ---
 title: Combinatorics and probability
-subtitle: Counting without mistakes, and sharing out luck in exact fractions
+subtitle: Counting without mistakes, and dividing luck into exact fractions
 ---
 
 ```{anywidget} ../widgets/rutas.mjs
@@ -14,7 +14,7 @@ Chapter 18 ended with two calculations of the same power:
 - in QQ[x], (*x* + 1)⁵ = *x*⁵ + 5*x*⁴ + 10*x*³ + 10*x*² + 5*x* + 1;
 - in GF(5)[x], (*x* + 1)⁵ = *x*⁵ + 1.
 
-The numbers 1, 5, 10, 10, 5, 1 have a name: they are the **binomial coefficients**. The 10 in front of *x*³ counts how many ways there are to choose 3 of the 5 parentheses (*x* + 1) to take the *x* from. And counting ways is the first step in **probability**: favorable cases over possible cases.
+The numbers 1, 5, 10, 10, 5, 1 have a name: they are the **binomial coefficients**. The 10 in front of *x*³ counts how many ways there are to choose 3 of the 5 factors (*x* + 1) to take the *x* from. And counting ways is the first step in **probability**: favorable outcomes over possible outcomes.
 
 ## The question
 
@@ -22,7 +22,7 @@ How does Sage count combinations, permutations and subsets? Why are the numbers 
 
 ## The idea
 
-- **`binomial(n, k)`** is the number of ways to choose *k* things out of *n*, and **`factorial(n)`** the number of ways to order *n* things. GMP calculates them.
+- **`binomial(n, k)`** is the number of ways to choose *k* things out of *n*, and **`factorial(n)`** is the number of ways to order *n* things. GMP calculates them.
 - **`Combinations`**, **`Permutations`** and **`Subsets`** don't just count: they also **list** the possibilities one by one.
 - A probability is a fraction. If you calculate it with Sage integers, it's exact, in QQ.
 
@@ -49,13 +49,13 @@ for n in [1..5]:
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/19-combinatorics-1.json","config":{"titulo":"Each number, the sum of the two above","etiqueta":"Pascal's triangle · lists","idea":"The rows come one after another: [1, 1], [1, 2, 1], [1, 3, 3, 1], [1, 4, 6, 4, 1] and [1, 5, 10, 10, 5, 1]. Their remainders modulo 5 are [1, 0, 0, 0, 0, 1]: the ones in the middle are multiples of 5.","columnas":["n","row"],"fila_en":"cada_linea","mostrar_tipos":true}}
+{"archivo":"datos/trazas/19-combinatorics-1.json","config":{"titulo":"Each number, the sum of the two above","etiqueta":"Pascal's triangle · lists","idea":"The rows come one after another: [1, 1], [1, 2, 1], [1, 3, 3, 1], [1, 4, 6, 4, 1] and [1, 5, 10, 10, 5, 1]. The remainders of the last row modulo 5 are [1, 0, 0, 0, 0, 1]: the numbers in the middle are multiples of 5.","columnas":["n","row"],"fila_en":"cada_linea","mostrar_tipos":true}}
 ```
 
 - On the first pass, `[1..0]` is empty: row 1 is just `[1, 1]`.
 - From row 2 on, the inner loop adds pairs: `row[0] + row[1]`, `row[1] + row[2]`…
 - The console prints the five rows, and the last one is `[1, 5, 10, 10, 5, 1]`: the coefficients of (*x* + 1)⁵.
-- The list of remainders modulo 5 is `[1, 0, 0, 0, 0, 1]`. That is why, in GF(5)[x], (*x* + 1)⁵ is left as *x*⁵ + 1.
+- The list of remainders modulo 5 is `[1, 0, 0, 0, 0, 1]`. That is why, in GF(5)[x], (*x* + 1)⁵ is just *x*⁵ + 1.
 
 This program uses only lists and integers: the lab runs all of it in the browser.
 
@@ -72,7 +72,7 @@ Subsets([1..4]).cardinality()
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/19-combinatorics-2.json","config":{"titulo":"Counting and listing","etiqueta":"binomial · factorial · Combinations","idea":"binomial(5, 2) = 10 is the number of pairs you can make with 5 letters, and factorial(5) = 120 the number of ways to order 5 things. Combinations and Permutations, besides counting them, write them out one by one. A set with 4 elements has 2⁴ = 16 subsets.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/19-combinatorics-2.json","config":{"titulo":"Counting and listing","etiqueta":"binomial · factorial · Combinations","idea":"binomial(5, 2) = 10 is the number of pairs you can make with 5 letters, and factorial(5) = 120 is the number of ways to order 5 things. Combinations and Permutations don't just count the possibilities: they also write them out one by one. A set with 4 elements has 2⁴ = 16 subsets.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `binomial(5, 2)` prints `10`, and `factorial(5)` prints `120`. **GMP** calculates them, with its functions `mpz_bin_ui` and `mpz_fac_ui`.
@@ -83,7 +83,7 @@ Subsets([1..4]).cardinality()
 
 The formula that connects the two functions is binomial(*n*, *k*) = *n*! / (*k*!·(*n* − *k*)!): 120 / (2·6) = 10.
 
-### 3 · Why the ones in the middle are multiples of *p*
+### 3 · Why the numbers in the middle are multiples of *p*
 
 binomial(*p*, *k*) = *p*! / (*k*!·(*p* − *k*)!). If *p* is prime and 0 < *k* < *p*, the *p* in the numerator can't cancel with anything in the denominator, because all the numbers there are smaller than *p*. So *p* divides binomial(*p*, *k*).
 
@@ -96,7 +96,7 @@ R.<x> = GF(7)[]
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/19-combinatorics-3.json","config":{"titulo":"The prime won't go away","etiqueta":"binomial(p, k) mod p","idea":"With 7, which is prime, all the ones in the middle are multiples of 7. With 6 they aren't: binomial(6, 2) = 15 leaves remainder 3, because the 6 in the numerator cancels with the 2 and the 3 in the denominator. And in GF(7)[x], (x + 1)⁷ = x⁷ + 1.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/19-combinatorics-3.json","config":{"titulo":"The prime won't go away","etiqueta":"binomial(p, k) mod p","idea":"With 7, which is prime, all the numbers in the middle are multiples of 7. With 6 they aren't: binomial(6, 2) = 15 leaves remainder 3, because the 6 in the numerator cancels with the 2 and the 3 in the denominator. And in GF(7)[x], (x + 1)⁷ = x⁷ + 1.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - Row 7 is `[1, 7, 21, 35, 35, 21, 7, 1]`.
@@ -121,22 +121,22 @@ n(p)
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/19-combinatorics-4.json","config":{"titulo":"Favorable cases over possible cases","etiqueta":"dice · len · QQ","idea":"6 of the 36 outcomes add up to 7, so the probability is 1/6. But len gives Python integers, and with them 6/36 is the decimal 0.16666666666666666. If you move one of them to ZZ, the division is done in QQ and you get an exact 1/6.","columnas":["outcomes","fav"],"fila_en":"cada_linea","mostrar_tipos":true}}
+{"archivo":"datos/trazas/19-combinatorics-4.json","config":{"titulo":"Favorable outcomes over possible outcomes","etiqueta":"dice · len · QQ","idea":"6 of the 36 outcomes add up to 7, so the probability is 1/6. But len gives Python integers, and with them 6/36 is the decimal 0.16666666666666666. If you move one of them to ZZ, the division is done in QQ and you get an exact 1/6.","columnas":["outcomes","fav"],"fila_en":"cada_linea","mostrar_tipos":true}}
 ```
 
 - `outcomes` is `36` and `fav` is `6`: the six pairs (1, 6), (2, 5)… (6, 1). Both have the label `int`, from **Python**, not from Sage.
-- **Trap:** `len` returns Python integers (chapter 1), and the preparser doesn't touch them. `len(faces)^2` also gives an `int`: a Python integer raised to a Sage one is still a Python one (chapter 2).
+- **Trap:** `len` returns Python integers (chapter 1), and the preparser doesn't touch them. `len(faces)^2` also gives an `int`: a Python integer raised to a Sage integer is still a Python integer (chapter 2).
 - `fav/outcomes` prints `0.16666666666666666`: two Python `int`s give a division with decimals.
 - `ZZ(fav)/outcomes` prints `1/6`. With one Sage integer, the division is done in QQ.
-- `p` is `671/1296`: the probability of getting at least one 6 in four rolls, one minus that of not getting any. `n(p)` prints `0.517746913580247`.
+- `p` is `671/1296`: the probability of getting at least one 6 in four rolls, one minus the probability of not getting any. `n(p)` prints `0.517746913580247`.
 
-It's the **Chevalier de Méré**'s problem, with which the theory of probability began (Pascal and Fermat, 1654): betting on at least one 6 in four rolls pays off, because you win a little more than half the time. This program also runs entirely in the lab.
+This is the **Chevalier de Méré**'s problem, which gave rise to the theory of probability (Pascal and Fermat, 1654): betting on at least one 6 in four rolls pays off, because you win a little more than half the time. This program also runs entirely in the lab.
 
 ::::{div}
 :class: afondo
 ### 5 · The birthday problem
 
-How many people do there have to be in a room for it to be more likely than not that two of them share a birthday? You calculate the probability that **all** the birthdays are different, *q*, multiplying person by person: the first one has 365 free days out of 365, the second 364 out of 365…
+How many people do there have to be in a room for it to be more likely than not that two of them share a birthday? You calculate *q*, the probability that **all** the birthdays are different, by multiplying person by person: the first one has 365 free days out of 365, the second 364 out of 365…
 
 ```{code-cell} sage
 q = 1
@@ -159,9 +159,9 @@ n(p)
 - `p.denominator()` prints a number with **53 digits**, 75091883268515350125426207425223147563269805908203125: the exact fraction, already in lowest terms.
 - `n(p)` prints `0.507297234323985`.
 
-23 seems very few for 365 days. But the question isn't whether somebody has the same birthday as **you**, but whether **some pair** matches. And with 23 people there are binomial(23, 2) = 253 pairs.
+23 doesn't seem like many for 365 days. But the question isn't whether somebody has the same birthday as **you**, but whether **some pair** matches. And with 23 people there are binomial(23, 2) = 253 pairs.
 
-The whole calculation is exact. The fractions grow, but GMP has no size limit: only at the end, with `n`, do we move to decimals. The lab runs all of this one too.
+The whole calculation is exact. The fractions grow, but GMP has no size limit: only at the end, with `n`, do we move to decimals. The lab runs this whole program too.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -171,12 +171,12 @@ Counting and calculating probabilities (checked with Sage 10.8, SymPy 1.14 and J
 | | Sage | Python with SymPy | Julia |
 |---|---|---|---|
 | Binomial coefficient | `binomial(5, 2)` gives `10` | `binomial(5, 2)` gives `10` (and `math.comb`) | `binomial(5, 2)` gives `10` |
-| Factorial | `factorial(21)` gives `51090942171709440000` | `factorial(21)`, the same | `factorial(21)` gives an `OverflowError`; with `factorial(big(21))`, the number |
+| Factorial | `factorial(21)` gives `51090942171709440000` | `factorial(21)`, the same | `factorial(21)` gives an `OverflowError`; `factorial(big(21))` gives the number |
 | Listing | `list(Combinations(['a', 'b', 'c'], 2))` | `list(subsets(['a', 'b', 'c'], 2))` gives tuples | not in the base library; there are packages (`Combinatorics`) |
 | Two dice | `ZZ(len(sevens))/len(rolls)` gives `1/6` | `P(Eq(X + Y, 7))` with `sympy.stats` gives `1/6` | `count(t -> sum(t) == 7, d)//length(d)` gives `1//6` |
 | Méré | `1 - (5/6)^4` gives `671/1296` | `1 - Rational(5, 6)**4` gives `671/1296` | `1 - (5//6)^4` gives `671//1296` |
 
-Julia uses 64-bit integers by default: 20! still fits, 21! no longer does. SymPy and Sage use integers without a limit. And in Python without SymPy, `6/36` also gives the decimal `0.16666666666666666`, just like the `len` trap in section 4.
+Julia uses 64-bit integers by default: 20! still fits, but 21! doesn't. SymPy and Sage use integers of any size. And in Python without SymPy, `6/36` also gives the decimal `0.16666666666666666`, just like the `len` trap in section 4.
 :::
 
 ## Connections
@@ -206,9 +206,9 @@ The 23 people in the birthday problem form 253 pairs. If you draw each person as
 
 ::::{div}
 :class: afondo
-7. **Thirty people.** Change the program from section 5 so that it calculates the probability with exactly 30 people. What is it?
+7. **Thirty people.** Change the program from section 5 so that it calculates the probability with exactly 30 people. What do you get?
 
-8. **Nobody with their own hat.** What do `Derangements(4).cardinality()` and `n(Derangements(10).cardinality()/factorial(10))` give? Compare it with `n(exp(-1))`.
+8. **Nobody with their own hat.** What do `Derangements(4).cardinality()` and `n(Derangements(10).cardinality()/factorial(10))` give? Compare the second one with `n(exp(-1))`.
 ::::
 
 ## Answers
@@ -218,10 +218,10 @@ The 23 people in the birthday problem form 253 pairs. If you draw each person as
 3. `1024` = 2¹⁰: each of the 10 elements is either in or out.
 4. `0.027777777777777776` and `1/36`: only (6, 6) adds up to 12, so `fav` is 1.
 5. `25/216`, around 11.6%: the probability of getting **exactly** two sixes in four rolls. binomial(4, 2) = 6 chooses which two rolls they come up in.
-6. `[1, 0, 0, 0, 0, 0, 0, 1]`: row 7 is [1, 7, 21, 35, 35, 21, 7, 1] and all the ones in the middle are multiples of 7.
+6. `[1, 0, 0, 0, 0, 0, 0, 1]`: row 7 is [1, 7, 21, 35, 35, 21, 7, 1] and all the numbers in the middle are multiples of 7.
 
 ::::{div}
 :class: afondo
-7. With `while k < 30:` instead of the condition in the section, `n(1 - q)` gives `0.706316242719269`: with 30 people, 70%.
+7. With `while k < 30:` instead of the condition in the section, `n(1 - q)` gives `0.706316242719269`: with 30 people, it's about 70%.
 8. `9` and `0.367879464285714`, very close to `n(exp(-1))` = `0.367879441171442`. A **derangement** is a permutation in which nobody stays in their own place (nobody gets their own hat back), and the proportion tends to 1/*e*.
 ::::

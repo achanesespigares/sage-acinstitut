@@ -1,10 +1,10 @@
 # herramientas/laboratorio.py · una frase por línea: español⟹inglés
-"Esto el laboratorio todavía no lo sabe hacer: aquí solo hay un Sage pequeño, con enteros, "⟹"The lab can't do this yet: here there is only a small Sage, with integers, "
+"Esto el laboratorio todavía no lo sabe hacer: aquí solo hay un Sage pequeño, con enteros, "⟹"The lab can't do this yet: all it has is a small Sage, with integers, "
 "fracciones y decimales. Pulsa «Sage real» y pruébalo con Sage completo."⟹"fractions and decimals. Press “Real Sage” and try it with full Sage."
 "NoEnElLaboratorio": AVISO⟹"NotInTheLab": AVISO
 (?:Error|Exception|Laboratorio)⟹(?:Error|Exception|InTheLab)
-Has dividido entre cero. Mira en la memoria qué vale el divisor justo en ese paso.⟹You divided by zero. Look in the memory at the value the divisor has at that very step.
-"Usas un nombre que Sage no conoce. ¿Está escrito igual que cuando lo creaste, con las mismas "⟹"You are using a name Sage doesn't know. Is it spelled just as when you created it, with the same "
+Has dividido entre cero. Mira en la memoria qué vale el divisor justo en ese paso.⟹You divided by zero. Look in the memory to see what the divisor is at that exact step.
+"Usas un nombre que Sage no conoce. ¿Está escrito igual que cuando lo creaste, con las mismas "⟹"You are using a name Sage doesn't know. Is it spelled exactly the way it was when you created it, with the same "
 "mayúsculas? ¿Lo usas antes de darle valor?"⟹"capital letters? Are you using it before giving it a value?"
 "Pides una posición que no existe. En una lista de n elementos, las posiciones van de 0 a n − 1, "⟹"You are asking for a position that doesn't exist. In a list of n items, the positions go from 0 to n − 1, "
 "como en Python."⟹"as in Python."
@@ -31,7 +31,7 @@ Error en la línea {e.lineno}: {es}.⟹Error on line {e.lineno}: {es}.
 Sage no entiende la línea {e.lineno}.⟹Sage doesn't understand line {e.lineno}.
 (Python dice: ⟹(Python says: 
 "Tu programa", "etiqueta": "paso a paso"⟹"Your program", "etiqueta": "step by step"
-Avanza con «Paso ▶». Antes de cada paso, intenta predecir qué va a pasar… y a qué padre pertenece el resultado.⟹Move on with “Step ▶”. Before each step, try to predict what is going to happen… and which parent the result belongs to.
+Avanza con «Paso ▶». Antes de cada paso, intenta predecir qué va a pasar… y a qué padre pertenece el resultado.⟹Move forward with “Step ▶”. Before each step, try to predict what is going to happen… and which parent the result belongs to.
 "Tu programa no ejecuta nada todavía: solo tiene comentarios o definiciones. "⟹"Your program doesn't run anything yet: it only has comments or definitions. "
 "Añade una línea que haga algo, como 2^10 o un print()."⟹"Add a line that does something, such as 2^10 or a print()."
 "Este programa todavía no se puede visualizar en el laboratorio. "⟹"The lab can't show this program yet. "
