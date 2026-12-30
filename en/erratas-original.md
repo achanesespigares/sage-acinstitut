@@ -48,3 +48,18 @@ En inglés ya está bien donde se dice.
 ## Capítulo 23 · Exacto frente a aproximado
 
 - **Apartado 1, Predice.** «Las dos sumas se escriben igual»: una se escribe `1` y la otra `1.00000000000000`. (En inglés, *Both sums look like 1*).
+
+## Capítulo 24 · Qué hay debajo
+
+- **Apartado 1.** «Cada línea la hace un programa distinto»: el entero y la fracción los calcula GMP los dos, como dice bien el visualizador. (En inglés, *three different programs do the work*).
+
+## Capítulo 26 · RSA de juguete para el aula
+
+- **El proyecto.** «RSA, el que protege las conexiones seguras de internet»: es uno de los que las protegen. En TLS 1.3, RSA ya no cifra las claves: solo firma. (En inglés, *one of the systems that protect secure connections*; la misma frase, en La grieta del capítulo 25).
+- **Paso 6, Comprueba.** «Si alguien cambia… el orden de *p* y *q* en una fórmula, `sage -t` lo dice en el acto»: cambiar *p* por *q* no cambia nada, porque las fórmulas son simétricas. (En inglés, *makes a mistake in a formula*).
+- **Paso 1.** «17 y 3120 no tienen ningún divisor común»: tienen el 1. (En inglés, *other than 1*).
+
+## Capítulo 27 · Un fabricante de ejercicios
+
+- **Reto 7.** Se titula «¿Cuántas hojas?», y lo que se cuenta son ecuaciones. (En inglés, *How many equations?*).
+- **El final del libro.** «Lean 4, el último libro de la colección»: conviene mirarlo ahora que están también Haskell, Mojo y Rattle. (En inglés, sin «último»).

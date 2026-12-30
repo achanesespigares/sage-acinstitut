@@ -14,3 +14,9 @@
 18-polynomials.md | texto | «La regla de Ruffini» → «synthetic division», su nombre en inglés; se dice una vez que también se llama Ruffini’s rule.
 20-graphs.md | texto | Corregido un error del original: el polinomio característico del capítulo 16 lo calcula FLINT (matriz de QQ), no LinBox.
 22-coercion.md | texto | Corregido un error del original: comparar elementos sin padre común da False, no TypeError.
+23-exact-and-approximate.md | cifras | «Las dos sumas se escriben igual» no es así (1 y 1.00000000000000): «Both sums look like 1».
+24-under-the-hood.md | texto | Corregido un error del original: a y b los calcula GMP los dos; son tres programas para cuatro cuentas.
+25-doctests-cython.md | texto | «RSA, el cifrado de las conexiones seguras» → «the classic public-key cipher»: hoy en TLS solo firma. «Este ordenador» → «the computer used to write this book».
+26-rsa.md | cifras | El alfabeto inglés no tiene Ñ: de la N en adelante los códigos bajan uno. «HOLA AULA» → «HELLO CLASS», y el SOS interceptado se ha vuelto a cifrar. Los números están calculados con Sage.
+26-rsa.md | texto | Reto 6 con LOCK (da HE) en vez de HOLA (da LP); reto 5 con 1819 (HI) en vez de 2211 (LA). Corregido: el orden de p y q no cambia nada.
+27-exercise-maker.md | texto | El reto 7 cuenta ecuaciones, no hojas.
