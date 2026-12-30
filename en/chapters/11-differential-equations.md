@@ -96,14 +96,14 @@ plot(s, (x, 0, 4*pi))
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/11-differential-equations-3.json","config":{"titulo":"A spring that oscillates","etiqueta":"desolve · second order","idea":"The solution of a second-order equation has two constants, _K1 and _K2, and needs two conditions: where it starts (y = 1) and with what velocity (y′ = 0). The solution is cos(x): it oscillates and never stops.","columnas":["g","s"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/11-differential-equations-3.json","config":{"titulo":"A spring that oscillates","etiqueta":"desolve · second order","idea":"The general solution of a second-order equation has two constants, _K1 and _K2, so you need two conditions: where the mass starts (y = 1) and with what velocity (y′ = 0). Here the solution is cos(x): the mass oscillates and never stops.","columnas":["g","s"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `g` is `_K2*cos(x) + _K1*sin(x)`: all the solutions are combinations of cosine and sine, with **two** constants.
 - For a second-order equation, `ics` has three numbers: the point *x*₀ = 0, the value *y*(0) = 1 and the derivative *y*′(0) = 0. The mass is released from 1 with zero velocity.
 - `s` is `cos(x)`. The picture shows two complete oscillations between 0 and 4π.
 
-The solution of an equation of order *n* has *n* constants, and you need *n* conditions to fix them.
+The general solution of an equation of order *n* has *n* constants, and you need *n* conditions to fix them.
 
 ### 4 · `desolve_rk4`: the numerical solution
 
@@ -124,7 +124,7 @@ list_plot(p, plotjoined=True, marker='o') + plot(exp(x), (x, 0, 1), color='red')
 - `p` is `[[0, 1], [0.25, 1.2840169270833333], [0.5, 1.648699469036526], [0.75, 2.1169580259162033], [1.0, 2.718209939201323]]`: a list of points [*x*, *y*].
 - Maxima appears in the **Who does the calculation** box. The documentation of `desolve_rk4` confirms it: it's a wrapper around the `rk` command in Maxima's `dynamics` package.
 - `u` is `2.718209939201323`, the last value. Its label is `SR`, not `RR`: the numbers that come from Maxima stay as Sage expressions.
-- `d` is `-7.188925772227961e-05`, that is, −0.0000719: RK4 falls short by about 7 hundred-thousandths. Euler's error was 0.28, almost 4000 times larger.
+- `d` is `-7.188925772227961e-05`, that is, −0.0000719: RK4 falls short by about 7 hundred-thousandths. Euler's error was 0.28, almost 4,000 times larger.
 - In the picture, the RK4 points land right on the red curve e^*x*.
 
 The error of RK4 goes down by a factor of almost **16** each time you halve the step (2⁴ = 16: hence the “order 4”; as you move on to steps of 1/8 and 1/16, the error goes 7·10⁻⁵ → 5·10⁻⁶ → 3·10⁻⁷). Euler's goes down by a factor of only about 2.

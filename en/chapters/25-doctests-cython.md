@@ -196,7 +196,7 @@ A **notebook** is a document with text cells and code cells. Each code cell is r
 ```
 
 - `cdef long s = 0` declares `s` as a C integer, with 64 bits.
-- Both give `500000500000`. `sum_py` returns a Sage `Integer`; `sum_c`, a Python `int`.
+- Both give `500000500000`. `sum_py` returns a Sage `Integer`, and `sum_c` returns a Python `int`.
 - In SageMathCell, `sum_py` took about 90 ms and `sum_c` less than 1 ms. The times change a little with each run, but the difference is about a hundredfold.
 
 And now, the price of using C types.

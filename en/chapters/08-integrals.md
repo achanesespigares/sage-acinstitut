@@ -208,6 +208,6 @@ The sum of the rectangles had *m* terms. What if a sum has infinitely many? 1 + 
 
 ::::{div}
 :class: afondo
-7. The series gives `0.783430510712134`, and the numerical integral gives `0.783430509431797`: they part ways at the eighth decimal digit. With 20 terms of the series, every digit it shows is already correct; the numerical integral is off by a little more than 10⁻⁹, within the error it estimates itself (3·10⁻⁷).
+7. The series gives `0.783430510712134`, and the numerical integral gives `0.783430509431797`: they part ways at the eighth decimal digit. With 20 terms of the series, every digit shown is already correct; the numerical integral is off by a little more than 10⁻⁹, within the error it estimates itself (3·10⁻⁷).
 8. With the Sage in this book, `4.74700563039249` and `1.6054129768026952`: they are π apart again, 4.747 − 1.605 = 3.1416, and the right one is the numerical one. In SageMathCell, with Sage 10.10, both give 1.6054…
 ::::

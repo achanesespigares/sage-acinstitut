@@ -35,7 +35,7 @@ How does Sage find the eigenvalues and eigenvectors of a matrix? And what are th
 To find out whether *v* is an eigenvector, you calculate *w* = *B*·*v* and compare it with *v* component by component. If all the quotients *w*ᵢ / *v*ᵢ are the same number λ, then *w* = λ·*v*.
 
 :::{tip} Predict
-*v* = (1, 1, 2). What do you get when you multiply it by the first row of *B*, (1, 1, 1)? And by the third, (2, 0, 3)?
+*v* = (1, 1, 2). What do you get when you multiply it by the first row of *B*, (1, 1, 1)? What about the third, (2, 0, 3)?
 :::
 
 ```{code-cell} sage
@@ -48,7 +48,7 @@ for v in [[1, 1, 1], [1, 1, 2], [2, -3, -1]]:
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/16-eigenvalues-1.json","config":{"titulo":"Three candidates","etiqueta":"B·v row by row · quotients","idea":"(1, 1, 1) comes out turned: the quotients 3, 2 and 5 don't match. (1, 1, 2) comes out multiplied by 4 and (2, −3, −1) by −1: they are eigenvectors, with eigenvalues 4 and −1.","columnas":["v","i","w"],"fila_en":"cada_linea","mostrar_tipos":true,"matriz":"B","fila":"i"}}
+{"archivo":"datos/trazas/16-eigenvalues-1.json","config":{"titulo":"Three candidates","etiqueta":"B·v row by row · quotients","idea":"B turns (1, 1, 1): the quotients 3, 2 and 5 don't match. But it multiplies (1, 1, 2) by 4 and (2, −3, −1) by −1: those two are eigenvectors, with eigenvalues 4 and −1.","columnas":["v","i","w"],"fila_en":"cada_linea","mostrar_tipos":true,"matriz":"B","fila":"i"}}
 ```
 
 - The grid marks the row `B[i]`, which is multiplied by *v* entry by entry to give `w[i]`.
@@ -203,7 +203,7 @@ Julia always calculates with decimals, even with `Rational{Int}`: the eigenvalue
 - The eigenvectors for λ are the kernel of *B* − λ·I (chapter 15). The eigenvalue 0 is exactly the kernel of *B*.
 - det(*B*) is the product of the eigenvalues, 4·0·(−1) = 0, and that is why *B* had no inverse (chapter 14).
 - The 30° rotation in chapter 12 satisfied *R*¹² = I. Its eigenvalues are complex numbers *z* with *z*¹² = 1.
-- The spring in chapter 11, *y*″ + *y* = 0, has solutions cos *x* and sin *x* because its matrix, [0 1; −1 0], has eigenvalues ±*i*: like the rotation *R* in this chapter.
+- The spring equation in chapter 11, *y*″ + *y* = 0, has solutions cos *x* and sin *x* because its matrix, [0 1; −1 0], has eigenvalues ±*i*: like the rotation *R* in this chapter.
 
 ## What is still missing
 
@@ -211,7 +211,7 @@ The matrix *F* = [1 1; 1 0] holds the Fibonacci numbers: inside its powers *F*�
 
 ## Exercises
 
-1. **Symmetric.** What do `A = matrix(QQ, [[2, 1], [1, 2]])`, `A.eigenvalues()` and `A.eigenmatrix_right()` give?
+1. **Symmetric.** With `A = matrix(QQ, [[2, 1], [1, 2]])`, what do `A.eigenvalues()` and `A.eigenmatrix_right()` give?
 
 2. **Triangular.** What does `matrix(QQ, [[2, 5, 7], [0, 3, 1], [0, 0, 4]]).eigenvalues()` give? Why don't you need to calculate anything?
 
@@ -225,9 +225,9 @@ The matrix *F* = [1 1; 1 0] holds the Fibonacci numbers: inside its powers *F*�
 
 ::::{div}
 :class: afondo
-7. **Two blocks.** What do `M3 = matrix(QQ, [[2, 1, 0], [0, 2, 0], [0, 0, 2]])`, `M3.is_diagonalizable()` and `M3.jordan_form()` give?
+7. **Two blocks.** With `M3 = matrix(QQ, [[2, 1, 0], [0, 2, 0], [0, 0, 2]])`, what do `M3.is_diagonalizable()` and `M3.jordan_form()` give?
 
-8. **A rotation in GF(5).** What do `matrix(GF(5), [[0, -1], [1, 0]]).eigenvalues()` and `.is_diagonalizable()` give? And in GF(3)?
+8. **A rotation in GF(5).** What do `matrix(GF(5), [[0, -1], [1, 0]]).eigenvalues()` and `.is_diagonalizable()` give? What about in GF(3)?
 ::::
 
 ## Answers

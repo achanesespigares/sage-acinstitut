@@ -11,7 +11,7 @@ subtitle: Getting close to a point without ever stepping on it
 
 The function *f*(*x*) = (*x*² − 1)/(*x* − 1) isn't defined at *x* = 1: you get 0/0. But in the picture you don't notice anything. It's the line *y* = *x* + 1, with a hole so small that you can't see it, right at the point (1, 2).
 
-Ask Sage for `f(1)` and it answers with an error. Ask it for `limit(f(x), x=1)` and it answers `2`. Both answers are correct, and they don't contradict each other: the first one is about the function's value **at** 1; the second one says what value it **gets close to** when *x* gets close to 1.
+Ask Sage for `f(1)` and it answers with an error. Ask it for `limit(f(x), x=1)` and it answers `2`. Both answers are correct, and they don't contradict each other: the first one is about the function's value **at** 1; the second one says what value the function **gets close to** when *x* gets close to 1.
 
 ## The question
 

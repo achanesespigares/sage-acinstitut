@@ -103,7 +103,7 @@ is_prime(fibonacci(83))
 
 There is a rule behind this: if *m* divides *n*, *F*ₘ divides *F*ₙ. That is why, if *n* = 15 = 3·5, *F*₁₅ is a multiple of *F*₃ = 2 and of *F*₅ = 5, and it can't be prime. The exception is 4, because *F*₂ = 1 doesn't count as a divisor.
 
-**PARI** does the work for `is_prime`, with its `isprime` function. And it isn't a guess: by default, Sage asks for a **proof** that the number is prime. The one for *F*₈₃ takes less time than reading the number.
+**PARI** does the work for `is_prime`, with its `isprime` function. And the answer isn't a guess: by default, Sage asks for a **proof** that the number is prime. The one for *F*₈₃ takes less time than reading the number.
 
 ### 4 · Congruences: the arithmetic of remainders
 

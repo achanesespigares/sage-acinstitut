@@ -63,7 +63,7 @@ r = u.norm()
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/12-matrices-2.json","config":{"titulo":"Real vectors","etiqueta":"vector · QQ^3","idea":"A Sage vector lives in a vector space, QQ^3. Now u + v adds position by position, 2*u multiplies each component, and u*v is the dot product from section 1, without a loop.","columnas":["w","d","p","r"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/12-matrices-2.json","config":{"titulo":"Actual vectors","etiqueta":"vector · QQ^3","idea":"A Sage vector lives in a vector space, QQ^3. Now u + v adds position by position, 2*u multiplies each component, and u*v is the dot product from section 1, without a loop.","columnas":["w","d","p","r"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `u` is `(1, 2, 3)`, with parentheses, and its label is `QQ^3`: the vectors with 3 rational components.

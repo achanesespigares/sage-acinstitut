@@ -180,7 +180,7 @@ The three kernels are the **same line**, with different vectors: (1, −1/3, −
 - The kernel is the *t*·*k* part of the infinitely many solutions in chapter 13: they are all *p* + *t*·*k*.
 - The image answers the Rouché–Capelli question: *A*·*x* = *b* has a solution if and only if *b* is in `column_space()`.
 - det(*A*) ≠ 0 (chapter 14) is the same as having kernel {0}: `A.right_kernel().dimension()` gives `0`.
-- The solutions of the spring in chapter 11, *K*₁ sin *x* + *K*₂ cos *x*, form a space of dimension 2 with basis {sin *x*, cos *x*}, and (*K*₁, *K*₂) are their coordinates.
+- The solutions of the spring equation in chapter 11, *K*₁ sin *x* + *K*₂ cos *x*, form a space of dimension 2 with basis {sin *x*, cos *x*}, and (*K*₁, *K*₂) are their coordinates.
 
 ## What is still missing
 
@@ -204,7 +204,7 @@ The kernel is the set of vectors that *B* sends to 0, that is, to 0 times themse
 :class: afondo
 7. **Left and right.** What does `B.right_kernel() == B.transpose().left_kernel()` give? Why?
 
-8. **A kernel with two vectors.** In GF(2), what do `K = matrix(GF(2), [[1, 1, 0], [0, 1, 1]]).right_kernel()`, `K.basis()` and `list(K)` give?
+8. **A kernel with two vectors.** In GF(2), with `K = matrix(GF(2), [[1, 1, 0], [0, 1, 1]]).right_kernel()`, what do `K.basis()` and `list(K)` give?
 ::::
 
 ## Answers

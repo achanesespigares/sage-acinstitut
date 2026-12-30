@@ -68,7 +68,7 @@ p.factor()
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/18-polynomials-2.json","config":{"titulo":"A real polynomial","etiqueta":"QQ[x] · quo_rem · roots · factor","idea":"p is no longer an expression in SR: it lives in QQ[x]. quo_rem gives the same quotient and remainder as synthetic division, roots gives the three roots with their multiplicity, and factor breaks p down into (x − 3)(x − 1)(x + 2).","columnas":["q","r"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/18-polynomials-2.json","config":{"titulo":"An actual polynomial","etiqueta":"QQ[x] · quo_rem · roots · factor","idea":"p is no longer an expression in SR: it lives in QQ[x]. quo_rem gives the same quotient and remainder as synthetic division, roots gives the three roots with their multiplicity, and factor breaks p down into (x − 3)(x − 1)(x + 2).","columnas":["q","r"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `R.<x> = QQ[]` isn't Python. The preparser rewrites it as `R = QQ['x']; (x,) = R._first_ngens(1)`: it creates the ring `R` and asks it for its variable, *x*.
@@ -193,7 +193,7 @@ In section 4, (*x* + 1)⁴ lost its middle coefficients modulo 2. The same thing
 
 2. **No rational roots.** What do `(x^2 - 2).roots()` and `(x^2 - 2).roots(AA)` give?
 
-3. **Real division.** In QQ[x], what do `(x^2 - 1)/(x - 1)` and `(x^2 - 1)//(x - 1)` give? How are they different?
+3. **True division.** In QQ[x], what do `(x^2 - 1)/(x - 1)` and `(x^2 - 1)//(x - 1)` give? How are they different?
 
 4. **A gcd.** What does `gcd(x^4 - 1, x^6 - 1)` give?
 

@@ -83,7 +83,7 @@ m = len(L)
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/05-plots-3.json","config":{"titulo":"A curve made of points","etiqueta":"p[0] · len","idea":"The curve is a broken line: some 230 points joined by segments so short that they look like a curve. plot() starts with 200 points spread out and adds more where the curve bends.","columnas":["n","m"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/05-plots-3.json","config":{"titulo":"A curve made of points","etiqueta":"p[0] · len","idea":"The curve is a broken line: about 230 points joined by segments so short that they look like a curve. plot() starts with 200 points spread out and adds more where the curve bends.","columnas":["n","m"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `n` is `1`: the plot has a single piece.

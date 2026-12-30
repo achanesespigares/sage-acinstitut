@@ -62,7 +62,7 @@ g = 2^100
 
 Look at the preparser box too. You write `7^2` and Sage rewrites it as `Integer(7)**Integer(2)` before running it. In the next chapter you'll see why that translation is needed.
 
-The order of operations is the usual one: powers first, then multiplication and division, and addition last. `2 + 3*4^2` gives `50`, and `-2^2` gives `-4`, because the power goes before the minus sign. If you want a different order, use parentheses: `(2 + 3)*4` gives `20`.
+The order of operations is the usual one: powers first, then multiplication and division, and finally addition and subtraction. `2 + 3*4^2` gives `50`, and `-2^2` gives `-4`, because the power goes before the minus sign. If you want a different order, use parentheses: `(2 + 3)*4` gives `20`.
 
 ### 2 · Exact fractions
 
@@ -87,7 +87,7 @@ parent(d)
 
 `1/3 + 1/6` gives `1/2`: Sage has added the sixths and simplified. `c` is `3`, exactly, without the calculator's 2.9999999.
 
-And `d` is `2`, but in `QQ`. Dividing two integers always gives a rational number, even if the result is an integer, and `parent(d)` confirms it: *Rational Field*, the full name of `QQ`. This almost never matters, because the 2 in `QQ` and the 2 in `ZZ` are the same number and Sage treats them alike. But some questions only make sense with integers, such as whether a number is prime, and then it helps to know where each number lives. To move it to `ZZ`, all you need is `ZZ(d)`.
+And `d` is `2`, but in `QQ`. Dividing two integers always gives a rational number, even if the result is an integer, and `parent(d)` confirms it: *Rational Field*, the full name of `QQ`. This almost never matters, because the 2 in `QQ` and the 2 in `ZZ` are the same number and Sage treats them alike. But some questions only make sense with integers, such as whether a number is prime, and then it helps to know where each number lives. To move `d` to `ZZ`, all you need is `ZZ(d)`.
 
 ### 3 · Decimals, when you need them
 
@@ -130,7 +130,7 @@ k = n / 4
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/01-calculator-4.json","config":{"titulo":"A Python number among Sage's","etiqueta":"coercion · int","idea":"len() belongs to Python and returns an int: look at its gray label. When you use it with Sage numbers, the int is converted automatically, and n / 4 gives an exact fraction again.","columnas":["n","average","k"],"fila_en":"cada_linea","mostrar_tipos":true}}
+{"archivo":"datos/trazas/01-calculator-4.json","config":{"titulo":"A Python number among Sage's","etiqueta":"coercion · int","idea":"len() belongs to Python and returns an int: look at its gray label. When you use that int with Sage numbers, it is converted automatically, and n / 4 gives an exact fraction again.","columnas":["n","average","k"],"fila_en":"cada_linea","mostrar_tipos":true}}
 ```
 
 `n` is 3, with the gray label `int`: it is a Python integer. But as soon as you use it with Sage numbers, it's converted automatically. `sum(L) / n` gives `20`, and `n / 4` gives `3/4`, an exact fraction, in `QQ`. In plain Python, `3 / 4` would give `0.75`.
@@ -172,7 +172,7 @@ Exact fractions and large numbers:
 | | Sage | Python with SymPy | Julia |
 |---|---|---|---|
 | One third plus one sixth | `1/3 + 1/6` gives `1/2` | `Rational(1, 3) + Rational(1, 6)` gives `1/2` | `1//3 + 1//6` gives `1//2` |
-| What if you don't ask for it? | `1/3 + 1/6` is already exact | `1/3 + 1/6` gives `0.5` | `1/3 + 1/6` gives `0.5` |
+| What if you don't ask for fractions? | `1/3 + 1/6` is already exact | `1/3 + 1/6` gives `0.5` | `1/3 + 1/6` gives `0.5` |
 | 2¹⁰⁰ | `2^100` gives all 31 digits | `2**100` gives all 31 digits | `2^100` gives `0`; you need `big(2)^100` |
 | Turning a fraction into a decimal | `n(1/3)` gives `0.333333333333333` | `N(Rational(1, 3))` gives `0.333333333333333` | `float(1//3)` gives `0.3333333333333333` |
 

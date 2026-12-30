@@ -176,7 +176,7 @@ n(v)
 - With a 130-bit interval, it prints `-0.827396059946821368141165095479816291999?`, and those digits you can trust.
 - `v = rump(77617, 33096)` is calculated with integers and fractions, and it's `-54767/66192`. `n(v)` prints `-0.827396059946821`.
 
-This happens because the large terms cancel out almost completely. There are terms of about 10³⁷, and the result is below 1. With 53 bits you store about 16 digits of each term, and what is left after the cancellation is only the rounding error. With `RealField` you can check that it takes 122 bits: with 121, the result is still 1.17…
+The wrong results happen because the large terms cancel out almost completely. There are terms of about 10³⁷, and the result is below 1. With 53 bits you store about 16 digits of each term, and what is left after the cancellation is only the rounding error. With `RealField` you can check that it takes 122 bits: with 121, the result is still 1.17…
 
 A plain approximation gives you a number and no warning. An interval gives you the number and how far you can trust it. An exact calculation, when it's possible, gives you the answer beyond any doubt.
 ::::

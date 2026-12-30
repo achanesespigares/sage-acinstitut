@@ -42,3 +42,4 @@
 23-exact-and-approximate.md | texto | Corregido un error del original: RDF escribe hasta 17 cifras, no siempre 17.
 26-rsa.md | texto | Corregido un error del original: el capítulo 17 no explica los cuadrados sucesivos.
 27-exercise-maker.md | texto | Corregidos dos errores del original: las cuentas del paso 1 son de enteros de Sage, porque a sale de una lista de Sage; con determinante ±1, Gauss puede dar fracciones, aunque se puede hacer sin ellas.
+11-differential-equations.md | cifras | El 4000 lleva coma de millares (4,000).

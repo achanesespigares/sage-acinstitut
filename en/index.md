@@ -5,7 +5,7 @@ subtitle: how your code thinks
 
 A book for learning SageMath by watching how each program thinks: line by line, with the memory in full view. *Mirar y ver* is Spanish for “to look and to see”. This is the fourth book in the collection, after the ones on Python, R and Julia, and it follows the same method. Each idea starts from an everyday situation, is built with code and is checked by watching the program run.
 
-SageMath, or just Sage, is a free, open-source mathematics system. On the outside, it looks almost like Python. On the inside, it brings together hundreds of specialized open-source programs that work as a team: one factors, another integrates, another stores the huge numbers. This book tells you about both sides: how to ask Sage for something, and who does the work internally.
+SageMath, or just Sage, is a free, open-source mathematics system. On the outside, it looks almost like Python. On the inside, it brings together hundreds of specialized programs, also open source, that work as a team: one factors, another integrates, another stores the huge numbers. This book tells you about both sides: how to ask Sage for something, and who does the work internally.
 
 ## One book, two routes
 

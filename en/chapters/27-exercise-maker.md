@@ -344,13 +344,13 @@ Seeded randomness and checking (checked with Sage 10.8, Python 3.13 with SymPy 1
 - In chapter 14, the inverse of a matrix over ZZ lived in QQ. It does here too, even though all its entries are integers.
 - In chapter 3, `==` between symbolic expressions built an equation, and `bool` decided it. Here a doctest reminded us of that.
 - In chapter 25, Python's `^` was the *exclusive or*. Here a doctest caught it.
-- In chapter 26, the numbers in the challenges were chosen backward. Here we've built the machine that does it.
+- In chapter 26, the numbers in the challenges were chosen by working backward. Here we've built the machine that does it.
 
 ## The end of the book
 
 This is the last chapter. You've seen Sage from the outside, as a calculator that knows mathematics, and from the inside: parents, coercion, the programs that do the calculations, doctests and Cython. And you've used it to build two complete projects.
 
-One thing is still missing, the deepest one. Sage checks: twelve equations out of twelve, seven doctests out of seven. But checking many cases isn't **proving** that something holds for all of them. The maker says that the discriminant is always a square, and we've seen it in four examples and justified it in one line. Can a computer check that argument, step by step, without taking anyone's word for it? That is the job of Lean 4, and of the book about it in this collection, *Mirar y ver · how your code thinks*.
+One thing is still missing, the deepest one. Sage checks: twelve equations out of twelve, seven doctests out of seven. But checking many cases isn't **proving** that something holds for all of them. The maker says that the discriminant is always a perfect square, and we've seen it in four examples and justified it in one line. Can a computer check that argument, step by step, without taking anyone's word for it? That is the job of Lean 4, and of the book about it in this collection, *Mirar y ver · how your code thinks*.
 
 ## Challenges
 
@@ -358,7 +358,7 @@ One thing is still missing, the deepest one. Sage checks: twelve equations out o
 
 2. **Fractional roots.** What does `equation(2, 1/2, 3)` print? What roots does that equation have?
 
-3. **The discriminant.** Why is *b*² − 4*ac* always a square? Check it with *a* = 3, *r*₁ = 4 and *r*₂ = −5.
+3. **The discriminant.** Why is *b*² − 4*ac* always a perfect square? Check it with *a* = 3, *r*₁ = 4 and *r*₂ = −5.
 
 4. **A hidden bug.** What does `with_sign(0)` print? Why does `sheet` never call it with 0?
 

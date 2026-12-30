@@ -39,7 +39,7 @@ The programs the viewer has named so far, by topic. GAP already calculated the o
 Three calculations from the first chapters and a factorization. Between them, three different programs do the work.
 
 :::{tip} Predict
-Who calculates `1/3 + 1/6`? And `0.1 + 0.2`? And the factorization?
+Who calculates `1/3 + 1/6`? What about `0.1 + 0.2`? And the factorization?
 :::
 
 ```{code-cell} sage
@@ -145,7 +145,7 @@ libgap.eval('Size(AlternatingGroup(5))')
 - `S5.gap()` prints `Sym( [ 1 .. 5 ] )`: the Sage group, passed to GAP.
 - `libgap.eval('Size(AlternatingGroup(5))')` prints `60`. With `eval`, you write directly in GAP's language.
 
-GAP uses names with capital letters, like `Size` or `IsSolvable`; Sage uses lowercase and underscores, like `order` or `is_solvable`. With `G` you use GAP's names, and with `S5`, Sage's.
+GAP uses names with capital letters, like `Size` or `IsSolvable`; Sage uses lowercase and underscores, like `order` or `is_solvable`. With `G` you use GAP's names, and with `S5` you use Sage's.
 
 ::::{div}
 :class: afondo
@@ -243,7 +243,7 @@ How do you write those examples that check themselves? How do you use Sage in a 
 :class: afondo
 7. **All the way around.** What do `singular('2^64')` and `singular.eval('2^64')` print? Why do you get that number?
 
-8. **The circle and the parabola.** With the ring from section 5, what does `R.ideal([x^2 + y^2 - 1, y - x^2]).groebner_basis()` print? How many points does `variety(AA)` give? And `variety(QQbar)`?
+8. **The circle and the parabola.** With the ring from section 5, what does `R.ideal([x^2 + y^2 - 1, y - x^2]).groebner_basis()` print? How many points does `variety(AA)` give? What about `variety(QQbar)`?
 ::::
 
 ## Answers

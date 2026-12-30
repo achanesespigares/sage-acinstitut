@@ -27,7 +27,7 @@ $$f'(a) = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h}.$$
 
 Sage could calculate it that way, with `limit`. But `diff` doesn't: it applies the **differentiation rules** (the power rule, the product rule, the chain rule…) directly to the expression, as on the board. The work is done by **Pynac**, Sage's library for expressions, without going through Maxima, and the result is exact.
 
-Getting close with numbers is good for understanding the idea. To calculate, use `diff`.
+Getting close with numbers is good for understanding the idea. To calculate a derivative, use `diff`.
 
 ## Building it
 

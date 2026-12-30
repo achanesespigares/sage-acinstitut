@@ -204,7 +204,7 @@ All three tools recognize that the quintic has no formula, each in its own way: 
 :class: afondo
 7. **Infinitely many solutions.** What does `solve([x + y == 1, 2*x + 2*y == 2], x, y)` give? What is the `r` that appears?
 
-8. **When neither works.** What does `solve(cos(x) == x, x)` give? And `find_root(x^2 + 1, -1, 1)`?
+8. **When neither works.** What does `solve(cos(x) == x, x)` give? What about `find_root(x^2 + 1, -1, 1)`?
 ::::
 
 ## Answers

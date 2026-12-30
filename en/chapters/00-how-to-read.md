@@ -26,7 +26,7 @@ This is an “In depth” section. If you choose the core route, it disappears f
 
 ## The viewers
 
-Below the key programs there is a viewer. The traces are not hand-made drawings: they come from running the program with the real Sage, line by line. This is the first one:
+Below the key programs there is a viewer. The traces are not hand-made drawings: they come from running the program with real Sage, line by line. This is the first one:
 
 ```{code-cell} sage
 a = 2^10
@@ -54,7 +54,7 @@ This is how you use it:
 - **Prediction mode** covers with “?” whatever is about to change in the next step, so you can think about it before you see it. **Present** makes the viewer full screen, for class.
 - **Real Sage** opens the same program below the viewer in SageMathCell, Sage's public server, so you can run it with full Sage and change it however you like.
 
-The programs run as they would in the Sage console, the window where you type line by line. That is why the viewer's **console** shows the value of every line that isn't an assignment: in this program, the `2^10` that `factor(a)` returns. Keep in mind that the positions in a list start at **0**, as in Python. If you're coming from the Julia book, positions started at 1 there.
+The programs run as they would in the Sage console, the window where you type line by line. That is why the viewer's **console** shows the value of every line that isn't an assignment: in this program, the `2^10` that `factor(a)` returns. Keep in mind that the positions in a list start at **0**, as in Python. If you're coming from the Julia book, remember that positions started at 1 there.
 
 ## The same idea in three languages
 

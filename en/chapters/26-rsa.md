@@ -13,7 +13,7 @@ We're going to build a real encryption system: **RSA**, one of the systems that 
 
 - the message “HELLO CLASS” turns into the number `19047920503023317300051066640304707447943`;
 - whoever has the private key turns it back into “HELLO CLASS”;
-- and anyone who doesn't have it can still find it with `factor`, if the primes are small.
+- and anyone who doesn't have the key can still find it with `factor`, if the primes are small.
 
 Everything you need is already in the book:
 
@@ -81,9 +81,9 @@ for m in [65, 7, 3000]:
 
 - 65 is encrypted as `2790`, and 2790 is decrypted as `65`.
 - 7 is encrypted as `2369`, and 3000 as `1780`. Both come back.
-- The encrypted number looks nothing like the original: 7 turns into 2369, much larger, and 3000 into 1780, smaller.
+- The encrypted number looks nothing like the original: 7 turns into 2369, which is much larger, and 3000 turns into 1780, which is smaller.
 
-`power_mod`, the function from chapter 17, never calculates 65¹⁷ itself, which has 31 digits, or 2790²⁷⁵³, which would have almost 9500. It squares and reduces modulo *n* at each step.
+`power_mod`, the function from chapter 17, never calculates 65¹⁷ itself, which has 31 digits, or 2790²⁷⁵³, which would have almost 9,500. It squares and reduces modulo *n* at each step.
 
 **Check:** a number greater than or equal to *n* doesn't come back. You'll see it in challenge 6.
 
@@ -266,7 +266,7 @@ power_mod(c, d, n)
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/26-rsa-6.json","config":{"titulo":"Without the private key","etiqueta":"factor(n) · φ · d · the message","idea":"factor(n) gives 999983 · 1000003. With p and q you calculate φ, and with φ, the private key d, just as in step 1. Out comes the message: 292529, which is SOS.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true}}
+{"archivo":"datos/trazas/26-rsa-6.json","config":{"titulo":"Without the private key","etiqueta":"factor(n) · φ · d · the message","idea":"factor(n) gives 999983 · 1000003. With p and q you calculate φ, and with φ you calculate the private key d, just as in step 1. Then you get the message: 292529, which is SOS.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true}}
 ```
 
 - `factor(n)` prints `999983 * 1000003`, and **PARI** calculates it.

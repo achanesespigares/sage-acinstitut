@@ -52,8 +52,8 @@ for i in [1, 2]:
 {"archivo":"datos/trazas/13-gauss-1.json","config":{"titulo":"Zeros in the first column","etiqueta":"Gauss · lists of lists","idea":"For row 1, m = 2: twice row 0 is subtracted from it, entry by entry, and [0, −3, −1, −9] is left. For row 2, m = 1, and [0, 1, −2, −4] is left. The x has disappeared from the two equations below.","columnas":["i","m","j"],"fila_en":"cada_linea","mostrar_tipos":true,"matriz":"F","fila":"i","col":"j"}}
 ```
 
-- `F[i][j]` is the box in row *i* and column *j*. The grid in the viewer marks the box that is being changed.
-- For row 1, `m` is `2`: 2 − 2·1 = 0. Box by box, [2, −1, 1, 3] − 2·[1, 1, 1, 6] = `[0, -3, -1, -9]`.
+- `F[i][j]` is the entry in row *i* and column *j*. The grid in the viewer marks the entry that is being changed.
+- For row 1, `m` is `2`: 2 − 2·1 = 0. Entry by entry, [2, −1, 1, 3] − 2·[1, 1, 1, 6] = `[0, -3, -1, -9]`.
 - For row 2, `m` is `1`, and [1, 2, −1, 2] − [1, 1, 1, 6] = `[0, 1, -2, -4]`.
 - The two equations below no longer have an *x*: −3*y* − *z* = −9 and *y* − 2*z* = −4.
 
@@ -81,7 +81,7 @@ d = A.det()
 
 In Julia and MATLAB, you solve the system with a backslash, `A \ b`. In Sage 10.8 that backslash gives a `SyntaxError`: the preparser no longer translates it, and you have to write `A.solve_right(b)`.
 
-### 3 · Gauss with row operations
+### 3 · Gaussian elimination with row operations
 
 Now we do the whole method with a Sage matrix, the augmented matrix [*A* | *b*]. Each operation **changes the matrix** and doesn't return anything.
 
@@ -187,7 +187,7 @@ By default Julia works with decimals: `A \ b` gives `1.0`, not `1`. For exact ca
 - `solve` from chapter 10 and `solve_right` solve the same systems: `solve` gives equations with parameters like `r1`; `solve_right` gives one vector, and you get the kernel separately.
 - The lists of lists are the lists from chapter 2, one inside another; `F[i][j]` is row *i*, column *j*.
 - The exact fractions in `QQ` from chapter 1 keep the rank from lying the way it does in the In depth section.
-- The kernel `right_kernel` is a vector space, like the solutions of the spring in chapter 11: all the solutions of *B*·*x* = 0 are multiples of *k*.
+- The kernel `right_kernel` is a vector space, like the solutions of the spring equation in chapter 11: all the solutions of *B*·*x* = 0 are multiples of *k*.
 
 ## What is still missing
 

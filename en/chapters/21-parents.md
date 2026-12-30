@@ -168,7 +168,7 @@ Z.category()
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/21-parents-5.json","config":{"titulo":"The category changes","etiqueta":"Fields() · category · Zmod","idea":"When Zmod(11) is created, Sage only knows that it is a finite commutative ring. When you ask whether it is a field, Sage checks that 11 is prime, answers True and writes it down: from then on, its category is finite fields.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/21-parents-5.json","config":{"titulo":"The category changes","etiqueta":"Fields() · category · Zmod","idea":"When Zmod(11) is created, Sage only knows that it is a finite commutative ring. When you ask whether it is a field, Sage checks that 11 is prime, answers True and writes it down: from then on, Zmod(11) is in the category of finite fields.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `ZZ in Fields()` prints `False`, and `QQ in Fields()` prints `True`. `Fields()` is the category of fields.

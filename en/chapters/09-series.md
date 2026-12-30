@@ -9,7 +9,7 @@ subtitle: Infinite sums that give a number, and functions that turn into polynom
 
 ## Starting point
 
-Add 1 + 1/2 + 1/4 + 1/8 + … without stopping. Each term is half the previous one, and the sum never goes past 2: it's always short by exactly the last term. Now add 1 + 1/2 + 1/3 + 1/4 + … The terms also get as small as you like, but this sum grows without limit.
+Add 1 + 1/2 + 1/4 + 1/8 + … without stopping. Each term is half the previous one, and the sum never goes past 2: it's always short by exactly the last term. Now add 1 + 1/2 + 1/3 + 1/4 + … The terms also get as small as you like, but this sum grows without bound.
 
 The two sums look very much alike, but one gives a number and the other doesn't. Telling them apart is the first problem in this chapter. The second is the reverse: writing a function like sin *x* as an infinite sum of powers.
 
@@ -44,7 +44,7 @@ for k in [0..6]:
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/09-series-1.json","config":{"titulo":"Two sums that grow differently","etiqueta":"partial sums · fractions","idea":"The geometric series s always stays just below 2: 127/64 is 2 − 1/64. The harmonic series h also grows more and more slowly, but it never stops: after 7 terms it has reached 363/140 ≈ 2.59, and with more terms it would go past any number.","columnas":["k","s","h"],"fila_en":"cada_linea","mostrar_tipos":true}}
+{"archivo":"datos/trazas/09-series-1.json","config":{"titulo":"Two sums that grow differently","etiqueta":"partial sums · fractions","idea":"The geometric series s always stays just below 2: 127/64 is 2 − 1/64. The harmonic series h also grows more and more slowly, but nothing stops it: after 7 terms it has reached 363/140 ≈ 2.59, and with more terms it would go past any number.","columnas":["k","s","h"],"fila_en":"cada_linea","mostrar_tipos":true}}
 ```
 
 - `s` goes `1`, `3/2`, `7/4`, `15/8`… Each partial sum is 2 − 1/2^*k*: it's always short of 2 by exactly the last term.
@@ -120,13 +120,13 @@ b = n(log(3))
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/09-series-4.json","config":{"titulo":"Higher degree, worse result","etiqueta":"taylor · radius of convergence","idea":"At x = 1/2, raising the degree brings the polynomial closer to log(3/2). At x = 2 the opposite happens: 5.07, then −64.8, then −34,359. The series of log(1 + x) only converges if −1 < x ≤ 1: its radius of convergence is 1, and 2 is outside.","columnas":["a","b"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/09-series-4.json","config":{"titulo":"Higher degree, worse result","etiqueta":"taylor · radius of convergence","idea":"At x = 1/2, raising the degree brings the polynomial closer to log(3/2). At x = 2 the opposite happens: 5.07, then −64.8, then −34,360. The series of log(1 + x) only converges if −1 < x ≤ 1: its radius of convergence is 1, and 2 is outside.","columnas":["a","b"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `A` is `[0.407291666666667, 0.405434647817460, 0.405465092734177]`: as the degree goes up, the values get closer to `a`, the true value, `0.405465108108164`.
 - `B` is `[5.06666666666667, -64.8253968253968, -34359.7080921143]`. The true value is `b`, `1.09861228866811`, and the polynomial moves farther and farther away, changing sign.
 
-The series of log(1 + *x*) is *x* − *x*²/2 + *x*³/3 − … At *x* = 2, its terms have size 2^*k*/*k*: instead of getting small, they grow without limit. The series only converges when −1 < *x* ≤ 1, an interval of **radius** 1 around the center. Outside that **radius of convergence**, a Taylor polynomial of higher degree doesn't help: it makes things worse.
+The series of log(1 + *x*) is *x* − *x*²/2 + *x*³/3 − … At *x* = 2, its terms have size 2^*k*/*k*: instead of getting small, they grow without bound. The series only converges when −1 < *x* ≤ 1, an interval of **radius** 1 around the center. Outside that **radius of convergence**, a Taylor polynomial of higher degree doesn't help: it makes things worse.
 
 At *x* = 1, on the edge, the series converges (slowly) to log 2: it's the alternating harmonic series from section 2.
 ::::
@@ -160,7 +160,7 @@ The Taylor polynomial of sin *x* gets close to the sine; but what if we want the
 
 1. **A finite sum.** What are `sum(k, k, 1, 100)` and `sum(k^2, k, 1, 10)`?
 
-2. **Another geometric series.** What is `sum(1/3^k, k, 0, oo)`? And `sum(2^k, k, 0, oo)`?
+2. **Another geometric series.** What is `sum(1/3^k, k, 0, oo)`? What about `sum(2^k, k, 0, oo)`?
 
 3. **The fourth powers.** What is `sum(1/k^4, k, 1, oo)`?
 

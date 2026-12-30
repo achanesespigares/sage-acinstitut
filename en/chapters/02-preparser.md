@@ -63,7 +63,7 @@ All four results are strings (`str`): `preparse()` doesn't run the code, it only
 
 In Python, `^` isn't the power operator: it's the **bitwise exclusive or**, an operation on the binary digits of the numbers. `7` in binary is `111` and `2` is `010`; the exclusive or puts a 1 where the digits are different and gives `101`, which is `5`. That is why Python answers `5` to `7^2`.
 
-In math, `^` means a power, so Sage changes the meaning: the preparser turns `^` into `**`. And in case you ever need the exclusive or, in Sage it's written `^^`.
+In math, `^` is used for powers, so Sage changes its meaning: the preparser turns `^` into `**`. And in case you ever need the exclusive or, in Sage it's written `^^`.
 
 :::{tip} Predict
 `7r` is a “raw” 7: the `r` tells the preparser not to turn it into a Sage integer. What will `1r/3r` give: the fraction `1/3` or the Python decimal `0.3333333333333333`?
@@ -151,7 +151,7 @@ How to write a power, one third and a range that includes both ends:
 | Just `1/3` | the fraction `1/3` | `0.3333333333333333` | `0.3333333333333333` |
 | From 1 to 5 | `[1..5]` | `list(range(1, 6))` | `collect(1:5)` |
 
-Julia and Sage write powers as on the board, each in its own way: Julia because its `^` has meant a power from the start, and Sage because the preparser translates it. Python keeps `^` for the exclusive or.
+Julia and Sage write powers as on the board, each in its own way: Julia because its `^` has been used for powers from the start, and Sage because the preparser translates it. Python keeps `^` for the exclusive or.
 :::
 
 ## Connections
