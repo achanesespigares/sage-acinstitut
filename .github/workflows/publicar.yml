@@ -45,6 +45,11 @@ jobs:
           for f in pyodide.js pyodide.asm.js pyodide.asm.wasm python_stdlib.zip pyodide-lock.json; do
             curl -sSfL -o _build/html/pyodide/$f https://cdn.jsdelivr.net/pyodide/v0.29.5/full/$f
           done
+      - name: Edición en inglés, en /en
+        run: |
+          python3 en/publica.py
+          cp -r _build/html/pyodide _build/html/en/pyodide
+          sed -i "s#http://pre.render#${SITIO}/en#g" _build/html/en/sitemap.xml _build/html/en/robots.txt
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

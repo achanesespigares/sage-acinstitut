@@ -15,6 +15,7 @@ tz-sigue">Paso ▶⟹tz-sigue">Step ▶
 tz-play">Reproducir<⟹tz-play">Play<
 tz-reinicia">Reiniciar<⟹tz-reinicia">Restart<
 title="Pantalla completa para proyectar en clase (tecla F)">Proyectar<⟹title="Full screen, for showing it in class (F key)">Present<
+lab-proy" aria-pressed="false">Proyectar<⟹lab-proy" aria-pressed="false">Present<
 > Modo predicción<⟹> Prediction mode<
 <p class="pq-num">Pregunta ⟹<p class="pq-num">Question 
 " de " + total⟹" of " + total
@@ -115,7 +116,7 @@ En el while, la fila se escribe cada vez que se comprueba la condición.⟹In a 
 La fila de cada vuelta se escribe al terminarla, cuando el for vuelve a la cabecera.⟹The row for each pass is written when the pass ends, as the for goes back to its first line.
 El programa está listo. Pulsa «Paso» para ejecutar la primera línea.⟹The program is ready. Press “Step” to run the first line.
 "<code>raise</code> lanza una excepción a propósito: <code>"⟹"<code>raise</code> raises an exception on purpose: <code>"
-⚠ Esta línea produce un error: <code>⟹⚠ This line causes an error: <code>
+"⚠ Esta línea produce un error: <code>" + esc(p.excepcion) + "</code>."⟹"⚠ This line causes an error: <code>" + esc(p.excepcion).replace(/\.$/, "") + "</code>."
 " La función se interrumpe aquí: lo que queda de ella ya no se ejecuta."⟹" The function stops here: the rest of it does not run."
 " Python abandona el resto del <code>try</code> y busca un <code>except</code> que encaje."⟹" Python leaves the rest of the <code>try</code> and looks for an <code>except</code> that matches."
 </code> se interrumpe por el error: no llega al <code>return</code> y no devuelve nada. Su marco desaparece y la excepción sale hacia la línea que la llamó.⟹</code> is cut short by the error: it never reaches the <code>return</code> and returns nothing. Its frame disappears and the exception goes out to the line that called it.
@@ -170,7 +171,7 @@ return "Se define <code>" + nom + "</code>. Como dentro tiene <code>yield</code>
 "</code> llama a la lambda" : "Se llama a la lambda") + " con "⟹"</code> calls the lambda" : "The lambda is called") + " with "
 "Se llama a la función <code>" + mp.nombre + "</code> con "⟹"The function <code>" + mp.nombre + "</code> is called with "
 ". En su marco aparece también "⟹". Its frame also shows "
-": no es un parámetro, es lo que la función <b>recuerda</b> del sitio donde se creó (un cierre)."⟹": it is not a parameter, it is what the function <b>remembers</b> from the place where it was created (a closure)."
+": no es un parámetro, es lo que la función <b>recuerda</b> del sitio donde se creó (un cierre)."⟹": it is not a parameter. Either the function has already worked it out, or it <b>remembers</b> it from the place where it was created (a closure)."
 "Se llama a la función <code>" + mp.nombre + "</code>: se crea su marco, con "⟹"The function <code>" + mp.nombre + "</code> is called: its frame is created, with "
 "ningún parámetro"⟹"no parameters"
 ". Ahora se ejecuta el cuerpo de la función."⟹". Now the body of the function runs."

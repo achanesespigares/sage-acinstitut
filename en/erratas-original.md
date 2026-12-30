@@ -63,3 +63,16 @@ En inglés ya está bien donde se dice.
 
 - **Reto 7.** Se titula «¿Cuántas hojas?», y lo que se cuenta son ecuaciones. (En inglés, *How many equations?*).
 - **El final del libro.** «Lean 4, el último libro de la colección»: conviene mirarlo ahora que están también Haskell, Mojo y Rattle. (En inglés, sin «último»).
+
+## Visualizador (widgets/traza-sage.mjs)
+
+- **Capítulo 27, `hoja`.** Cuando `con_signo` se llama por segunda vez en la misma línea, el visualizador dice que `signo` «es lo que la función recuerda del sitio donde se creó (un cierre)». No hay cierre: es una variable local que ya se ha calculado. (En inglés, la frase vale para los dos casos).
+- **Errores que acaban en punto** (capítulos 9, 11 y 16): la narración escribe dos puntos seguidos, «Sum is divergent..». (En inglés, corregido).
+- **Las dos rutas** (`widgets/rutas.mjs`). Con un solo apartado «A fondo» (capítulo 0) dice «los 1 apartados «A fondo» llevan su cápsula negra». (En inglés, corregido).
+- **Laboratorio, sangría.** Con un bloque sin sangrar, dice «Error en la línea 2: después de esta línea falta un bloque con sangría»; el bloque falta después de la línea 1 (la 2 es donde Python lo esperaba). (En inglés, *an indented block is missing here*).
+
+## La web en español
+
+- La cabecera se sale de la pantalla en 86 de los 225 anchos entre 320 y 1440 px (de 320 a 910, a tramos).
+- `sitemap.xml` y `robots.txt` llevan `http://pre.render` en vez de `https://sage.antonychanes.com`: el workflow no tiene el paso «Mapa del sitio».
+- Las páginas dicen `<html lang="en">`.
