@@ -7,7 +7,7 @@
 2. De cada ejercicio, ejecuta el código que cita su enunciado y mira si lo que escribe sale en su respuesta.
 Lo que no casa se escribe para mirarlo a mano: muchas veces la frase dice otra cosa (Python, Julia, un trozo del valor…).
 """
-import re, sys
+import os, re, sys, tempfile
 from pathlib import Path
 from ejecuta import corre, nuevo
 
@@ -17,6 +17,7 @@ FRASE = re.compile(r"`([^`]+)`(?:,? [\w ,]{0,40}?)? ?\b" + VERBO + r"\b(?: only|
 plano = lambda s: re.sub(r"\s+", " ", s).strip()
 solo = [a for a in sys.argv[1:] if a.isdigit()]
 bien = mirar = 0
+os.chdir(tempfile.mkdtemp())                    # un ejercicio guarda un dibujo: que no sea en el repositorio
 
 
 FALTA = re.compile(r"NameError: name '([a-z])' is not defined")
