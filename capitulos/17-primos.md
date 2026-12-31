@@ -24,7 +24,7 @@ Esas tres preguntas son las tres piezas de la teoría de números elemental: el 
 ## La idea
 
 - **`gcd(a, b)`** es el máximo común divisor, y **`xgcd(a, b)`** lo escribe como combinación de *a* y *b* (la identidad de Bézout). Por dentro, el algoritmo de Euclides.
-- **`is_prime(n)`** decide si *n* es primo, y **`factor(n)`** lo descompone en primos. Los hace PARI.
+- **`is_prime(n)`** decide si *n* es primo, y **`factor(n)`** lo descompone en primos. De `is_prime` se encarga PARI. De `factor`, FLINT si el número tiene hasta unas 18 cifras, y PARI si es más grande.
 - **`Zmod(n)`** son los restos al dividir entre *n*, con su propia suma y su propio producto: la aritmética **modular**. Allí 3 + 5 = 1 si se trabaja módulo 7.
 
 ## Construcción
@@ -98,7 +98,7 @@ is_prime(fibonacci(83))
 - `f` es la lista de los veinte primeros Fibonacci. `fibonacci(n)` llama por defecto a la función `fibo` de **PARI**.
 - `p` vale `[3, 4, 5, 7, 11, 13, 17, 23, 29]`: las posiciones *n* en las que *F*ₙ es primo, hasta 30.
 - `fibonacci(19)` escribe `4181`, y `factor(fibonacci(19))` escribe `37 * 113`: 19 es primo, pero *F*₁₉ no.
-- `factor(fibonacci(30))` escribe `2^3 * 5 * 11 * 31 * 61`.
+- `factor(fibonacci(30))` escribe `2^3 * 5 * 11 * 31 * 61`. En las dos líneas con `factor`, PARI calcula el Fibonacci y **FLINT** lo factoriza.
 - `is_prime(fibonacci(83))` escribe `True`: *F*₈₃ = 99194853094755497, de 17 cifras, es primo.
 
 Hay una regla detrás: si *m* divide a *n*, *F*ₘ divide a *F*ₙ. Por eso, si *n* = 15 = 3·5, *F*₁₅ es múltiplo de *F*₃ = 2 y de *F*₅ = 5, y no puede ser primo. El 4 es la excepción porque *F*₂ = 1 no cuenta como divisor.
@@ -161,7 +161,7 @@ factor(n)
 
 561 es el primer **número de Carmichael**: un compuesto *n* con *a*ⁿ⁻¹ ≡ 1 para **todo** *a* sin factores comunes con *n*. Una prueba de Fermat con *a* = 2, 5, 7… nunca lo descubre. Solo lo delata un *a* que comparta un factor con 561, y eso ya es haber encontrado un divisor.
 
-Por eso `is_prime` no usa Fermat. Llama a la función `isprime` de PARI, que **demuestra** si el número es primo, combinando varios algoritmos de certificación. Si solo se quiere una prueba rápida, sin demostración, está `is_pseudoprime(n)`: usa la prueba de Baillie-PSW, de la que no se conoce ningún número compuesto que la engañe. Para 561 también da `False`.
+Por eso `is_prime` no usa Fermat. Si el número es menor que 1000, como el 561, Sage lo mira en una tabla de primos, y si es par lo descarta al momento. Para los demás, llama a la función `isprime` de PARI, que **demuestra** si el número es primo, combinando varios algoritmos de certificación. Si solo se quiere una prueba rápida, sin demostración, está `is_pseudoprime(n)`: usa la prueba de Baillie-PSW, de la que no se conoce ningún número compuesto que la engañe. Para 561 también da `False`.
 ::::
 
 :::{admonition} La misma idea en tres lenguajes
@@ -177,7 +177,7 @@ mcd, Bézout, primos y restos (comprobado con Sage 10.8, SymPy 1.14 y Julia 1.13
 | Inverso | `inverse_mod(5, 12)` da `5` | `mod_inverse(5, 12)` da `5` | `invmod(5, 12)` da `5` |
 | Potencia | `power_mod(3, 100, 7)` da `4` | `pow(3, 100, 7)` (de Python) da `4` | `powermod(3, 100, 7)` da `4` |
 
-Solo Sage tiene un anillo para los restos, `Zmod(7)`, donde `3^6` ya da `1`. En SymPy y en Julia se trabaja con enteros y se toma el resto cada vez. Sin inverso, Sage da `ZeroDivisionError`, SymPy `ValueError` y Julia `DomainError`.
+Sage tiene un anillo para los restos, `Zmod(7)`, donde `3^6` ya da `1`. En SymPy y en Julia, lo habitual es trabajar con enteros y tomar el resto cada vez. Sin inverso, Sage da `ZeroDivisionError`, SymPy `ValueError` y Julia `DomainError`.
 :::
 
 ## Conexiones
@@ -223,6 +223,6 @@ Los enteros tienen mcd, primos y restos. Los **polinomios** también: se dividen
 
 ::::{div}
 :class: afondo
-7. `True`: mcd(*F*ₘ, *F*ₙ) = *F*ₘcd₍ₘ,ₙ₎ para todos los pares hasta 30. Es la regla que hay detrás del apartado 1.
+7. `True`: $\operatorname{mcd}(F_m, F_n) = F_{\operatorname{mcd}(m, n)}$ para todos los pares hasta 30. Es la regla que hay detrás del apartado 1.
 8. `3`, `8`, `20` y `10`: los Fibonacci se repiten cada 3 términos módulo 2 (par, impar, impar…), cada 8 módulo 3, cada 20 módulo 5 y cada 10 módulo 11. Se llaman **periodos de Pisano**.
 ::::

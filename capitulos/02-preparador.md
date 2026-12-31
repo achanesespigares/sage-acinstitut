@@ -24,7 +24,7 @@ Python contesta `5` y `0.3333333333333333`. Escríbelas ahora en Sage: contesta 
 
 ## La idea
 
-Antes de ejecutar nada, Sage pasa tu código por el **preparador** (*preparser*, en inglés): un traductor de texto a texto que convierte la forma de escribir de la pizarra en Python. Las tres reglas que más se notan:
+Antes de ejecutar nada, Sage pasa tu código por el **preparador** (*preparser*, en inglés): un traductor de texto a texto que convierte la forma de escribir de la pizarra en Python. Las cuatro reglas que más se notan:
 
 | Escribes | El preparador escribe | Por qué |
 |---|---|---|
@@ -84,7 +84,7 @@ u = 7r/2
 
 - `p` y `r` valen `49`: `^` y `**` son la misma potencia.
 - `q` vale `5`: el o exclusivo de siempre, con `^^`.
-- `s` vale `49`, pero con la etiqueta gris `int`: los dos números eran de Python, porque el 7 era crudo, y la cuenta la hizo Python.
+- `s` vale `49`, pero con la etiqueta gris `int`: el 7 era crudo y, cuando un número de Python se eleva a un entero de Sage, Sage le deja la cuenta a Python.
 - `t` vale `0.3333333333333333`, un `float` de Python. Sin números de Sage, `/` vuelve a ser la división de Python.
 - `u` vale `7/2`, en `QQ`. El 7 era crudo, pero el 2 no: el preparador lo convirtió en `Integer(2)`, y al dividir un entero de Python entre uno de Sage, Sage convierte el de Python y da la fracción.
 
@@ -119,7 +119,7 @@ Con paréntesis, `(1..5)`, el preparador escribe `ellipsis_iter` en lugar de `el
 :class: afondo
 ### 4 · Dónde actúa el preparador
 
-El preparador actúa en todos los sitios donde escribes Sage: la consola, los cuadernos de Jupyter con Sage, SageMathCell y los ficheros con extensión **`.sage`**. Al ejecutar un fichero `.sage`, Sage lo traduce entero, y lo hace de una forma un poco distinta: cada número que se repite se crea una sola vez, al principio.
+El preparador actúa en todos los sitios donde escribes Sage: la consola, los cuadernos de Jupyter con Sage, SageMathCell y los ficheros con extensión **`.sage`**. Al ejecutar un fichero `.sage`, Sage lo traduce entero, y lo hace de una forma un poco distinta: cada número se crea una sola vez, al principio, aunque se repita.
 
 ```{code-cell} sage
 from sage.repl.preparse import preparse_file
@@ -162,11 +162,11 @@ Julia y Sage escriben la potencia como en la pizarra, cada uno a su manera: Juli
 
 ## La grieta
 
-En el capítulo 1, `pi` y `sqrt(2)` no se convertían en decimales: Sage los guardaba como el número π y la raíz de 2, exactos. Y el preparador traduce `f(x) = x^2` creando una «variable» `x` que no tiene ningún valor. ¿Qué clase de objeto es esa `x`, y qué se puede hacer con ella? En el capítulo siguiente, **Variables simbólicas y expresiones**, Sage empieza a hacer álgebra.
+En el capítulo 1, `pi` no se convertía en un decimal: Sage lo guardaba como el número π, exacto. Con `sqrt(2)`, la raíz de 2, hace lo mismo. Y el preparador traduce `f(x) = x^2` creando una «variable» `x` que no tiene ningún valor. ¿Qué clase de objeto es esa `x`, y qué se puede hacer con ella? En el capítulo siguiente, **Variables simbólicas y expresiones**, Sage empieza a hacer álgebra.
 
 ## Ejercicios
 
-1. **Leer la traducción.** ¿Qué devuelve `preparse("3^2^2")`? ¿Cuánto vale `3^2^2`: 81 o 6561?
+1. **Leer la traducción.** ¿Qué devuelve `preparse("2^3^2")`? ¿Cuánto vale `2^3^2`: 64 o 512?
 
 2. **El o exclusivo.** ¿Qué da `2^10` en Python? ¿Y `2^^10` en Sage? Explica por qué coinciden.
 
@@ -193,7 +193,7 @@ En el capítulo 1, `pi` y `sqrt(2)` no se convertían en decimales: Sage los gua
 
 ## Solucionario
 
-1. `'Integer(3)**Integer(2)**Integer(2)'`, y vale `81`. La potencia se agrupa de derecha a izquierda: es `3^(2^2)` = `3^4`, no `(3^2)^2`.
+1. `'Integer(2)**Integer(3)**Integer(2)'`, y `2^3^2` vale `512`. La potencia se agrupa de derecha a izquierda: es `2^(3^2)` = `2^9`, no `(2^3)^2`.
 2. `8` en los dos. En binario, 2 es `0010` y 10 es `1010`; el o exclusivo da `1000`, que es 8. En Python se escribe `^`; en Sage, `^^`, porque `^` ya es la potencia.
 3. `[0, 5..30]`, que da `[0, 5, 10, 15, 20, 25, 30]`. Y `len([1..100])` da `100`: los dos extremos cuentan.
 4. `<class 'sage.rings.integer.Integer'>` y `<class 'int'>`. `2r/4` da la fracción `1/2`, porque el 4 es de Sage; `2r/4r` da `0.5`, un `float`, porque los dos son de Python.

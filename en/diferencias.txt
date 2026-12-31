@@ -1,45 +1,15 @@
 # Lo que se ha adaptado en vez de traducir, y por qué. Formato de compara.py: «archivo inglés | qué | por qué».
 # Con «qué» = una de las cuentas de compara.py (cifras, párrafos…), esa cuenta deja de comprobarse en ese capítulo; con «texto», solo se anota.
-01-calculator.md | cifras | Corregido un error del original: en la respuesta 5, 3/4 + 0.25 da 1.00000000000000, no 0.500000000000000.
-02-preparser.md | texto | Corregido un error del original: son cuatro reglas, no tres.
-02-preparser.md | cifras | Corregido un error del original: con 3^2^2, las dos formas de agrupar dan 81. En inglés, 2^3^2 (512 o 64).
-02-preparser.md | texto | Corregido un error del original: en 7r^2 el 2 no es crudo; da un int porque Sage deja la potencia a Python cuando la base es de Python.
-02-preparser.md | texto | sqrt(2) no sale en el capítulo 1: se cita como otro ejemplo (también en el capítulo 3).
+02-preparser.md | cifras | «De 2 en 2» y «de 3 en 3» → «by 2», «by 3».
+05-plots.md | cifras | El 1000 lleva coma de millares (1,000).
 07-derivatives.md | texto | La curvatura, con los nombres del inglés (concave up, concave down); se avisa de que en el material en español de AC Institut «convexa» es ∩ y «cóncava», ∪.
+07-derivatives.md | texto | «Curvatura» → «concavity».
 08-integrals.md | texto | «La regla de Barrow» → «the fundamental theorem of calculus»: en inglés no se llama Barrow.
-09-series.md | texto | Corregidos dos errores del original: a la suma geométrica le falta el último término, no su mitad; el polinomio y el seno coinciden en cuatro cifras, no en cinco.
-10-equations.md | cifras | Corregido un error del original: los bucles salen en el capítulo 6 y el if en el 4, no en el 2.
-12-matrices.md | cifras | Corregido un error del original: el primer for sale en el capítulo 6, no en el 2.
-13-gauss.md | texto | «Rouché-Frobenius» → «Rouché–Capelli»: es el nombre del teorema en inglés.
-18-polynomials.md | texto | «La regla de Ruffini» → «synthetic division», su nombre en inglés; se dice una vez que también se llama Ruffini’s rule.
-20-graphs.md | texto | Corregido un error del original: el polinomio característico del capítulo 16 lo calcula FLINT (matriz de QQ), no LinBox.
-22-coercion.md | texto | Corregido un error del original: comparar elementos sin padre común da False, no TypeError.
-23-exact-and-approximate.md | cifras | «Las dos sumas se escriben igual» no es así (1 y 1.00000000000000): «Both sums look like 1».
-24-under-the-hood.md | texto | Corregido un error del original: a y b los calcula GMP los dos; son tres programas para cuatro cuentas.
-25-doctests-cython.md | texto | «RSA, el cifrado de las conexiones seguras» → «the classic public-key cipher»: hoy en TLS solo firma. «Este ordenador» → «the computer used to write this book».
-26-rsa.md | cifras | El alfabeto inglés no tiene Ñ: de la N en adelante los códigos bajan uno. «HOLA AULA» → «HELLO CLASS», y el SOS interceptado se ha vuelto a cifrar. Los números están calculados con Sage.
-26-rsa.md | texto | Reto 6 con LOCK (da HE) en vez de HOLA (da LP); reto 5 con 1819 (HI) en vez de 2211 (LA). Corregido: el orden de p y q no cambia nada.
-27-exercise-maker.md | texto | El reto 7 cuenta ecuaciones, no hojas.
-00-how-to-read.md | texto | Corregido un error del original: el recuadro de los tres lenguajes está en todos los capítulos desde el 1, no en algunos.
-01-calculator.md | texto | Corregidos dos errores del original: factorizar también vale con fracciones (se pone preguntar si es primo); SR sale en la parte I, no en la II.
-02-preparser.md | texto | Corregido un error del original: preparse_file crea al principio todos los números, no solo los repetidos.
-03-symbolic.md | texto | Corregido un error del original: Sage solo llama a Maxima para confirmar que una igualdad es cierta.
-04-functions.md | texto | Corregido un error del original: Gauss y Euclides no van con def; se citan la pendiente de la secante, las sumas de Riemann y RSA.
-05-plots.md | cifras | El 1000 lleva coma de millares. Corregidos errores del original: 235 son los puntos de la curva, no las veces que se calcula f; las curvas se cortan dos veces; no todo parámetro da un deslizador; en la parte III no hay dibujos.
-06-limits.md | texto | Corregido un error del original: la parte V no habla de oo.
-07-derivatives.md | texto | Corregido un error del original: los coeficientes de Taylor son las derivadas divididas por factoriales. «Curvatura» → «concavity».
-08-integrals.md | texto | Corregidos errores del original: la integral numérica siempre contesta, pero no siempre acierta; x^x no tiene primitiva con una fórmula cerrada.
-09-series.md | texto | Corregidos errores del original: el coeficiente es el de (x − a)^k; en la línea que da error no sale el recuadro; el capítulo 11 no usa series.
-11-differential-equations.md | texto | Corregido un error del original: y′ = x² + y² es una ecuación de Riccati, no «la».
-12-matrices.md | texto | Corregido un error del original: N^12 no hace doce productos (hace cuatro).
-13-gauss.md | cifras | «Distinto de 0» → «nonzero». Corregido un error del original: el resto es de unas 10⁻¹⁶, no 10⁻¹⁷.
-15-kernel.md | texto | Corregido un error del original: el rango por filas y por columnas coincide en toda matriz, no solo en las cuadradas.
-16-eigenvalues.md | texto | Corregidos errores del original: M no es un bloque de Jordan, lo es su forma; «ningún vector» es «ninguno que no sea 0»; la precisión que se pierde es la raíz cuadrada.
-17-primes.md | texto | Corregido un error del original: SymPy también tiene un anillo para los restos (lo mismo en el capítulo 18).
-18-polynomials.md | texto | AA no sale en el capítulo 16; sale QQbar.
-21-parents.md | texto | Corregido un error del original: lo que Sage apunta de un padre vale mientras ese padre exista, no toda la sesión.
-22-coercion.md | texto | Corregido un error del original: QQ(q) es el racional más sencillo que se redondea a q, no el que se escribe igual.
-23-exact-and-approximate.md | texto | Corregido un error del original: RDF escribe hasta 17 cifras, no siempre 17.
-26-rsa.md | texto | Corregido un error del original: el capítulo 17 no explica los cuadrados sucesivos.
-27-exercise-maker.md | texto | Corregidos dos errores del original: las cuentas del paso 1 son de enteros de Sage, porque a sale de una lista de Sage; con determinante ±1, Gauss puede dar fracciones, aunque se puede hacer sin ellas.
 11-differential-equations.md | cifras | El 4000 lleva coma de millares (4,000).
+13-gauss.md | cifras | «Distinto de 0» → «nonzero».
+13-gauss.md | texto | «Rouché-Frobenius» → «Rouché–Capelli»: es el nombre del teorema en inglés.
+16-eigenvalues.md | cifras | «Ningún vector que no sea 0» → «no nonzero vector».
+18-polynomials.md | texto | «La regla de Ruffini» → «synthetic division», su nombre en inglés; se dice una vez que también se llama Ruffini’s rule.
+25-doctests-cython.md | texto | «Este ordenador» → «the computer used to write this book».
+26-rsa.md | cifras | El alfabeto inglés no tiene Ñ: de la N en adelante los códigos bajan uno. «HOLA AULA» → «HELLO CLASS», y el SOS interceptado se ha vuelto a cifrar. Los números están calculados con Sage.
+26-rsa.md | texto | Reto 6 con LOCK (da HE) en vez de HOLA (da LP); reto 5 con 1819 (HI) en vez de 2211 (LA).

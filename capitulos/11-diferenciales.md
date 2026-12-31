@@ -127,7 +127,7 @@ list_plot(p, plotjoined=True, marker='o') + plot(exp(x), (x, 0, 1), color='red')
 - `d` vale `-7.188925772227961e-05`, es decir, −0,0000719: RK4 se queda corto en unas 7 cienmilésimas. El error de Euler era 0,28, casi 4000 veces mayor.
 - En el dibujo, los puntos de RK4 caen encima de la curva roja e^*x*.
 
-El error de RK4 baja casi **16 veces** cada vez que se parte el paso por la mitad (2⁴ = 16: de ahí lo de «orden 4»; con pasos de 1/8 y 1/16 sale 7·10⁻⁵ → 5·10⁻⁶ → 3·10⁻⁷). El de Euler, solo unas 2 veces.
+El error de RK4 baja casi **16 veces** cada vez que se parte el paso por la mitad (2⁴ = 16: de ahí lo de «orden 4»; al pasar a pasos de 1/8 y de 1/16, el error va de 7·10⁻⁵ a 5·10⁻⁶ y a 3·10⁻⁷). El de Euler, solo unas 2 veces.
 
 ::::{div}
 :class: afondo
@@ -151,7 +151,7 @@ desolve(diff(y, x) == x^2 + y^2, y)
 - `r` vale `[1.0, 0.35028929428543765]`: RK4 calcula *y*(1) ≈ 0,350 para *y*′ = *x*² + *y*², *y*(0) = 0, sin ninguna fórmula. Con pasos de 0,1 sale 0,35023: las tres primeras cifras decimales ya no cambian.
 - La última línea da un error: `NotImplementedError: Maxima was unable to solve this ODE. Consider to set option contrib_ode to True.` Maxima no sabe resolver esta ecuación con sus métodos habituales.
 
-El error sugiere `contrib_ode=True`, un conjunto de métodos más amplio de Maxima. Con él, `desolve` sí da una fórmula, pero de más de 200 caracteres, con funciones de Bessel (`bessel_J`), unas funciones especiales que aparecen en física. Es la ecuación de **Riccati**, y su solución exacta existe, pero no con las funciones del instituto.
+El error sugiere `contrib_ode=True`, un conjunto de métodos más amplio de Maxima. Con él, `desolve` sí da una fórmula, pero de más de 200 caracteres, con funciones de Bessel (`bessel_J`), unas funciones especiales que aparecen en física. Es una ecuación de **Riccati**, y su solución exacta existe, pero no con las funciones del instituto.
 
 Otros programas tampoco lo tienen fácil: SymPy 1.14 da un error interno (`TypeError`) con esta ecuación, y Symbolics, en Julia, devuelve `1 / (C₁*exp(0))`, una constante, que **no** es solución (su derivada es 0, y *x*² + *y*² no). Por eso conviene comprobar siempre: sustituir la solución en la ecuación, o compararla con la numérica.
 ::::

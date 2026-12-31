@@ -159,7 +159,7 @@ B.image() == B.row_space()
 - `B*l` escribe `(1, -2, -1)`: **no** es 0. `l` no está en el núcleo de los libros.
 - `B.image() == B.row_space()` escribe `True`: `image()` es el espacio de las **filas**, no la imagen de *B*·*x*.
 
-El código de Sage lo dice con todas las letras: en `matrix2.pyx` hay una línea `kernel = left_kernel`, y la documentación de `image()` explica que es la imagen de multiplicar por la derecha a las filas, «that is, the row-space». Para la convención de los libros (vector a la derecha), hay que pedir `right_kernel()` y `column_space()` de forma explícita, como en este capítulo. Para *B* las dimensiones coinciden (una matriz cuadrada tiene el mismo rango por filas que por columnas), pero las bases no.
+El código de Sage lo dice con todas las letras: en `matrix2.pyx` hay una línea `kernel = left_kernel`, y la documentación de `image()` explica que es la imagen de multiplicar por la derecha a las filas, «that is, the row-space». Para la convención de los libros (vector a la derecha), hay que pedir `right_kernel()` y `column_space()` de forma explícita, como en este capítulo. Para *B* las dimensiones coinciden (el rango por filas es siempre el mismo que por columnas, y *B* es cuadrada), pero las bases no.
 ::::
 
 :::{admonition} La misma idea en tres lenguajes

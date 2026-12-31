@@ -215,7 +215,7 @@ Now you have functions: `f(x) = x^2 + 1` gives `f(2) = 5`, `f(3) = 10`, `f(4) = 
 1. `5` and `0`, both in `SR`: the results of a symbolic function are always expressions.
 2. `'__tmp__=var("x"); f = symbolic_expression(Integer(3)*x - Integer(1)).function(x)'`.
 3. `8` in `ZZ`, `8/27` in `QQ` and `x^3` in `SR`. The parent is decided by what goes in.
-4. `10` and `2*x + 2`. Pynac puts the expression in order as soon as it builds it.
+4. `10` and `2*x + 2`. Pynac distributes the 2 over the sum as soon as it builds the expression.
 5. `6`, in `SR`. The preparser has written `var("b,h")`, so `b` is now the symbolic variable `b`, and whatever it stored before is lost. `A` is printed as `(b, h) |--> 1/2*b*h`.
 6. `a` is `4`: `g(5) = 2` and `f(2) = 4`. `b` is `22`: `f(5) = 25` and `g(25) = 22`. Both are in `SR`, and the order matters: *f* ∘ *g* isn't *g* ∘ *f*.
 

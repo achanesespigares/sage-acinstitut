@@ -16,7 +16,7 @@ Ese valor no tiene ese método. Comprueba el nombre y a qué padre pertenece el 
 Esa operación no tiene sentido con ese número (por ejemplo, factorizar el 0).⟹That operation makes no sense with that number (factoring 0, for example).
 La función se llama a sí misma sin parar. ¿Falta el caso base, o la llamada no se acerca a él?⟹The function keeps calling itself and never stops. Is the base case missing, or does the call never get closer to it?
 falta «:» al final de la línea⟹“:” is missing at the end of the line
-después de esta línea falta un bloque con sangría⟹an indented block is missing here
+aquí falta un bloque con sangría⟹an indented block is missing here
 esta línea tiene una sangría que sobra⟹this line is indented and should not be
 la sangría no coincide con la de las líneas de arriba⟹the indentation does not match the lines above
 faltan las comillas de cierre⟹the closing quote is missing

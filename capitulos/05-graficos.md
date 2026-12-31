@@ -59,17 +59,17 @@ g
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/05-graficos-2.json","config":{"titulo":"Un dibujo hecho de piezas","etiqueta":"plot + plot + point","idea":"Cada plot y cada point es un objeto Graphics con una pieza. Al sumarlos, g tiene las tres en el mismo dibujo: la consola dice «3 graphics primitives» y dibuja el seno, el coseno y el punto donde se cortan.","columnas":["g"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/05-graficos-2.json","config":{"titulo":"Un dibujo hecho de piezas","etiqueta":"plot + plot + point","idea":"Cada plot y cada point es un objeto Graphics con una pieza. Al sumarlos, g tiene las tres en el mismo dibujo: la consola dice «3 graphics primitives» y dibuja el seno, el coseno y uno de los puntos donde se cortan.","columnas":["g"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `color='red'` es una **opción**: un valor que se le pasa a `plot` con nombre. Hay muchas: `thickness=2` para el grosor, `linestyle='--'` para la línea discontinua, `legend_label='sen x'` para la leyenda.
 - `point((pi/4, sqrt(2)/2), size=60)` dibuja un punto. Las coordenadas pueden ser exactas: Sage las pasa a decimales al dibujar.
-- `g` tiene **3 graphics primitives**, las tres piezas. El punto marca dónde se cortan las dos curvas, en *x* = π/4.
+- `g` tiene **3 graphics primitives**, las tres piezas. El punto marca el primer sitio donde se cortan las dos curvas, en *x* = π/4.
 
 ### 3 · Lo que hay dentro de la curva
 
 :::{tip} Predice
-Para dibujar la parábola entre −2 y 2, ¿cuántas veces calcula Sage el valor de `f`: unas diez, unas doscientas o miles?
+Para dibujar la parábola entre −2 y 2, ¿cuántos puntos usa Sage: unos diez, unos doscientos o miles?
 :::
 
 Un objeto gráfico se puede mirar por dentro. `p[0]` es su primera pieza, la curva; y `len(p[0])`, el número de puntos que la forman.
@@ -88,7 +88,7 @@ m = len(L)
 
 - `n` vale `1`: el gráfico tiene una sola pieza.
 - `L` es esa pieza, una línea: `Line defined by 235 points`.
-- `m` vale `235`. Para dibujar la parábola, Sage ha calculado `f` en 235 valores de `x`.
+- `m` vale `235`. Para dibujar la parábola, Sage ha unido 235 puntos.
 
 `plot()` empieza con **200 puntos** repartidos por el intervalo, con un poco de azar para no caer siempre en los mismos sitios. Después mira en qué tramos la curva se dobla y los parte con puntos intermedios, una y otra vez, hasta cinco veces seguidas. Por eso el número no es redondo, y por eso en tu Sage saldrá un poco distinto cada vez: 229, 232, 240… (este libro fija el azar para que el visualizador dé siempre lo mismo). Con `plot_points=20` se empieza con 20, pero en la parábola Sage acaba añadiendo muchos más: salen unos 60.
 
@@ -118,7 +118,7 @@ En un cuaderno de Sage o en SageMathCell, un gráfico 3D no es una foto: se dibu
 :class: afondo
 ### 5 · Gráficos con mandos: interact
 
-En un cuaderno de Sage, `@interact` convierte una función en un pequeño programa con mandos: cada parámetro con un valor por defecto se convierte en un deslizador, y al moverlo, Sage vuelve a ejecutar la función y dibuja otra vez.
+En un cuaderno de Sage, `@interact` convierte una función en un pequeño programa con mandos: cada parámetro con un valor por defecto se convierte en un mando (aquí, un deslizador), y al moverlo, Sage vuelve a ejecutar la función y dibuja otra vez.
 
 ```{anywidget} ../widgets/traza-sage.mjs
 {"config":{"tipo":"sagereal","titulo":"La parábola con un deslizador","etiqueta":"@interact · solo en Sage real","idea":"interact necesita un cuaderno de Sage o SageMathCell: el visualizador no puede ejecutarlo paso a paso. Pulsa el botón, mueve el deslizador y mira cómo cambia la parábola con a.","codigo":"@interact\ndef _(a=slider(-2, 2, 1/2, default=1)):\n    show(plot(a*x^2, (x, -2, 2), ymin=-4, ymax=4))"}}
@@ -140,7 +140,7 @@ La parábola *y* = *x*² − 1 entre −2 y 2 (comprobado con Sage 10.8, SymPy 1
 |---|---|---|---|
 | Dibujarla | `plot(x^2 - 1, (x, -2, 2))` | `plot(x**2 - 1, (x, -2, 2))` | `plot(x -> x^2 - 1, -2, 2)` |
 | Quién pinta | matplotlib | matplotlib | GR (por defecto) |
-| Puntos que calcula | unos 230: empieza con 200 y añade donde la curva se dobla | 1000, repartidos por igual | 89: los elige según cuánto se dobla la curva |
+| Puntos de la curva | unos 230: empieza con 200 y añade donde la curva se dobla | 1000, repartidos por igual | 89: los elige según cuánto se dobla la curva |
 | Juntar dos curvas | `p + q` | `p.extend(q)` | `plot!(…)` añade al último dibujo |
 
 Los tres convierten la curva en una línea quebrada; cambia cuántos puntos usan y cómo los reparten. SymPy, sin más opciones, reparte 1000 por igual. Sage y Julia miran la forma de la curva y ponen más puntos donde hace falta.
@@ -149,7 +149,7 @@ Los tres convierten la curva en una línea quebrada; cambia cuántos puntos usan
 ## Conexiones
 
 - Los gráficos acompañarán toda la parte II: la recta tangente de las derivadas, el área bajo la curva de las integrales, los polinomios de Taylor acercándose a una función.
-- `point`, `line` y `polygon` dibujan vectores y regiones en la parte III, y `graph.plot()` dibuja los grafos de la parte IV.
+- Con `point`, `line` y `polygon` puedes dibujar vectores y regiones, si quieres ver lo que calcula la parte III, y `graph.plot()` dibuja los grafos de la parte IV.
 - Que una curva sea una línea quebrada es la primera aparición de una idea que vuelve en la parte V: lo exacto frente a lo aproximado. `f` es exacta; su dibujo, no.
 
 ## La grieta
@@ -188,6 +188,6 @@ La parábola de `x^2 - 1` corta el eje *x* en dos puntos, y en el dibujo se ven:
 
 ::::{div}
 :class: afondo
-7. `show(plot(a*sin(x), (x, 0, 2*pi), ymin=-2, ymax=2))`. `a` estira o encoge la onda en vertical: es su **amplitud**. Con `a` negativo, la onda se da la vuelta.
+7. `show(plot(a*sin(x), (x, 0, 2*pi), ymin=-2, ymax=2))`. `a` estira o encoge la onda en vertical, y |*a*| es su **amplitud**. Con `a` negativo, la onda se da la vuelta.
 8. Nada: `save` no devuelve ningún valor, así que la consola no escribe nada. El archivo queda en la carpeta en la que trabaja Sage, con el formato que dice la extensión: aquí, SVG.
 ::::

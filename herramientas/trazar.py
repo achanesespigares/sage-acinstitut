@@ -128,6 +128,8 @@ def padre_de(v):
             return "anillo", str(v).split("\n")[0]
     except Exception:
         pass
+    if getattr(v, "_es_anillo", False) is True:    # ZZ, QQ y RR del laboratorio, donde no hay categorías
+        return "anillo", str(v)
     p = getattr(v, "parent", None)
     if callable(p):
         try:
@@ -143,8 +145,11 @@ def padre_de(v):
 
 # Quién hace el cálculo. Solo lo que se ha comprobado (véase la hoja de ruta del libro):
 #  · Maxima: el perfilador ve las llamadas a la interfaz de Maxima (integrate, limit, solve…).
-#  · PARI: lo documenta Sage para factor() de un entero (algoritmo por defecto), is_prime()
-#    («Calls the PARI function isprime») y next_prime() («calls the PARI function nextprime»).
+#  · factor() de un entero (Integer.factor): si cabe en un long de 64 bits con signo, n_factor_to_list,
+#    de FLINT; si no, factor_using_pari, de PARI. El 1 no se le pasa a nadie.
+#  · is_prime() de un entero (Integer.is_prime): los pares y los menores de 1000 los contesta Sage
+#    (_small_primes_table); los demás, PARI («Calls the PARI function isprime»).
+#  · next_prime(): PARI («calls the PARI function nextprime»).
 #  · MPFR: los decimales de Sage son de real_mpfr («binding for the MPFR … library»).
 #  · GMP: los enteros y las fracciones de Sage guardan sus números con GMP.
 #  · Pynac: las expresiones de SR son objetos de Pynac (expression.pyx se compila con
@@ -153,7 +158,7 @@ def padre_de(v):
 #    racional (g_factor) las hace Pynac. Si factor() no es racional, va a Maxima, y eso
 #    ya lo ve el perfilador. diff() y derivative() de una expresión acaban en
 #    Expression._derivative, que llama a self._gobj.diff: también Pynac.
-METODOS_PARI = {"factor", "is_prime", "next_prime", "fibonacci"}
+METODOS_ENTEROS = {"factor", "is_prime", "next_prime", "fibonacci"}
 #  · fibonacci(n): algorithm='pari' por defecto, la función fibo de PARI (combinat.py).
 #  · gcd, xgcd, lcm e inverse_mod de enteros de Sage: acaban en Integer._gcd (mpz_gcd),
 #    Integer._xgcd (mpz_gcdext), Integer._lcm (mpz_lcm) e Integer.inverse_mod (mpz_invert): GMP.
@@ -238,31 +243,42 @@ def llamadas_pynac(texto_prep, ctx):
     return False
 
 
-def llamadas_pari(texto_prep, ctx):
-    """¿La línea llama a factor(), is_prime() o next_prime() sobre un entero de Sage?"""
+def motor_de_primos(nombre, n):
+    """Quién hace factor(n), is_prime(n), next_prime(n) o fibonacci(n) con un entero de Sage, o None."""
+    if nombre == "factor":
+        return None if abs(n) <= 1 else "FLINT" if abs(n) < 2 ** 63 else "PARI"
+    if nombre == "is_prime":
+        return None if n < 1000 or (n % 2 == 0 and n < 2 ** 64) else "PARI"
+    return "PARI"
+
+
+def llamadas_primos(texto_prep, ctx):
+    """Los motores de factor(), is_prime(), next_prime() y fibonacci() con enteros de Sage, de dentro afuera."""
     try:
         arbol = ast.parse(texto_prep.strip())
     except SyntaxError:
-        return False
-    for n in ast.walk(arbol):
+        return []
+    motores = []
+    for n in reversed(list(ast.walk(arbol))):
         if not isinstance(n, ast.Call):
             continue
         f = n.func
         if n.keywords:                     # fibonacci(n, algorithm=...) ya no es seguro PARI
             continue
-        if isinstance(f, ast.Attribute) and f.attr in METODOS_PARI and f.attr != "fibonacci":
-            objeto = f.value
-        elif isinstance(f, ast.Name) and f.id in METODOS_PARI and n.args:
-            objeto = n.args[0]
+        if isinstance(f, ast.Attribute) and f.attr in METODOS_ENTEROS and f.attr != "fibonacci":
+            nombre, objeto = f.attr, f.value
+        elif isinstance(f, ast.Name) and f.id in METODOS_ENTEROS and n.args:
+            nombre, objeto = f.id, n.args[0]
         else:
             continue
         try:
             v = eval(compile(ast.Expression(objeto), "", "eval"), entorno(), dict(ctx))
         except Exception:
             continue
-        if padre_de(v)[0] == "ZZ":
-            return True
-    return False
+        m = motor_de_primos(nombre, int(v)) if padre_de(v)[0] == "ZZ" else None
+        if m and m not in motores:
+            motores.append(m)
+    return motores
 
 
 def llamadas_gmp(texto_prep, ctx):
@@ -464,8 +480,9 @@ def quien_calcula(texto_prep, perfil, nuevos, ctx_antes):
     for m in perfil:
         if m not in motores:
             motores.append(m)
-    if llamadas_pari(texto_prep, ctx_antes) and "PARI" not in motores:
-        motores.append("PARI")
+    for m in llamadas_primos(texto_prep, ctx_antes):
+        if m not in motores:
+            motores.append(m)
     if llamadas_gmp(texto_prep, ctx_antes) and "GMP" not in motores:
         motores.append("GMP")
     m = llamadas_matrices(texto_prep, ctx_antes)

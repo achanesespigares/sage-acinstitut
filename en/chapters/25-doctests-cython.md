@@ -25,7 +25,7 @@ How do you write an example that checks itself? What is a Jupyter notebook, and 
 - A **doctest** is an example written in a function's documentation: a line of code and, below it, what it should print. A program runs it and compares the two pieces of **text**, character by character.
 - Python comes with the `doctest` module, whose examples start with `>>>`. Sage uses `sage:`, and passes each example through the preparser before running it. `sage -t` checks all the examples in a file.
 - A **Jupyter notebook** mixes text and code cells. Behind each notebook there is a **kernel**, the program that runs the cells. Sage has its own, `sagemath`, which preparses each cell before running it.
-- **Cython** is Python with C types. It's translated into C and compiled, and a loop can be a hundred times faster. But a C `long` has 64 bits, like Singular's `int` from chapter 24.
+- **Cython** is Python with C types. It's translated into C and compiled, and a loop can be a hundred times faster. But a C `long` has 64 bits (on Linux and macOS), like Singular's `int` from chapter 24.
 
 ## Building it
 
@@ -89,7 +89,7 @@ doctest.DocTestRunner().run(test)
 - The second one fails: `Expected: 1`, `Got: 1.0`.
 - At the end, `TestResults(failed=1, attempted=2)`: one failure out of two.
 
-The Sage preparser turns `1/2` into a fraction, but it doesn't go inside strings. Inside the string, `1/2` is plain Python: the decimal 0.5. And `double(0.5)` multiplies a Sage integer by a `float`, which gives the `float` 1.0, as in chapter 22.
+The Sage preparser turns `1/2` into a fraction, but it doesn't go inside strings. Inside the string, `1/2` is plain Python: the decimal 0.5. And `double(0.5)` multiplies a Sage integer by a `float`, which gives the `float` 1.0, just like the fraction in chapter 22.
 
 **Trap:** the doctest compares text. `1.0` and `1` are the same number, but they aren't written the same way, so the example fails.
 
@@ -172,7 +172,7 @@ sage.rings.integer.__file__.endswith('.so')
 - `type(ZZ(7)).__module__` prints `'sage.rings.integer'`, and its file ends in `.so`, not in `.py`: it's a compiled library.
 - That `.so` comes from a Cython file, `integer.pyx`: Cython translates it into C, and the C compiler turns it into machine code.
 
-`is_prime(641)`, from chapter 24, goes through both layers. The Python function calls the integer's method, which is compiled, and that method calls PARI.
+`is_prime(641)`, from chapter 24, goes through both layers. The Python function calls the integer's method, which is compiled. That method looks up 641 in a table of primes; with a larger number, it would call PARI.
 
 The lab doesn't have Sage's internal modules, so this program stops with a message on the first line. Try it with **Real Sage**.
 

@@ -96,7 +96,6 @@ para leer bytes (modo binario)⟹for reading bytes (binary mode)
 para escribir bytes (modo binario)⟹for writing bytes (binary mode)
 para añadir bytes al final⟹for adding bytes at the end
 startsWith("fichero")⟹startsWith("file ")
-ns.join("</code> y <code>")⟹ns.join("</code> and <code>")
 sin atributos todavía⟹no attributes yet
 " Como " + codigos(et) + " son etiquetas de ese mismo objeto, " + (et.length === 2 ? "las dos ven" : "todas ven") + " el cambio."⟹" Since " + codigos(et) + " are labels for that same object, " + (et.length === 2 ? "both see" : "all of them see") + " the change."
 "En el código pone <code>"⟹"The code says <code>"
@@ -116,7 +115,7 @@ En el while, la fila se escribe cada vez que se comprueba la condición.⟹In a 
 La fila de cada vuelta se escribe al terminarla, cuando el for vuelve a la cabecera.⟹The row for each pass is written when the pass ends, as the for goes back to its first line.
 El programa está listo. Pulsa «Paso» para ejecutar la primera línea.⟹The program is ready. Press “Step” to run the first line.
 "<code>raise</code> lanza una excepción a propósito: <code>"⟹"<code>raise</code> raises an exception on purpose: <code>"
-"⚠ Esta línea produce un error: <code>" + esc(p.excepcion) + "</code>."⟹"⚠ This line causes an error: <code>" + esc(p.excepcion).replace(/\.$/, "") + "</code>."
+"⚠ Esta línea produce un error: <code>" + fallo + "</code>."⟹"⚠ This line causes an error: <code>" + fallo + "</code>."
 " La función se interrumpe aquí: lo que queda de ella ya no se ejecuta."⟹" The function stops here: the rest of it does not run."
 " Python abandona el resto del <code>try</code> y busca un <code>except</code> que encaje."⟹" Python leaves the rest of the <code>try</code> and looks for an <code>except</code> that matches."
 </code> se interrumpe por el error: no llega al <code>return</code> y no devuelve nada. Su marco desaparece y la excepción sale hacia la línea que la llamó.⟹</code> is cut short by the error: it never reaches the <code>return</code> and returns nothing. Its frame disappears and the exception goes out to the line that called it.
@@ -171,7 +170,7 @@ return "Se define <code>" + nom + "</code>. Como dentro tiene <code>yield</code>
 "</code> llama a la lambda" : "Se llama a la lambda") + " con "⟹"</code> calls the lambda" : "The lambda is called") + " with "
 "Se llama a la función <code>" + mp.nombre + "</code> con "⟹"The function <code>" + mp.nombre + "</code> is called with "
 ". En su marco aparece también "⟹". Its frame also shows "
-": no es un parámetro, es lo que la función <b>recuerda</b> del sitio donde se creó (un cierre)."⟹": it is not a parameter. Either the function has already worked it out, or it <b>remembers</b> it from the place where it was created (a closure)."
+": no es un parámetro. O la función ya lo ha calculado, o lo <b>recuerda</b> del sitio donde se creó (un cierre)."⟹": it is not a parameter. Either the function has already worked it out, or it <b>remembers</b> it from the place where it was created (a closure)."
 "Se llama a la función <code>" + mp.nombre + "</code>: se crea su marco, con "⟹"The function <code>" + mp.nombre + "</code> is called: its frame is created, with "
 "ningún parámetro"⟹"no parameters"
 ". Ahora se ejecuta el cuerpo de la función."⟹". Now the body of the function runs."
@@ -256,7 +255,7 @@ return "Este <code>"⟹return "This <code>"
 " ¡Ojo! También cambia <code>" + callados[0] + "</code>, y la línea ni la nombra: <code>" + callados[0] + "</code> y <code>" + n + "</code> son <b>la misma lista</b> con dos etiquetas."⟹" Watch out! <code>" + callados[0] + "</code> changes too, and the line does not even mention it: <code>" + callados[0] + "</code> and <code>" + n + "</code> are <b>the same list</b> with two labels."
 " La función puede cambiar esta variable global porque la ha declarado con <code>global</code>."⟹" The function can change this global variable because it declared it with <code>global</code>."
 " Para ello se consulta la casilla " + p.foco + " de la lista, que vale "⟹" To do so, the program looks up box " + p.foco + " of the list, which holds "
-" También cambia <code>" + cambios.slice(1).join("</code>, <code>") + "</code>."⟹" <code>" + cambios.slice(1).join("</code>, <code>") + "</code> " + (cambios.length > 2 ? "have" : "has") + " a new value too."
+" También " + codigos(cambios.slice(1)) + (cambios.length > 2 ? " tienen" : " tiene") + " un valor nuevo."⟹" " + codigos(cambios.slice(1)) + (cambios.length > 2 ? " have" : " has") + " a new value too."
 "Se crea la variable <code>" + n + "</code>, pero no se fabrica ningún objeto: <code>" + n + "</code> es otra etiqueta pegada al objeto " + esc(rep(p, n)) + ", el mismo que "⟹"The variable <code>" + n + "</code> is created, but no object is made: <code>" + n + "</code> is another label stuck on the object " + esc(rep(p, n)) + ", the same one as "
 "Empieza el <code>for</code>: <code>" + forVar + "</code> toma su primer valor, "⟹"The <code>for</code> begins: <code>" + forVar + "</code> takes its first value, "
 "Siguiente vuelta del <code>for</code>: <code>" + forVar + "</code> pasa a valer "⟹"Next pass of the <code>for</code>: <code>" + forVar + "</code> becomes "
@@ -321,7 +320,7 @@ textContent = "Pausa"⟹textContent = "Pause"
 "la biblioteca científica de GNU, que integra con números (Gauss-Kronrod)"⟹"the GNU Scientific Library, which integrates numerically (Gauss–Kronrod)"
 "la biblioteca de cálculo simbólico de Python, a la que Sage pregunta cuando Maxima no puede"⟹"Python's symbolic math library, which Sage asks when Maxima can't do it"
 "la biblioteca científica de Python, que busca raíces con números (método de Brent)"⟹"Python's scientific library, which finds roots numerically (Brent's method)"
-"la biblioteca de teoría de números rápida, que guarda y opera las matrices de enteros y fracciones"⟹"the fast number theory library, which stores and works with matrices of integers and fractions"
+"la biblioteca de teoría de números rápida: factoriza los enteros de hasta 18 cifras, y guarda y opera los polinomios y las matrices de enteros y fracciones"⟹"the fast number theory library: it factors integers of up to 18 digits, and stores and works with polynomials and matrices of integers and fractions"
 "la biblioteca de álgebra lineal exacta, que multiplica las matrices de GF(p), calcula sus determinantes y el polinomio característico de las de enteros"⟹"the exact linear algebra library, which multiplies matrices over GF(p), and computes their determinants and the characteristic polynomial of integer matrices"
 "la biblioteca de teoría de números de Victor Shoup, que factoriza los polinomios de enteros"⟹"Victor Shoup's number theory library, which factors polynomials with integer coefficients"
 "la biblioteca de intervalos, hecha sobre MPFR: redondea cada extremo hacia fuera, para que el valor exacto quede siempre dentro"⟹"the interval library, built on MPFR: it rounds each endpoint outward, so that the exact value is always inside"

@@ -239,7 +239,7 @@ const MOTORES = {
   GSL: "la biblioteca científica de GNU, que integra con números (Gauss-Kronrod)",
   SymPy: "la biblioteca de cálculo simbólico de Python, a la que Sage pregunta cuando Maxima no puede",
   SciPy: "la biblioteca científica de Python, que busca raíces con números (método de Brent)",
-  FLINT: "la biblioteca de teoría de números rápida, que guarda y opera las matrices de enteros y fracciones",
+  FLINT: "la biblioteca de teoría de números rápida: factoriza los enteros de hasta 18 cifras, y guarda y opera los polinomios y las matrices de enteros y fracciones",
   LinBox: "la biblioteca de álgebra lineal exacta, que multiplica las matrices de GF(p), calcula sus determinantes y el polinomio característico de las de enteros",
   NTL: "la biblioteca de teoría de números de Victor Shoup, que factoriza los polinomios de enteros",
   MPFI: "la biblioteca de intervalos, hecha sobre MPFR: redondea cada extremo hacia fuera, para que el valor exacto quede siempre dentro",
@@ -932,7 +932,9 @@ function renderTraza({ model, el }) {
   const discoIgual = (a, b) => igual(a || [], b || []);
   // variables globales que apuntan al objeto nº n
   const etiquetas = (p, n) => Object.keys(p.estado).filter(c => esObj(p.estado[c]) && p.estado[c].__obj__ === n);
-  const codigos = ns => "<code>" + ns.join("</code> y <code>") + "</code>";
+  // una lista de nombres o de «nombre = valor»; «x e y», no «x y y»
+  const E_DE_Y = / y (<code>[iy]<\/code>)/g;
+  const codigos = ns => ns.map(n => "<code>" + n + "</code>").join(" y ").replace(E_DE_Y, " e $1");
   // un objeto dibujado como tarjeta: «Cuenta nº1» y sus atributos; se resaltan los que acaban de cambiar
   function tarjeta(v, antes, ocultar) {
     const pa = antes && antes.__obj__ === v.__obj__ ? antes.attrs : null;
@@ -1006,11 +1008,12 @@ function renderTraza({ model, el }) {
     const mp = marco(p), mprev = marco(prev);
     const txt0 = L[p.linea - 1].trim();
     if (p.excepcion) {
+      const fallo = esc(p.excepcion).replace(/\.$/, "");        // «Sum is divergent.» ya trae su punto
       const sigTxt = sig && sig.linea ? L[sig.linea - 1].trim() : "";
       let h = txt0.startsWith("raise")
-        ? "<code>raise</code> lanza una excepción a propósito: <code>" + esc(p.excepcion) + "</code>."
-        : "⚠ Esta línea produce un error: <code>" + esc(p.excepcion) + "</code>.";
-      if (txt0.startsWith("assert")) h = "<code>assert</code> comprueba <code>" + esc(txt0.slice(7).split(/,\s*["']/)[0]) + "</code> y resulta <b>False</b>: lanza <code>" + esc(p.excepcion) + "</code>.";
+        ? "<code>raise</code> lanza una excepción a propósito: <code>" + fallo + "</code>."
+        : "⚠ Esta línea produce un error: <code>" + fallo + "</code>.";
+      if (txt0.startsWith("assert")) h = "<code>assert</code> comprueba <code>" + esc(txt0.slice(7).split(/,\s*["']/)[0]) + "</code> y resulta <b>False</b>: lanza <code>" + fallo + "</code>.";
       if (sig && sig.devuelve && sig.devuelve.error) h += " La función se interrumpe aquí: lo que queda de ella ya no se ejecuta.";
       else if (!sig) h += " Nadie atiende el error: el programa se detiene aquí y Sage escribe el <b>traceback</b> en la consola.";
       else if (sigTxt.startsWith("except")) h += " Python abandona el resto del <code>try</code> y busca un <code>except</code> que encaje.";
@@ -1051,7 +1054,7 @@ function renderTraza({ model, el }) {
         if (antes) recibe = Object.keys(mp.vars).filter(n => !igual(mp.vars[n], antes.vars[n]));
       }
       return "La función <code>" + p.devuelve.funcion + "</code> termina y <b>devuelve " + esc(p.devuelve.valor) + "</b>. Su marco desaparece: sus variables locales ya no existen." +
-        (recibe.length > 1 && /^\(/.test(p.devuelve.valor) ? " Devuelve varios valores juntos, en una tupla, y la tupla se <b>desempaqueta</b>: " + recibe.map(r => "<code>" + r + "</code> = " + esc(rep(p, r))).join(" y ") + "."
+        (recibe.length > 1 && /^\(/.test(p.devuelve.valor) ? " Devuelve varios valores juntos, en una tupla, y la tupla se <b>desempaqueta</b>: " + recibe.map(r => "<code>" + r + "</code> = " + esc(rep(p, r))).join(" y ").replace(E_DE_Y, " e $1") + "."
           : recibe.length ? " El resultado se guarda en <code>" + recibe[0] + "</code>." : mp ? " La función <code>" + mp.nombre + "</code> recibe el valor y sigue con su cálculo." : "");
     }
     if (L[p.linea - 1].trim().startsWith("def ")) {
@@ -1091,13 +1094,13 @@ function renderTraza({ model, el }) {
     if ((p.pila || []).length > (prev.pila || []).length && mp && mp.nombre.endsWith(".__init__") && esObj(mp.vars.self)) {
       const otros = mp.args.filter(a => a !== "self"), deClase = mp.nombre.split(".")[0];
       return "Se fabrica un objeto nuevo de la clase <code>" + mp.vars.self.__clase__ + "</code>: el <b>nº" + mp.vars.self.__obj__ + "</b>, todavía vacío. Python llama a <code>__init__</code> para rellenarlo: <code>self</code> es ese objeto nuevo" +
-        (otros.length ? ", y llegan " + otros.map(a => "<code>" + a + "</code> = " + esc(mp.repr[a])).join(" y ") : "") + "." +
+        (otros.length ? ", y llegan " + otros.map(a => "<code>" + a + "</code> = " + esc(mp.repr[a])).join(" y ").replace(E_DE_Y, " e $1") : "") + "." +
         (deClase !== mp.vars.self.__clase__ ? " <code>" + mp.vars.self.__clase__ + "</code> no tiene <code>__init__</code> propio: usa el que hereda de <code>" + deClase + "</code>." : "");
     }
     if ((p.pila || []).length > (prev.pila || []).length && mp && mp.args[0] === "self" && esObj(mp.vars.self)) {
       const ob = mp.vars.self, et = etiquetas(prev, ob.__obj__), otros = mp.args.filter(a => a !== "self");
       return "Se llama al método <code>" + mp.nombre.split(".").pop() + "</code> del objeto " + ob.__clase__ + " nº" + ob.__obj__ + (et.length ? " (el de " + codigos(et) + ")" : "") +
-        ". Dentro del método, <code>self</code> es ese mismo objeto" + (otros.length ? ", y " + otros.map(a => "<code>" + a + "</code> = " + esc(mp.repr[a])).join(" y ") : "") + "." +
+        ". Dentro del método, <code>self</code> es ese mismo objeto" + (otros.length ? ", y " + otros.map(a => "<code>" + a + "</code> = " + esc(mp.repr[a])).join(" y ").replace(E_DE_Y, " e $1") : "") + "." +
         (hayHerencia ? (mp.nombre.split(".")[0] !== ob.__clase__
           ? " <code>" + ob.__clase__ + "</code> no tiene su propio <code>" + mp.nombre.split(".").pop() + "</code>: Python sube a la clase madre y usa el de <code>" + mp.nombre.split(".")[0] + "</code>."
           : " Python busca el método primero en la clase del objeto, <code>" + ob.__clase__ + "</code>, y ahí lo encuentra.") : "");
@@ -1109,23 +1112,23 @@ function renderTraza({ model, el }) {
         return "El <code>for</code> pide el siguiente valor: el generador <code>" + mp.nombre + "</code> <b>se reanuda</b> justo después de su <code>yield</code>, con sus variables tal como las dejó (" +
           Object.keys(mp.vars).map(n => "<code>" + n + "</code> = " + esc(mp.repr[n])).join(", ") + ").";
       return "El <code>for</code> pide el primer valor: el generador <code>" + mp.nombre + "</code> empieza a ejecutarse por primera vez, con " +
-        mp.args.map(a => "<code>" + a + "</code> = " + esc(mp.repr[a])).join(" y ") + "." + (pausas.length ? "" : "");
+        mp.args.map(a => "<code>" + a + "</code> = " + esc(mp.repr[a])).join(" y ").replace(E_DE_Y, " e $1") + "." + (pausas.length ? "" : "");
     }
     if ((p.pila || []).length > (prev.pila || []).length && mp && mp.nombre === "<lambda>") {
       const quien = quienLlama(txt0);
-      return (quien ? "<code>" + quien + "</code> llama a la lambda" : "Se llama a la lambda") + " con " + mp.args.map(a => "<code>" + a + "</code> = " + esc(mp.repr[a])).join(" y ") + ".";
+      return (quien ? "<code>" + quien + "</code> llama a la lambda" : "Se llama a la lambda") + " con " + mp.args.map(a => "<code>" + a + "</code> = " + esc(mp.repr[a])).join(" y ").replace(E_DE_Y, " e $1") + ".";
     }
     if ((p.pila || []).length > (prev.pila || []).length && mp) {
       const recuerda = Object.keys(mp.vars).filter(n => !parametros(mp).includes(n));
       if (recuerda.length) return "Se llama a la función <code>" + mp.nombre + "</code> con " +
-        mp.args.map(a => "<code>" + a + "</code> = " + esc(mp.repr[a])).join(" y ") + ". En su marco aparece también " +
-        recuerda.map(n => "<code>" + n + "</code> = " + esc(mp.repr[n])).join(" y ") + ": no es un parámetro, es lo que la función <b>recuerda</b> del sitio donde se creó (un cierre).";
+        mp.args.map(a => "<code>" + a + "</code> = " + esc(mp.repr[a])).join(" y ").replace(E_DE_Y, " e $1") + ". En su marco aparece también " +
+        recuerda.map(n => "<code>" + n + "</code> = " + esc(mp.repr[n])).join(" y ").replace(E_DE_Y, " e $1") + ": no es un parámetro. O la función ya lo ha calculado, o lo <b>recuerda</b> del sitio donde se creó (un cierre).";
       return "Se llama a la función <code>" + mp.nombre + "</code>: se crea su marco, con " +
-        (parametros(mp).length ? parametros(mp).map(a => "<code>" + a + "</code> = " + esc(mp.repr[a]) + ((mp.estrella || {})[a] ? " (" + EXPLICA_ESTRELLA[mp.estrella[a]] + ")" : "")).join(" y ") : "ningún parámetro") +
+        (parametros(mp).length ? parametros(mp).map(a => "<code>" + a + "</code> = " + esc(mp.repr[a]) + ((mp.estrella || {})[a] ? " (" + EXPLICA_ESTRELLA[mp.estrella[a]] + ")" : "")).join(" y ").replace(E_DE_Y, " e $1") : "ningún parámetro") +
         ". Ahora se ejecuta el cuerpo de la función.";
     }
     if (mp && mprev && mp.nombre === "<lambda>" && mprev.nombre === "<lambda>" && mp.expr)
-      return "La lambda calcula <code>" + esc(mp.expr) + "</code> con " + mp.args.map(a => "<code>" + a + "</code> = " + esc(mp.repr[a])).join(" y ") + ".";
+      return "La lambda calcula <code>" + esc(mp.expr) + "</code> con " + mp.args.map(a => "<code>" + a + "</code> = " + esc(mp.repr[a])).join(" y ").replace(E_DE_Y, " e $1") + ".";
     if (mp && mprev && mp.nombre === mprev.nombre && (p.pila || []).length === (prev.pila || []).length) {
       const cl = Object.keys(mp.vars).filter(n => !igual(mp.vars[n], mprev.vars[n]));
       if (cl.length && !p.cond) {
@@ -1199,7 +1202,7 @@ function renderTraza({ model, el }) {
       const capt = Object.keys(p.estado).filter(n => !(n in prev.estado));
       if (patron === "_") return "Ningún <code>case</code> anterior ha encajado: <code>case _</code> es el comodín, encaja siempre.";
       return "El patrón <code>" + esc(patron) + "</code> encaja: se ejecuta este <code>case</code> y los demás ya no se miran." +
-        (capt.length ? " Además, el patrón captura " + capt.map(n => "<code>" + n + "</code> = " + esc(rep(p, n))).join(" y ") + "." : "");
+        (capt.length ? " Además, el patrón captura " + capt.map(n => "<code>" + n + "</code> = " + esc(rep(p, n))).join(" y ").replace(E_DE_Y, " e $1") + "." : "");
     }
     if (/^break\b/.test(txt)) {
       const b = bucleDe(p.linea);
@@ -1274,7 +1277,7 @@ function renderTraza({ model, el }) {
         : completo ? ", en <code>" + esc(tp) + "</code>" + (PADRES[tp] ? ", " + PADRES[tp] : / ↦ SR$/.test(tp) ? ", las funciones simbólicas que dan una expresión de SR" : descPadreCompuesto(tp)) + " (<i>" + esc(completo) + "</i>)"
         : esDePython(tp) ? ", un <code>" + esc(tp) + "</code> de Python, no de Sage"
         : SIN_PADRE[tp] ? ", " + SIN_PADRE[tp] + " (<code>" + esc(tp) + "</code>)" : " (<code>" + esc(tp) + "</code>)";
-      const otras = cambios.length > 1 ? " También cambia <code>" + cambios.slice(1).join("</code>, <code>") + "</code>." : "";
+      const otras = cambios.length > 1 ? " También " + codigos(cambios.slice(1)) + (cambios.length > 2 ? " tienen" : " tiene") + " un valor nuevo." : "";
       if (esObj(p.estado[n]) && esObj(a) && a.__obj__ === p.estado[n].__obj__) {
         const h = cambioAtributo(n, a, p.estado[n], p);
         if (h) return h;

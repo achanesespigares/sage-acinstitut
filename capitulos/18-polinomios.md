@@ -167,7 +167,7 @@ Polinomios en QQ y en GF(3) (comprobado con Sage 10.8, SymPy 1.14 y Julia 1.13 c
 
 | | Sage | Python con SymPy | Julia con Nemo |
 |---|---|---|---|
-| El anillo | `R.<x> = QQ[]` | no hay anillo: `x = symbols('x')` | `R, x = polynomial_ring(QQ, :x)` |
+| El anillo | `R.<x> = QQ[]` | no hace falta: `x = symbols('x')` | `R, x = polynomial_ring(QQ, :x)` |
 | División | `p.quo_rem(x - 3)` da `(x^2 + x - 2, 0)` | `div(p, x - 3)` da `(x**2 + x - 2, 0)` | `divrem(p, x - 3)` da `(x^2 + x - 2, 0)` |
 | Bézout | `xgcd(p, q)` da `(x - 1, -1/4, 1/4*x - 1/2)` | `gcdex(p, q)` da `(-1/4, x/4 - 1/2, x - 1)` | `gcdx(p, q)` da `(x - 1, -1//4, 1//4*x - 1//2)` |
 | En QQ | `factor(x^4 + 1)` no lo parte | `factor(x**4 + 1)` no lo parte | `factor(x^4 + 1)` no lo parte |
@@ -211,7 +211,7 @@ En el apartado 4, (*x* + 1)⁴ perdía sus coeficientes centrales módulo 2. Con
 ## Solucionario
 
 1. `(x^2 + 2*x - 3, 0)`: *x* = 2 es raíz, y *x*³ − 7*x* + 6 = (*x* − 2)(*x*² + 2*x* − 3) = (*x* − 2)(*x* − 1)(*x* + 3).
-2. `[]` y `[(-1.414213562373095?, 1), (1.414213562373095?, 1)]`. √2 no es racional, así que en QQ no hay raíces; en AA, los algebraicos reales del capítulo 16, sí.
+2. `[]` y `[(-1.414213562373095?, 1), (1.414213562373095?, 1)]`. √2 no es racional, así que en QQ no hay raíces; en AA, los algebraicos reales (los números reales que hay en el QQbar del capítulo 16), sí.
 3. Los dos escriben `x + 1`, pero el primero vive en *Fraction Field of Univariate Polynomial Ring in x over Rational Field*, el cuerpo de las fracciones de polinomios. `//` es la división entera, como en los números, y se queda en QQ[x].
 4. `x^2 - 1`. *x*⁴ − 1 = (*x*² − 1)(*x*² + 1) y *x*⁶ − 1 = (*x*² − 1)(*x*⁴ + *x*² + 1), y los segundos factores no tienen nada en común.
 5. `[x^2 + x + 1]`: es el único polinomio de grado 2 sin raíces en GF(2), porque vale 1 en *x* = 0 y en *x* = 1.

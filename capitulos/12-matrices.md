@@ -155,7 +155,7 @@ Q == identity_matrix(RR, 2)
 - `Q` vale `[0.999999999999999 -3.88578058618805e-16]` / `[3.88578058618805e-16 0.999999999999999]`: casi la identidad, pero no.
 - `Q == identity_matrix(RR, 2)` escribe `False`.
 
-Es el mismo fenómeno que `0.1 + 0.2 == 0.3` en el capítulo 1, multiplicado por doce productos. En un videojuego que gira un objeto un poco en cada fotograma, esos errores se acumulan y el objeto acaba deformado; por eso es habitual «arreglar» la matriz cada cierto tiempo. Con entradas exactas no hace falta.
+Es el mismo fenómeno que `0.1 + 0.2 == 0.3` en el capítulo 1, repetido en cada producto. En un videojuego que gira un objeto un poco en cada fotograma, esos errores se acumulan y el objeto acaba deformado; por eso es habitual «arreglar» la matriz cada cierto tiempo. Con entradas exactas no hace falta.
 ::::
 
 :::{admonition} La misma idea en tres lenguajes
@@ -168,13 +168,13 @@ Producto escalar, producto de matrices y una matriz módulo 5 (comprobado con Sa
 | *A*·*B* | `matrix(QQ, [[1, 2], [3, 4]])*matrix(QQ, [[0, 1], [1, 0]])` da `[2 1]` / `[4 3]` | `Matrix([[1, 2], [3, 4]])*Matrix([[0, 1], [1, 0]])` da `Matrix([[2, 1], [4, 3]])` | `[1 2; 3 4] * [0 1; 1 0]` da `[2 1; 4 3]` |
 | *M*² en GF(5) | `matrix(GF(5), [[1, 2], [3, 4]])^2` da `[2 0]` / `[0 2]` | `(Matrix([[1, 2], [3, 4]])**2).applyfunc(lambda e: e % 5)` da `Matrix([[2, 0], [0, 2]])` | `mod.([1 2; 3 4]^2, 5)` da `[2 0; 0 2]` |
 
-Sage es el único de los tres en el que la matriz **sabe** que vive en GF(5): SymPy y Julia calculan con enteros y reducen al final. En Julia, las listas entre corchetes ya son vectores y matrices: `[1 2; 3 4]` es una matriz, y `'` traspone.
+En Sage, la matriz **sabe** que vive en GF(5). En SymPy y en Julia, lo habitual es calcular con enteros y reducir al final. En Julia, las listas entre corchetes ya son vectores y matrices: `[1 2; 3 4]` es una matriz, y `'` traspone.
 :::
 
 ## Conexiones
 
 - La coerción del capítulo 1 (ZZ ⊂ QQ → RR) funciona igual con matrices: *A*/2 lleva una matriz de enteros a `QQ`.
-- Las listas y el `for` del capítulo 2 hacen el producto escalar a mano; `vector` lo hace en una sola operación.
+- Las listas del capítulo 2 y el `for` del capítulo 6 hacen el producto escalar a mano; `vector` lo hace en una sola operación.
 - Las soluciones del muelle del capítulo 11, *K*₁ sen *x* + *K*₂ cos *x*, se comportan como los vectores (*K*₁, *K*₂): se suman y se multiplican por números.
 - El sistema *x* + *y* = 5, *x* − *y* = 1 del capítulo 10 es *A*·(*x*, *y*) = (5, 1), con *A* = `[1 1]` / `[1 -1]`.
 

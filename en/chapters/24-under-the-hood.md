@@ -52,14 +52,15 @@ is_prime(641)
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/24-under-the-hood-1.json","config":{"titulo":"Three programs in four lines","etiqueta":"GMP · MPFR · PARI","idea":"GMP calculates the integer and the fraction, MPFR does the decimal, and PARI does the factorization and the primality test. Sage only decides who to ask.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true}}
+{"archivo":"datos/trazas/24-under-the-hood-1.json","config":{"titulo":"Three programs in four lines","etiqueta":"GMP · MPFR · FLINT","idea":"GMP calculates the integer and the fraction, MPFR does the decimal, and FLINT does the factorization. Sage only decides who to ask. To know whether 641 is prime, it asks nobody: it has a table of the primes below 1000.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true}}
 ```
 
 - `a = 2^32 + 1` is `4294967297`, and `b = 1/3 + 1/6` is `1/2`. **GMP** calculates both.
 - `c = 0.1 + 0.2` is `0.300000000000000`. **MPFR** calculates it.
-- `f = factor(a)` prints `641 * 6700417`, and `is_prime(641)` prints `True`. **PARI** calculates both.
+- `f = factor(a)` stores `641 * 6700417`. **FLINT** calculates it: in Sage, FLINT factors integers of up to about 18 digits.
+- `is_prime(641)` prints `True`, and the box doesn't appear: Sage has a table of the primes below 1000, and it asks nobody.
 
-Fermat believed that every number of the form 2^(2^n) + 1 was prime. This is the one for n = 5, and Euler found in 1732 that it's divisible by 641. Today PARI does it in a thousandth of a second.
+Fermat believed that every number of the form 2^(2^n) + 1 was prime. This is the one for n = 5, and Euler found in 1732 that it's divisible by 641. Today FLINT does it in a few millionths of a second.
 
 This program uses only integers, fractions and decimals: the lab runs all of it in the browser.
 
@@ -201,7 +202,7 @@ Who does the calculations in each language (checked with Sage 10.8, Python 3.13 
 |---|---|---|---|
 | Big integers | GMP | Python's `int`, with its own arithmetic | `BigInt`, with GMP 6.3.0 |
 | High-precision decimals | MPFR | `mpmath`, written in Python | `BigFloat`, with MPFR 4.2.2 |
-| Factoring 2³² + 1 | `factor(2^32 + 1)`, with PARI | `sympy.factorint(2**32 + 1)` gives `{641: 1, 6700417: 1}` | `factor(ZZ(2)^32 + 1)`, with Nemo, gives `641 * 6700417` |
+| Factoring 2³² + 1 | `factor(2^32 + 1)`, with FLINT | `sympy.factorint(2**32 + 1)` gives `{641: 1, 6700417: 1}` | `factor(ZZ(2)^32 + 1)`, with Nemo, gives `641 * 6700417` |
 | Is 2¹²⁷ − 1 prime? | `is_prime(2^127 - 1)`, with PARI | `sympy.isprime(2**127 - 1)` gives `True` | `is_prime(ZZ(2)^127 - 1)` gives `true` |
 | Who is underneath | PARI, GMP, FLINT, Maxima… | nobody: SymPy and mpmath are pure Python | Nemo is a layer on top of FLINT |
 
@@ -211,7 +212,7 @@ Who does the calculations in each language (checked with Sage 10.8, Python 3.13 
 ## Connections
 
 - In chapter 8, `integrate` went through Maxima, and `numerical_integral` went through the GSL. Here you've seen the Maxima behind it, and another one, separate.
-- In chapter 17, `is_prime` and `factor` came from PARI. Here you've talked to it without Sage in between.
+- In chapter 17, PARI was behind `is_prime` and `fibonacci`. Here you've talked to it without Sage in between.
 - In chapter 18, `roots(AA)` gave the exact real roots of a polynomial in one variable. `variety(AA)` does the same for a system in several.
 - In chapter 20, GAP already calculated the order of the symmetry group of the Petersen graph.
 - In chapters 21 and 22, each element had a parent. PARI's objects don't have one, and the parent of Maxima, GAP and Singular objects is the interface: that is why you have to convert them to get back.
@@ -248,7 +249,7 @@ How do you write those examples that check themselves? How do you use Sage in a 
 
 ## Answers
 
-1. `274177 * 67280421310721`. PARI calculates it, like `factor(a)` in section 1.
+1. `274177 * 67280421310721`. This time PARI calculates it, and not FLINT as in section 1: the number has 20 digits and no longer fits in a 64-bit integer.
 2. `1`. GP has no `True` or `False`: true is 1, and false is 0. When you call `isprime` as a method from Python, cypari2 converts the result into a `bool`.
 3. `15`, of type `Gen`: the result stays in PARI. To get back to Sage, `ZZ(5 + pari(10))`.
 4. `2*cos(x)*sin(x)`.

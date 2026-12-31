@@ -9,16 +9,16 @@ subtitle: Un proyecto guiado, paso a paso. Cifrar un mensaje con lo que ya sabes
 
 ## El proyecto
 
-Vamos a construir un sistema de cifrado de verdad: **RSA**, el que protege las conexiones seguras de internet, a escala de aula. Cada paso es un programa corto que se puede ejecutar y mirar por dentro. Al final:
+Vamos a construir un sistema de cifrado de verdad: **RSA**, uno de los que protegen las conexiones seguras de internet, a escala de aula. Cada paso es un programa corto que se puede ejecutar y mirar por dentro. Al final:
 
 - el mensaje «HOLA AULA» se convierte en el número `13435327208462900899669939372700824025459`;
 - quien tiene la llave privada lo devuelve a «HOLA AULA»;
 - y quien no la tiene, si los primos son pequeños, la saca con `factor`.
 
-Lo que hace falta ya está en el libro:
+Casi todo lo que hace falta ya está en el libro:
 
 - `gcd`, `inverse_mod` y `power_mod`, del capítulo 17;
-- `next_prime` y `factor`, de los capítulos 17 y 24;
+- `factor`, de los capítulos 17 y 24, y `next_prime`, que se estrena aquí;
 - los doctests, del capítulo 25.
 
 ## La idea de RSA
@@ -54,7 +54,7 @@ e*d % phi
 ```
 
 - `n` vale `3233` y `phi` vale `3120`.
-- `gcd(e, phi)` escribe `1`: 17 y 3120 no tienen ningún divisor común, así que 17 sirve.
+- `gcd(e, phi)` escribe `1`: 17 y 3120 no tienen más divisor común que el 1, así que 17 sirve.
 - `d = inverse_mod(e, phi)` vale `2753`.
 - `e*d % phi` escribe `1`: 17 · 2753 = 46801 = 15 · 3120 + 1.
 
@@ -83,7 +83,7 @@ for m in [65, 7, 3000]:
 - 7 se cifra en `2369`, y 3000 en `1780`. Los dos vuelven.
 - El número cifrado no se parece en nada al original: 7 se convierte en 2369, mucho mayor, y 3000 en 1780, menor.
 
-`power_mod` no calcula 65¹⁷ entero, que tiene 31 cifras, ni 2790²⁷⁵³, que tendría casi 9500. Eleva al cuadrado y reduce módulo *n* a cada paso, como en el capítulo 17.
+`power_mod`, la función del capítulo 17, no calcula 65¹⁷ entero, que tiene 31 cifras, ni 2790²⁷⁵³, que tendría casi 9500. Eleva al cuadrado y reduce módulo *n* a cada paso.
 
 **Comprueba:** un número mayor o igual que *n* no vuelve. Lo verás en el reto 6.
 
@@ -243,7 +243,7 @@ Con el archivo guardado como `rsa_aula.py`, `sage -t rsa_aula.py` escribe, entre
 All tests passed!
 ```
 
-**Comprueba:** si alguien cambia el alfabeto, o el orden de *p* y *q* en una fórmula, `sage -t` lo dice en el acto.
+**Comprueba:** si alguien cambia el alfabeto, o se equivoca en una fórmula, `sage -t` lo dice en el acto.
 
 ::::{div}
 :class: afondo
@@ -269,11 +269,11 @@ power_mod(c, d, n)
 {"archivo":"datos/trazas/26-rsa-6.json","config":{"titulo":"Sin la llave privada","etiqueta":"factor(n) · φ · d · el mensaje","idea":"factor(n) da 999983 · 1000003. Con p y q se calcula φ, y con φ, la llave privada d, igual que en el paso 1. El mensaje sale: 302630, que es SOS.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true}}
 ```
 
-- `factor(n)` escribe `999983 * 1000003`, y lo calcula **PARI**.
+- `factor(n)` escribe `999983 * 1000003`, y lo calcula **FLINT**, porque *n* solo tiene 12 cifras.
 - Con *p* y *q*, `d` sale igual que en el paso 1: vale `83020476125`.
 - `power_mod(c, d, n)` escribe `302630`: 30, 26 y 30 son S, O y S. «SOS».
 
-Toda la seguridad de RSA está en `factor`. Estos son los tiempos que tarda PARI en factorizar *n* = *p*·*q*, con *p* y *q* los primeros primos después de 10^*k* y de 3 · 10^*k*, medidos en el ordenador de trabajo:
+Toda la seguridad de RSA está en `factor`. Con números más grandes, como los de esta tabla, trabaja PARI. Estos son los tiempos que tarda en factorizar *n* = *p*·*q*, con *p* y *q* los primeros primos después de 10^*k* y de 3 · 10^*k*, medidos en el ordenador de trabajo:
 
 | Cifras de *n* | 21 | 31 | 41 | 51 | 61 | 71 |
 |---|---|---|---|---|---|---|
@@ -304,7 +304,7 @@ RSA con lo que trae cada lenguaje (comprobado con Sage 10.8, Python 3.13 con Sym
 | Inverso de *e* módulo φ | `inverse_mod(17, 3120)` da `2753` | `pow(17, -1, 3120)` da `2753` | `invmod(17, 3120)` da `2753` |
 | Sin inverso | `ZeroDivisionError` | `ValueError: base is not invertible for the given modulus` | `DomainError` |
 | Siguiente primo | `next_prime(10^20)` | `sympy.nextprime(10**20)` | `nextprime(big(10)^20)` |
-| Factorizar 999985999949 | `999983 * 1000003` (PARI) | `sympy.factorint` da `{999983: 1, 1000003: 1}` | `factor` (Primes.jl) da `999983 => 1, 1000003 => 1` |
+| Factorizar 999985999949 | `999983 * 1000003` (FLINT) | `sympy.factorint` da `{999983: 1, 1000003: 1}` | `factor` (Primes.jl) da `999983 => 1, 1000003 => 1` |
 
 **Trampa de Julia:** `10^20` no cabe en un `Int64`, y `nextprime(10^20)` trabajaría con un número que ha dado la vuelta. Hay que escribir `big(10)^20`.
 :::
@@ -313,7 +313,7 @@ RSA con lo que trae cada lenguaje (comprobado con Sage 10.8, Python 3.13 con Sym
 
 - En el capítulo 17, el pequeño teorema de Fermat decía que *a*^(*p* − 1) ≡ 1 (mod *p*), y `power_mod` y `inverse_mod` hacían las cuentas. RSA es Fermat con dos primos: el teorema de Euler.
 - En el capítulo 17, `inverse_mod` salía de Bézout. Aquí fabrica la llave privada.
-- En el capítulo 24, `factor` era cosa de PARI. Aquí, PARI es el atacante.
+- En el capítulo 24, PARI factorizó 2⁶⁴ + 1. Aquí, con los números grandes, PARI es el atacante.
 - En el capítulo 25, los doctests comprobaban una función. Aquí comprueban el proyecto entero.
 
 ## La grieta

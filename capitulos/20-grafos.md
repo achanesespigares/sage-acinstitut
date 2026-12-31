@@ -141,7 +141,7 @@ P.spanning_trees_count()
 - `A` es una matriz de 10×10 de enteros, en `Mat(10×10, ZZ)`. `A2 = A^2` y `A3 = A2*A` las calcula **FLINT**, como las matrices de enteros del capítulo 12.
 - La casilla (*i*, *j*) de `A^k` cuenta los **caminos de *k* pasos** del vértice *i* al *j*. `A2[0, 0]` escribe `3`: los tres caminos que van del 0 a uno de sus 3 vecinos y vuelven.
 - `A3[0, 1]` escribe `5`: hay 5 caminos de tres pasos del vértice 0 al 1.
-- `p = A.charpoly()` es un polinomio de ZZ[x] de grado 10. Lo calcula **LinBox**, como en el capítulo 16.
+- `p = A.charpoly()` es un polinomio de ZZ[x] de grado 10. Lo calcula **LinBox**, porque la matriz es de ZZ (la del capítulo 16, de QQ, era cosa de FLINT).
 - `p.factor()` escribe `(x - 3) * (x + 2)^4 * (x - 1)^5`. Esta vez lo factoriza **NTL**: para los polinomios de ZZ[x] de grado menor que 30, Sage elige esta biblioteca.
 - Los autovalores son 3, −2 (cuatro veces) y 1 (cinco veces). El 3 es el grado: en un grafo en el que todos los vértices tienen grado *d*, *d* siempre es autovalor.
 - `P.spanning_trees_count()` escribe `2000`. Un **árbol generador** es una forma de quedarse con 9 de las 15 aristas sin cerrar ningún ciclo y sin dejar ningún vértice suelto.
@@ -209,7 +209,7 @@ Hasta aquí, cada valor de Sage llevaba una etiqueta: `ZZ`, `QQ`, `GF(7)`, `QQ[x
 
 ## Ejercicios
 
-1. **Un hexágono.** ¿Qué dan `C = graphs.CycleGraph(6)`, `C.order()` y `C.size()`?
+1. **Un hexágono.** Con `C = graphs.CycleGraph(6)`, ¿qué dan `C.order()` y `C.size()`?
 
 2. **Diez personas.** ¿Qué da `graphs.CompleteGraph(10).size()`? ¿Y la suma de sus grados?
 
@@ -235,7 +235,7 @@ Hasta aquí, cada valor de Sage llevaba una etiqueta: `ZZ`, `QQ`, `GF(7)`, `QQ[x
 3. `True` y `False`: K₄ se puede dibujar sin cruces, como un triángulo con un punto en medio; K₅ no.
 4. `3`, `2` y `3`. Un ciclo par se pinta alternando dos colores; uno impar necesita un tercero.
 5. `16` = 4²: de las 6 aristas de K₄, hay 16 maneras de quedarse con 3 que unan los 4 vértices sin ciclos.
-6. `{'F': 0, 'D': 1, 'E': 1, 'B': 2, 'C': 2, 'A': 3}`: el grafo es simétrico, y A queda a distancia 3 de F.
+6. `{'F': 0, 'D': 1, 'E': 1, 'B': 2, 'C': 2, 'A': 3}`: las aristas van en los dos sentidos, y A queda a distancia 3 de F.
 
 ::::{div}
 :class: afondo

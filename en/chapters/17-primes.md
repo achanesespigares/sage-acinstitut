@@ -24,7 +24,7 @@ How does Sage calculate the gcd, how does it decide whether a number is prime an
 ## The idea
 
 - **`gcd(a, b)`** is the greatest common divisor, and **`xgcd(a, b)`** writes it as a combination of *a* and *b* (Bézout's identity). Internally, they use Euclid's algorithm.
-- **`is_prime(n)`** decides whether *n* is prime, and **`factor(n)`** breaks it down into primes. PARI does both.
+- **`is_prime(n)`** decides whether *n* is prime, and **`factor(n)`** breaks it down into primes. PARI takes care of `is_prime`. For `factor`, it's FLINT if the number has up to about 18 digits, and PARI if it's larger.
 - **`Zmod(n)`** is the set of remainders when dividing by *n*, with their own addition and their own multiplication: **modular** arithmetic. There, 3 + 5 = 1 if you work modulo 7.
 
 ## Building it
@@ -98,7 +98,7 @@ is_prime(fibonacci(83))
 - `f` is the list of the first twenty Fibonacci numbers. By default, `fibonacci(n)` calls the function `fibo` in **PARI**.
 - `p` is `[3, 4, 5, 7, 11, 13, 17, 23, 29]`: the positions *n* where *F*ₙ is prime, up to 30.
 - `fibonacci(19)` prints `4181`, and `factor(fibonacci(19))` prints `37 * 113`: 19 is prime, but *F*₁₉ isn't.
-- `factor(fibonacci(30))` prints `2^3 * 5 * 11 * 31 * 61`.
+- `factor(fibonacci(30))` prints `2^3 * 5 * 11 * 31 * 61`. On both `factor` lines, PARI calculates the Fibonacci number and **FLINT** factors it.
 - `is_prime(fibonacci(83))` prints `True`: *F*₈₃ = 99194853094755497, with 17 digits, is prime.
 
 There is a rule behind this: if *m* divides *n*, *F*ₘ divides *F*ₙ. That is why, if *n* = 15 = 3·5, *F*₁₅ is a multiple of *F*₃ = 2 and of *F*₅ = 5, and it can't be prime. The exception is 4, because *F*₂ = 1 doesn't count as a divisor.
@@ -161,7 +161,7 @@ factor(n)
 
 561 is the first **Carmichael number**: a composite *n* with *a*ⁿ⁻¹ ≡ 1 for **every** *a* that has no factors in common with *n*. A Fermat test with *a* = 2, 5, 7… never catches it. Only an *a* that shares a factor with 561 gives it away, and by then you've already found a divisor.
 
-That is why `is_prime` doesn't use Fermat. It calls the function `isprime` in PARI, which **proves** whether the number is prime, combining several certification algorithms. If you only want a quick test, without a proof, there is `is_pseudoprime(n)`: it uses the Baillie–PSW test, and no composite number is known that fools it. For 561 it also gives `False`.
+That is why `is_prime` doesn't use Fermat. If the number is below 1000, like 561, Sage looks it up in a table of primes, and if it's even, Sage rules it out right away. For the rest, it calls the function `isprime` in PARI, which **proves** whether the number is prime, combining several certification algorithms. If you only want a quick test, without a proof, there is `is_pseudoprime(n)`: it uses the Baillie–PSW test, and no composite number is known that fools it. For 561 it also gives `False`.
 ::::
 
 :::{admonition} The same idea in three languages

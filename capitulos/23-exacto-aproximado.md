@@ -37,7 +37,7 @@ Un número de RR se escribe con 15 cifras, pero eso no quiere decir que las 15 s
 Se suma diez veces 1/10, en QQ, y diez veces 0.1, en RR. Las dos sumas deberían dar 1.
 
 :::{tip} Predice
-Las dos sumas se escriben igual. ¿Las dos son iguales a 1?
+Las dos sumas parecen 1. ¿Las dos son iguales a 1?
 :::
 
 ```{code-cell} sage
@@ -81,17 +81,17 @@ RDF(2).sqrt()
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/23-exacto-aproximado-2.json","config":{"titulo":"RR, RDF y RealField(200)","etiqueta":"precisión · MPFR · el procesador","idea":"RR y RDF guardan 53 bits, pero RR escribe 15 cifras y RDF, 17, como Python. RealField(200) guarda 200 bits. Entre RR y RDF hay coerción en los dos sentidos, así que el resultado acaba en el padre del sumando de la izquierda.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/23-exacto-aproximado-2.json","config":{"titulo":"RR, RDF y RealField(200)","etiqueta":"precisión · MPFR · el procesador","idea":"RR y RDF guardan 53 bits, pero RR escribe 15 cifras y RDF, hasta 17, como Python. RealField(200) guarda 200 bits. Entre RR y RDF hay coerción en los dos sentidos, así que el resultado acaba en el padre del sumando de la izquierda.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `a = RR(1/3)` vale `0.333333333333333`. Lo calcula **MPFR**.
 - `b = RDF(1/3)` vale `0.3333333333333333`. RDF usa los decimales de doble precisión del procesador (`double`, en C): las cuentas las hace el propio procesador, sin ninguna biblioteca.
 - `c = RealField(200)(1/3)` vale `0.33333333333333333333333333333333333333333333333333333333333`, con 200 bits.
-- `RDF.prec()` escribe `53`: RR y RDF guardan los mismos bits. RR escribe 15 cifras y RDF, 17, como el `float` de Python.
+- `RDF.prec()` escribe `53`: RR y RDF guardan los mismos bits. RR escribe 15 cifras y RDF, hasta 17, como el `float` de Python.
 - `a + b` escribe `0.666666666666667`, en RR, y `b + a` escribe `0.6666666666666666`, en RDF. Hay coerción de RR a RDF y de RDF a RR. Cuando hay en los dos sentidos, gana el padre del sumando de la izquierda.
-- `sum([RDF(0.1)]*10)` escribe `0.9999999999999999`. Con 17 cifras, el error del apartado 1 ya se ve.
+- `sum([RDF(0.1)]*10)` escribe `0.9999999999999999`. Con más cifras, el error del apartado 1 ya se ve.
 
-**Trampa:** que RR escriba menos cifras no quiere decir que guarde menos. Los dos guardan 53 bits; RDF escribe las 17 cifras que hacen falta para recuperar el número guardado, y RR, solo 15.
+**Trampa:** que RR escriba menos cifras no quiere decir que guarde menos. Los dos guardan 53 bits; RDF escribe las cifras que hacen falta para recuperar el número guardado (17 como mucho), y RR, solo 15.
 
 ### 3 · Intervalos: dos números en lugar de uno
 
@@ -239,7 +239,7 @@ Al hablar de RR, RDF, RIF y RBF han salido MPFR, el procesador, MPFI y Arb. Ante
 3. `5.?` y `(4.00000000000000, 6.00000000000000)`. La suma de un número entre 1 y 2 y otro entre 3 y 4 está entre 4 y 6. `5.?` quiere decir eso: un 5 cuya última cifra puede variar en una unidad.
 4. `True`: la bola `[1.00000000000000 +/- 4.17e-16]` contiene el 1.
 5. `5.00000000000000` y `True`. 0.5 = 1/2 se escribe exactamente en binario, y sumar 0.5 no redondea nada.
-6. `3.1416`: con 20 bits caben unas 6 cifras.
+6. `3.1416`: con 20 bits caben unas 6 cifras, y Sage enseña 5.
 
 ::::{div}
 :class: afondo

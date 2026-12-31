@@ -51,3 +51,13 @@ round() de un número de Python (da un número de Real Double Field)⟹round() o
 f"«{self._nombre}»"⟹f"“{self._nombre}”"
 : todavía no está en el laboratorio>⟹: not in the lab yet>
 x (la variable simbólica)⟹x (the symbolic variable)
+QQ() con dos valores⟹QQ() with two values
+RR() con dos valores⟹RR() with two values
+f"El método .{nombre}()"⟹f"The method .{nombre}()"
+El resto (%) con un decimal de Python⟹The remainder (%) with a Python decimal
+digits() en una base menor que 2⟹digits() in a base less than 2
+binomial() de una fracción⟹binomial() of a fraction
+inverse_mod() con fracciones⟹inverse_mod() with fractions
+lcm() de fracciones⟹lcm() of fractions
+# nombres de métodos de Sage (sin es el seno)
+=abs additive_order agm algdep algebraic_dependency

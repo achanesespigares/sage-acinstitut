@@ -161,11 +161,11 @@ d = Q.det()
 ```
 
 - `r` vale `1`, exacto.
-- `Q` **se escribe** igual que la matriz exacta, `0.300000000000000` y `0.600000000000000`. Pero 0.1·3 es 0.30000000000000004 por dentro (capítulo 1), y 0.6 no es exactamente su doble.
+- `Q` **se escribe** como si fuera exacta, con `0.300000000000000` y `0.600000000000000`. Pero 0.1·3 es 0.30000000000000004 por dentro (capítulo 1), y 0.6 no es exactamente su doble.
 - `s` vale `2`: para Sage, la segunda fila no es proporcional a la primera.
 - `d` vale `-1.11022302462516e-16`: casi 0, pero no 0.
 
-Con `RR`, Sage cuenta los pivotes de la forma escalonada (en su código, `len(self.pivots())`), y un resto de 10⁻¹⁷ es un número distinto de 0: un escalón más. Julia, en cambio, calcula el rango de una matriz de decimales con otro método (la descomposición en valores singulares) y un **margen de tolerancia**: para la misma matriz, da 1. Ninguno de los dos está mal; son decisiones distintas. Con números exactos, en `QQ`, la pregunta tiene una única respuesta.
+Con `RR`, Sage cuenta los pivotes de la forma escalonada (en su código, `len(self.pivots())`), y un resto de unos 10⁻¹⁶ es un número distinto de 0: un escalón más. Julia, en cambio, calcula el rango de una matriz de decimales con otro método (la descomposición en valores singulares) y un **margen de tolerancia**: para la misma matriz, da 1. Ninguno de los dos está mal; son decisiones distintas. Con números exactos, en `QQ`, la pregunta tiene una única respuesta.
 ::::
 
 :::{admonition} La misma idea en tres lenguajes
@@ -185,7 +185,7 @@ Julia trabaja por defecto con decimales: `A \ b` da `1.0`, no `1`. Para cuentas 
 ## Conexiones
 
 - `solve` del capítulo 10 y `solve_right` resuelven los mismos sistemas: `solve` da ecuaciones con parámetros `r1`, `solve_right` un vector y el núcleo aparte.
-- Las listas de listas son las del capítulo 2; `F[i][j]` es fila *i*, columna *j*.
+- Las listas de listas son listas como las del capítulo 2, una dentro de otra; `F[i][j]` es fila *i*, columna *j*.
 - Las fracciones exactas de `QQ` del capítulo 1 evitan que el rango mienta, como en el A fondo.
 - El núcleo `right_kernel` es un espacio vectorial, como las soluciones del muelle del capítulo 11: todas las soluciones de *B*·*x* = 0 son múltiplos de *k*.
 

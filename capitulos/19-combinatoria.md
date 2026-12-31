@@ -49,7 +49,7 @@ for n in [1..5]:
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/19-combinatoria-1.json","config":{"titulo":"Cada número, la suma de los dos de arriba","etiqueta":"triángulo de Pascal · listas","idea":"Las filas salen una tras otra: [1, 1], [1, 2, 1], [1, 3, 3, 1], [1, 4, 6, 4, 1] y [1, 5, 10, 10, 5, 1]. Sus restos módulo 5 son [1, 0, 0, 0, 0, 1]: los del medio son múltiplos de 5.","columnas":["n","fila"],"fila_en":"cada_linea","mostrar_tipos":true}}
+{"archivo":"datos/trazas/19-combinatoria-1.json","config":{"titulo":"Cada número, la suma de los dos de arriba","etiqueta":"triángulo de Pascal · listas","idea":"Las filas salen una tras otra: [1, 1], [1, 2, 1], [1, 3, 3, 1], [1, 4, 6, 4, 1] y [1, 5, 10, 10, 5, 1]. Los restos de la última fila módulo 5 son [1, 0, 0, 0, 0, 1]: los números del medio son múltiplos de 5.","columnas":["n","fila"],"fila_en":"cada_linea","mostrar_tipos":true}}
 ```
 
 - En la primera vuelta, `[1..0]` está vacía: la fila 1 es solo `[1, 1]`.

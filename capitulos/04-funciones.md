@@ -168,7 +168,7 @@ En Julia, `f(x) = x^2 + 1` es una función normal del lenguaje: la misma línea 
 ## Conexiones
 
 - Las funciones simbólicas son las que derivarás e integrarás en la parte II: `diff(f, x)` y `integral(f, x)` trabajan con la fórmula, no con un programa.
-- Las funciones de Python, con `def`, son las que escribirás para los algoritmos de las partes III y IV: Gauss paso a paso, el algoritmo de Euclides, RSA.
+- Las funciones de Python, con `def`, son las que escribirás para tus propias cuentas: la pendiente de una secante, las sumas de Riemann y, en los proyectos, RSA.
 - La composición *f* ∘ *u* volverá con la regla de la cadena, en el capítulo de derivadas.
 
 ## La grieta
@@ -215,7 +215,7 @@ Ya tienes funciones: `f(x) = x^2 + 1` da `f(2) = 5`, `f(3) = 10`, `f(4) = 17`…
 1. `5` y `0`, los dos en `SR`: los resultados de una función simbólica siempre son expresiones.
 2. `'__tmp__=var("x"); f = symbolic_expression(Integer(3)*x - Integer(1)).function(x)'`.
 3. `8` en `ZZ`, `8/27` en `QQ` y `x^3` en `SR`. El padre lo decide lo que entra.
-4. `10` y `2*x + 2`. Pynac junta la expresión en cuanto la construye.
+4. `10` y `2*x + 2`. Pynac multiplica por 2 los dos sumandos en cuanto construye la expresión.
 5. `6`, en `SR`. El preparador ha escrito `var("b,h")`, así que `b` es ahora la variable simbólica `b`, y lo que guardara antes se ha perdido. `A` se escribe `(b, h) |--> 1/2*b*h`.
 6. `a` vale `4`: `g(5) = 2` y `f(2) = 4`. `b` vale `22`: `f(5) = 25` y `g(25) = 22`. Los dos en `SR`, y el orden importa: *f* ∘ *g* no es *g* ∘ *f*.
 

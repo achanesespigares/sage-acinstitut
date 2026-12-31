@@ -176,7 +176,7 @@ Z.category()
 - `Z in Fields()` escribe `True`: para responder, Sage comprueba si 11 es primo.
 - La segunda vez, `Z.category()` empieza por `Join of Category of finite enumerated fields`. Sage se ha apuntado lo que ha descubierto: en su código, si el orden es primo, `is_field` llama a `_refine_category_(Fields())`. Ahora `Zmod(11)` está en la categoría de los cuerpos finitos.
 
-Como cada padre es único, lo apuntado vale para toda la sesión: cualquier `Zmod(11)` que se escriba después ya sale como cuerpo. Por eso este programa usa el 11 y no el 7: en el capítulo 17 ya se trabajó con `Zmod(7)`, y Sage ya sabía que era un cuerpo.
+Como cada padre es único, lo apuntado vale mientras ese padre exista: cualquier `Zmod(11)` que escribas mientras tengas `Z` ya sale como cuerpo. Por eso este programa usa el 11 y no el 7: en el capítulo 17 ya se trabajó con `Zmod(7)` y, en la misma sesión, Sage ya sabría que es un cuerpo.
 
 Con `GF(11)` no hace falta: se construye ya como cuerpo. Por eso, cuando se trabaja con un primo, es mejor `GF(p)` que `Zmod(p)`. Con `Zmod(9)`, la respuesta es `False`, porque 3·3 = 9 = 0 y 3 no tiene inverso (ejercicio 8).
 ::::

@@ -47,7 +47,7 @@ Así se usa:
 - En **Memoria** aparece cada variable con la etiqueta de su **padre**, el conjunto de números al que pertenece. `a` vale 1024 y vive en `ZZ`, los enteros. `b` vale 1024/3 y vive en `QQ`, los racionales: Sage no redondea, guarda la fracción exacta. `c` vive en `RR`, los reales con 53 bits de precisión, que es como Sage llama a los decimales. Si dejas el dedo o el ratón sobre la etiqueta, aparece el nombre completo del padre: *Integer Ring*, *Rational Field*… Lo que acaba de cambiar se resalta en vino.
 - Una etiqueta gris, como la de `n`, avisa de que ese valor **no es de Sage, sino de Python**. `len()` es una función de Python y devuelve un `int` de Python, no un entero de Sage. Casi siempre da igual, pero a veces no, y entonces conviene verlo.
 - El recuadro **El preparador de Sage la reescribe así** enseña lo que Sage hace con tu línea antes de ejecutarla. Sage es Python por dentro, y Python no entiende `2^10` como una potencia ni `1/3` como una fracción. Así que Sage traduce: `2^10` pasa a `Integer(2)**Integer(10)` y `0.5` pasa a `RealNumber('0.5')`.
-- El recuadro **Quién hace el cálculo** dice qué programa de dentro de Sage ha trabajado en esa línea: GMP con los enteros y las fracciones, MPFR con los decimales, PARI al factorizar, Maxima al integrar… Solo aparece cuando se puede asegurar. Si no, no se inventa.
+- El recuadro **Quién hace el cálculo** dice qué programa de dentro de Sage ha trabajado en esa línea: GMP con los enteros y las fracciones, MPFR con los decimales, FLINT al factorizar un entero, Maxima al integrar… Solo aparece cuando se puede asegurar. Si no, no se inventa.
 - Las variables **locales** de una función se ven en su propio marco, y desaparecen al terminar la llamada.
 - Cuando el programa evalúa una condición, la ves en tres tiempos: la expresión, la expresión con los valores de ese momento y el resultado (`True` o `False`).
 - La **tabla de traza** se rellena sola, una fila por línea o por vuelta del bucle.
@@ -58,4 +58,4 @@ Los programas se ejecutan como en la consola de Sage, la ventana donde se escrib
 
 ## La misma idea en tres lenguajes
 
-En algunos capítulos hay un recuadro con el mismo problema resuelto en Sage, en Python con SymPy y en Julia con Symbolics. Sirve para ver qué es propio de Sage y qué es común a todos, y conecta este libro con los otros de la colección.
+A partir del siguiente, todos los capítulos tienen un recuadro con el mismo problema resuelto en Sage, en Python (en la mayoría, con SymPy) y en Julia (a veces, con Symbolics). Sirve para ver qué es propio de Sage y qué es común a todos, y conecta este libro con los otros de la colección.

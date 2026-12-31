@@ -180,7 +180,7 @@ H.jordan_form()
 
 A perturbation of 10⁻²⁰ in one entry moves the eigenvalues by 10⁻¹⁰, its **square root**: a far bigger change. And it changes the whole Jordan form, from a block [2 1; 0 2] to a diagonal matrix. The Jordan form isn't continuous: it can't be calculated with decimals, because any rounding can change it. That is why Sage refuses with RR and leaves it for exact rings.
 
-Other programs don't detect the Jordan form, but they don't escape the problem either. Julia (and Sage with `RDF`) use LAPACK, which doesn't go through the polynomial: with *G* they get 1.9999999999 and 2.0000000001 right. But with the matrix *M* from section 4, whose Jordan form really is a single block, they give two different eigenvalues, 1.9999999789265754 and 2.000000021073424, and two almost parallel eigenvectors. With decimals, you can't tell a Jordan matrix from an almost-Jordan matrix.
+Programs that work with decimals don't detect the Jordan form, and they don't escape the problem either. Julia (and Sage with `RDF`) use LAPACK, which doesn't go through the polynomial: with *G* they get 1.9999999999 and 2.0000000001 right. But with the matrix *M* from section 4, whose Jordan form really is a single block, they give two different eigenvalues, 1.9999999789265754 and 2.000000021073424, and two almost parallel eigenvectors. With decimals, you can't tell a Jordan matrix from an almost-Jordan matrix.
 ::::
 
 :::{admonition} The same idea in three languages

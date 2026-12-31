@@ -34,7 +34,7 @@ PISTAS = {
 }
 SINTAXIS = [
     ("expected ':'", "falta «:» al final de la línea"),
-    ("expected an indented block", "después de esta línea falta un bloque con sangría"),
+    ("expected an indented block", "aquí falta un bloque con sangría"),
     ("unexpected indent", "esta línea tiene una sangría que sobra"),
     ("unindent does not match", "la sangría no coincide con la de las líneas de arriba"),
     ("unterminated string", "faltan las comillas de cierre"),

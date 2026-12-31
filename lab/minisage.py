@@ -14,12 +14,15 @@ NoEnElLaboratorio, con el aviso de probarlo en Sage real.
 import builtins as _builtins
 import json
 import math
+import sys
+from decimal import Decimal
 from fractions import Fraction
 from pathlib import Path
 
 import preparse_sage
 
 preparse = preparse_sage.preparse
+sys.set_int_max_str_digits(0)                    # Python no escribe enteros de más de 4300 cifras; Sage, sí (2^20000)
 
 
 class NoEnElLaboratorio(Exception):
@@ -36,6 +39,8 @@ def no_lo_se(que):
 
 # ── Padres ────────────────────────────────────────────────────────────────────────────────
 class Padre:
+    _es_anillo = True                           # para la etiqueta del trazador (padre_de)
+
     def __init__(self, nombre, corto):
         self._nombre, self._corto = nombre, corto
 
@@ -102,9 +107,9 @@ class EnterosZZ(Padre):
 
 
 class RacionalesQQ(Padre):
-    def __call__(self, v=0, d=None):
-        if d is not None:
-            return Rational(Fraction(int(ZZ(v)), int(ZZ(d))))
+    def __call__(self, v=0, base=None):
+        if base is not None:                      # en Sage, el segundo valor es la base, no un denominador
+            no_lo_se("QQ() con dos valores")
         if isinstance(v, Rational):
             return v
         if isinstance(v, (Integer, int, bool)):
@@ -112,20 +117,47 @@ class RacionalesQQ(Padre):
         if isinstance(v, RealNumber):
             if v._x != v._x or v._x in (math.inf, -math.inf):
                 raise TypeError("unable to convert to a rational")
-            return Rational(Fraction(v._x))
+            return Rational(_racional_mas_sencillo(v._x))
         if isinstance(v, str):
             return Rational(Fraction(v.strip()))
         no_lo_se(f"QQ({type(v).__name__})")
 
 
+def _mas_sencillo_entre(a, b, con_extremos):
+    """La fracción de denominador más pequeño entre a y b, con 0 < a < b."""
+    k = math.floor(a)
+    if k == a and con_extremos:
+        return Fraction(k)
+    if k + 1 < b or (con_extremos and k + 1 == b):
+        return Fraction(k + 1)
+    if k == a:                                   # sin el extremo a, que es entero: k + 1/m, con la menor m que cabe
+        return k + Fraction(1, math.floor(1 / (b - k)) + 1)
+    return k + 1 / _mas_sencillo_entre(1 / (b - k), 1 / (a - k), con_extremos)
+
+
+def _racional_mas_sencillo(x):
+    """simplest_rational de Sage: el racional más sencillo de los que se redondean al decimal x (0.1 → 1/10)."""
+    if x == math.floor(x):
+        return Fraction(x)
+    y, par = abs(x), _builtins.round(math.frexp(x)[0] * 2 ** 53) % 2 == 0
+    antes, despues = Fraction(math.nextafter(y, 0)), Fraction(math.nextafter(y, math.inf))
+    r = _mas_sencillo_entre((antes + Fraction(y)) / 2, (Fraction(y) + despues) / 2, par)
+    return r if x > 0 else -r
+
+
 class RealesRR(Padre):
-    def __call__(self, v=0):
+    def __call__(self, v=0, base=None):
+        if base is not None:
+            no_lo_se("RR() con dos valores")
         if isinstance(v, RealNumber):
             return v
-        if isinstance(v, (Integer, Rational)):
-            return RealNumber._de(float(v._valor_exacto()))
-        if isinstance(v, (int, float, bool)):
-            return RealNumber._de(float(v))
+        if isinstance(v, (Integer, Rational, int, float, bool)):
+            exacto = v._valor_exacto() if isinstance(v, Elemento) else v
+            try:
+                x = float(exacto)
+            except OverflowError:
+                x = math.inf
+            return RealNumber._de(x, exacto)
         if isinstance(v, str):
             return RealNumber(v)
         no_lo_se(f"RR({type(v).__name__})")
@@ -143,6 +175,24 @@ def parent(x):
     if callable(p):
         return p()
     return type(x)
+
+
+# ── El hash de los números, como en Sage ──────────────────────────────────────────────────
+# Decide el orden en que se escribe un conjunto. Pyodide es de 32 bits, y su hash() daría otro orden: aquí se
+# calcula el de 64 bits de Sage y se guardan los de abajo, que son los que usa Python para colocar.
+_P_HASH = 2 ** 61 - 1
+
+
+def _hash_entero(n):                             # mpz_pythonhash: como hash(n), sin cambiar el -1 por -2
+    h = abs(n) % _P_HASH
+    return -h if n < 0 else h
+
+
+def _hash_64(h):
+    bits = sys.hash_info.width
+    h %= 2 ** bits
+    h -= 2 ** bits if h >= 2 ** (bits - 1) else 0
+    return -2 if h == -1 else h
 
 
 # ── Elementos ─────────────────────────────────────────────────────────────────────────────
@@ -220,12 +270,15 @@ class _Operaciones(Elemento):
     def __floordiv__(self, o): return self._opera(o, "//")
     def __rfloordiv__(self, o): return self._opera(o, "//", True)
     def __mod__(self, o): return self._opera(o, "%")
-    def __rmod__(self, o): return self._opera(o, "%", True)
+    def __rmod__(self, o): return self._opera(o, "%", True) if not isinstance(o, float) else self._resto_de_float(o)
     def __divmod__(self, o): return (self._opera(o, "//"), self._opera(o, "%"))
-    def __rdivmod__(self, o): return (self._opera(o, "//", True), self._opera(o, "%", True))
+    def __rdivmod__(self, o): return (self._opera(o, "//", True), self.__rmod__(o))
+
+    def _resto_de_float(self, o):                 # 7.5r % 2: cuenta de Python si el número de Sage es un entero
+        return o % float(self) if isinstance(self, Integer) else _resto_float(o, self)
 
     def _compara(self, otro):
-        if isinstance(otro, float) and not isinstance(self, RealNumber):
+        if isinstance(otro, float):
             otro = RealNumber._de(otro)
         o = _eleva(otro) if not isinstance(otro, Elemento) else otro
         if o is None:
@@ -267,9 +320,21 @@ class _Operaciones(Elemento):
     numerical_approx = n
     N = n
 
+    _METODOS_PENDIENTES = frozenset()             # los que Sage tiene y el laboratorio no (al final del archivo)
+
+    def __getattr__(self, nombre):                # solo llega aquí lo que la clase no tiene
+        clase = type(self)
+        if nombre in clase._METODOS_PENDIENTES:
+            no_lo_se(f"El método .{nombre}()")
+        raise AttributeError(f"'{clase.__module__}.{clase.__name__}' object has no attribute '{nombre}'")
+
+
+def _resto_float(a, b):
+    no_lo_se("El resto (%) con un decimal de Python")
+
 
 _OPS_FLOAT = {"+": lambda a, b: a + b, "-": lambda a, b: a - b, "*": lambda a, b: a * b,
-              "/": lambda a, b: a / b, "//": lambda a, b: a // b, "%": lambda a, b: a % b}
+              "/": lambda a, b: a / b, "//": lambda a, b: a // b, "%": _resto_float}
 
 
 class Integer(_Operaciones):
@@ -291,7 +356,7 @@ class Integer(_Operaciones):
             n = int(ZZ(n))
         elif isinstance(n, float):
             if n != math.floor(n):
-                raise TypeError("Cannot convert non-integral float to integer")
+                raise TypeError("cannot convert non-integral float to integer")
             n = int(n)
         self._n = int(n)
 
@@ -320,7 +385,7 @@ class Integer(_Operaciones):
         return self._n
 
     def __hash__(self):
-        return hash(self._n)
+        return _hash_64(_hash_entero(self._n))
 
     def parent(self):
         return ZZ
@@ -365,7 +430,7 @@ class Integer(_Operaciones):
         no_lo_se("Elevar un entero a una fracción cuando la raíz no es exacta (es simbólica)")
 
     def __rpow__(self, b):
-        if isinstance(b, int):                    # un int de Python elevado a un entero de Sage: cuenta de Python
+        if isinstance(b, (int, float)):           # un número de Python elevado a un entero de Sage: cuenta de Python
             return b ** self._n
         o = _eleva(b)
         if o is None:
@@ -427,17 +492,17 @@ class Integer(_Operaciones):
         return [Integer(d) for d in todos]
 
     def digits(self, base=10):
-        n, b = abs(self._n), int(base)
-        if n == 0:
-            return []
+        n, b, signo = abs(self._n), int(base), -1 if self._n < 0 else 1
+        if b < 2:
+            no_lo_se("digits() en una base menor que 2")
         r = []
         while n:
             n, c = divmod(n, b)
-            r.append(Integer(c))
+            r.append(Integer(signo * c))          # las cifras de -30 son [0, -3]
         return r
 
     def ndigits(self, base=10):
-        return Integer(len(self.digits(base))) if self._n else Integer(1)
+        return Integer(len(self.digits(base)))
 
     def factorial(self):
         if self._n < 0:
@@ -479,7 +544,7 @@ class Integer(_Operaciones):
         return True
 
     def nbits(self):
-        return Integer(abs(self._n).bit_length())
+        return abs(self._n).bit_length()          # un int de Python, como en Sage
 
     def binary(self):
         return format(self._n, "b")
@@ -487,6 +552,8 @@ class Integer(_Operaciones):
     def str(self, base=10):
         if int(base) == 10:
             return str(self._n)
+        if not 2 <= int(base) <= 36:
+            no_lo_se("Escribir un entero en esa base")
         return _en_base(self._n, int(base))
 
 
@@ -496,13 +563,15 @@ class Rational(_Operaciones):
     _rango = 1
     __slots__ = ("_q",)
 
-    def __init__(self, q=0, d=None):
-        if d is not None:
-            q = Fraction(int(ZZ(q)), int(ZZ(d)))
-        elif isinstance(q, Rational):
+    def __init__(self, q=0, base=None):
+        if base is not None:                      # en Sage, el segundo valor es la base, no el denominador
+            no_lo_se("Rational() con dos valores")
+        if isinstance(q, Rational):
             q = q._q
         elif isinstance(q, Integer):
             q = Fraction(q._n)
+        elif isinstance(q, RealNumber):
+            q = QQ(q)._q
         elif isinstance(q, str):
             q = Fraction(q.strip())
         self._q = Fraction(q)
@@ -526,11 +595,26 @@ class Rational(_Operaciones):
 
     __str__ = __repr__
 
-    def __hash__(self):
-        return hash(self._q)
+    def __index__(self):                          # range(4/2), lista[4/2]
+        if self._q.denominator != 1:
+            raise TypeError(f"unable to convert rational {self} to an integer")
+        return self._q.numerator
+
+    def __hash__(self):                           # mpq_pythonhash
+        return _hash_64(_hash_entero(self._q.numerator) + (_hash_entero(self._q.denominator) - 1) * 7461864723258187525)
 
     def parent(self):
         return QQ
+
+    def __rmul__(self, o):
+        if isinstance(o, (str, list, tuple)):     # en Sage, '*' * (6/2) es un error aunque 6/2 valga 3
+            raise TypeError(f"unsupported operand parent(s) for *: '{type(o)}' and 'Rational Field'")
+        return self._opera(o, "*", True)
+
+    def __format__(self, spec):                   # f"{7/2:.2f}" es un error en Sage; f"{n(7/2):.2f}", no
+        if spec:
+            raise TypeError("unsupported format string passed to sage.rings.rational.Rational.__format__")
+        return str(self)
 
     def _op_mismo(self, b, op):
         x, y = self._q, b._q
@@ -544,7 +628,7 @@ class Rational(_Operaciones):
         if op == "//":
             if y == 0:
                 raise ZeroDivisionError("rational division by zero")
-            return Integer(x // y)
+            return Rational(x / y)                # QQ es un cuerpo: ahí // es la división exacta (7/2 // 1 = 7/2)
         if op == "%":
             no_lo_se("El resto (%) de una fracción")
         raise TypeError(op)
@@ -568,6 +652,8 @@ class Rational(_Operaciones):
         no_lo_se("Elevar una fracción a una fracción cuando la raíz no es exacta (es simbólica)")
 
     def __rpow__(self, b):
+        if isinstance(b, float):
+            return b ** float(self._q)
         o = _eleva(b)
         if o is None:
             return NotImplemented
@@ -617,10 +703,13 @@ class RealNumber(_Operaciones):
         self._comprueba()
 
     @classmethod
-    def _de(cls, x):
+    def _de(cls, x, exacto=0):
+        """El decimal x. Si sale 0 y el valor exacto no lo es, en un double no cabe algo que en Sage sí."""
         r = cls.__new__(cls)
         r._x = float(x)
         r._comprueba()
+        if r._x == 0 and exacto != 0:
+            no_lo_se("Un decimal tan pequeño")
         return r
 
     @classmethod
@@ -646,8 +735,13 @@ class RealNumber(_Operaciones):
     def __float__(self):
         return self._x
 
-    def __hash__(self):
-        return hash(self._x)
+    def __format__(self, spec):                   # como real_mpfr: da formato a lo que se escribe, con sus 15 cifras
+        return format(Decimal(repr(self)), spec) if spec else repr(self)
+
+    def __hash__(self):                           # el del double: numerador entre denominador, módulo 2^61 - 1
+        a, b = self._x.as_integer_ratio()
+        h = abs(a) * pow(b, -1, _P_HASH) % _P_HASH
+        return _hash_64(-h if a < 0 else h)
 
     def __bool__(self):
         return self._x != 0
@@ -664,11 +758,11 @@ class RealNumber(_Operaciones):
         x, y = self._x, b._x
         if op == "+": return RealNumber._de(x + y)
         if op == "-": return RealNumber._de(x - y)
-        if op == "*": return RealNumber._de(x * y)
+        if op == "*": return RealNumber._de(x * y, x and y)
         if op == "/":
             if y == 0:
                 no_lo_se("Dividir un decimal entre cero (Sage da ±infinity)")
-            return RealNumber._de(x / y)
+            return RealNumber._de(x / y, x)
         if op in ("//", "%"):
             no_lo_se(f"El operador {op} con decimales")
         raise TypeError(op)
@@ -681,16 +775,24 @@ class RealNumber(_Operaciones):
     def __pow__(self, e, mod=None):
         if mod is not None:
             no_lo_se("Una potencia modular de un decimal")
-        if isinstance(e, (Integer, int)) and not isinstance(e, bool):
-            return RealNumber._de(self._x ** int(e))
-        if isinstance(e, (Rational, RealNumber, float)):
+        if isinstance(e, (Integer, int)):
+            e = int(e)
+        elif isinstance(e, (Rational, RealNumber, float)):
             if self._x < 0:
                 no_lo_se("Elevar un decimal negativo a algo que no es entero (da un complejo)")
-            return RealNumber._de(self._x ** float(e))
-        return NotImplemented
+            e = float(e)
+        else:
+            return NotImplemented
+        if self._x == 0 and e < 0:
+            no_lo_se("Dividir un decimal entre cero (Sage da ±infinity)")
+        try:
+            r = self._x ** e
+        except OverflowError:
+            r = math.inf
+        return RealNumber._de(r, self._x)
 
     def __rpow__(self, b):
-        o = _eleva(b)
+        o = RealNumber._de(b) if isinstance(b, float) else _eleva(b)
         if o is None:
             return NotImplemented
         return RR(o) ** self
@@ -771,6 +873,14 @@ class Factorization:
         return " * ".join(trozos) if trozos else "1"
 
     __str__ = __repr__
+
+    def __eq__(self, o):
+        if not isinstance(o, Factorization):
+            return NotImplemented
+        return self._pares == o._pares and self._unidad == o._unidad
+
+    def __hash__(self):
+        return hash((self._unidad, tuple(self._pares)))
 
     def __iter__(self):
         return iter(self._pares)
@@ -878,10 +988,13 @@ def _entero(x, que):
 def factor(n, *args, **kw):
     if args or kw:
         no_lo_se("factor() con opciones")
-    return _entero(n, "factor() de algo que no es un entero").factor()
+    f = _entero(n, "factor() de algo que no es un entero").factor()
+    return Factorization(f._pares, f._unidad) if isinstance(n, Rational) else f
 
 
 def is_prime(n):
+    if isinstance(n, Rational):                   # QQ es un cuerpo: ahí ningún número es primo, ni el 4/2
+        return False
     return _entero(n, "is_prime() de algo que no es un entero").is_prime()
 
 
@@ -890,19 +1003,36 @@ def next_prime(n):
 
 
 def previous_prime(n):
-    return _entero(n, "previous_prime() de algo que no es un entero").previous_prime()
+    n = _entero(n, "previous_prime() de algo que no es un entero")
+    if n._n <= 2:
+        raise ValueError("no previous prime")
+    return n.previous_prime()
 
 
 def divisors(n):
     return _entero(n, "divisors() de algo que no es un entero").divisors()
 
 
+def _como(r, *datos):
+    """Un entero de Sage; si todos los datos eran int de Python, un int, como en Sage."""
+    return int(r) if all(type(d) is int for d in datos) else Integer(r)
+
+
 def factorial(n):
-    return _entero(n, "factorial() de algo que no es un entero").factorial()
+    return _como(_entero(n, "factorial() de algo que no es un entero").factorial(), n)
 
 
 def binomial(n, k):
-    return Integer(math.comb(int(_entero(n, "binomial()")), int(_entero(k, "binomial()"))))
+    if isinstance(n, Rational):
+        no_lo_se("binomial() de una fracción")
+    a, b = int(_entero(n, "binomial()")), int(_entero(k, "binomial()"))
+    if b < 0:
+        r = 0
+    elif a < 0:                                   # C(-3, 2) = (-3)·(-4)/2 = 6
+        r = (-1) ** b * math.comb(b - a - 1, b)
+    else:
+        r = math.comb(a, b)
+    return _como(r, n, k)
 
 
 def gcd(a, b=None):
@@ -915,9 +1045,13 @@ def gcd(a, b=None):
 
 def inverse_mod(a, m):
     """inverse_mod de Sage: el inverso de a módulo m (siempre un entero de Sage)."""
+    if isinstance(a, Rational) or isinstance(m, Rational):
+        no_lo_se("inverse_mod() con fracciones")
     a, m = _entero(a, "inverse_mod() de algo que no es un entero"), _entero(m, "inverse_mod() módulo algo que no es un entero")
     if abs(m._n) == 1:
         return Integer(0)
+    if m._n == 0 and abs(a._n) == 1:
+        return a
     try:
         return Integer(pow(a._n, -1, abs(m._n)))
     except ValueError:
@@ -945,9 +1079,18 @@ def power_mod(a, n, m):
     return Integer(r) if isinstance(a, Integer) else r
 
 
+def pow(base, exp, mod=None):
+    """El pow() de Python. Con tres números, Python no pregunta al segundo ni al tercero: se convierte el primero."""
+    if mod is not None and type(base) is int and (isinstance(exp, Integer) or isinstance(mod, Integer)):
+        base = Integer(base)
+    return _builtins.pow(base, exp, mod)
+
+
 def lcm(a, b=None):
     if b is None:
         no_lo_se("lcm() de una lista")
+    if isinstance(a, Rational) or isinstance(b, Rational):
+        no_lo_se("lcm() de fracciones")
     return Integer(math.lcm(int(_entero(a, "lcm()")), int(_entero(b, "lcm()"))))
 
 
@@ -995,7 +1138,6 @@ def ceil(x):
 def srange(a, b=None, step=1):
     if b is None:
         a, b = 0, a
-    a, b, step = Integer(a) if not isinstance(a, Elemento) else a, b, step
     if not all(isinstance(v, (Integer, int)) for v in (a, b, step)):
         no_lo_se("srange() con fracciones o decimales")
     return [Integer(k) for k in range(int(a), int(b), int(step))]
@@ -1065,6 +1207,9 @@ class Pendiente:
 
     __hash__ = object.__hash__
 
+    def __str__(self):                            # print(pi)
+        self._aviso()
+
     def __repr__(self):
         return f"<{self._nombre}: todavía no está en el laboratorio>"
 
@@ -1072,12 +1217,45 @@ class Pendiente:
         return (Pendiente, (self._nombre,))
 
 
+# Los métodos de los números de Sage 10.8 que aquí no están: avisan en vez de dar un AttributeError.
+# Salen de comparar dir() en los dos sitios (sin category, base_ring, save y los que sondea el trazador).
+Integer._METODOS_PENDIENTES = frozenset("""
+    abs additive_order balanced_digits base_extend binomial bit_length bits canonical_associate class_number
+    conjugate coprime_integers crt dist divide_knowing_divisible_by divides euclidean_degree exact_log exp
+    gamma global_height hex imag inverse inverse_mod inverse_of_unit is_discriminant
+    is_fundamental_discriminant is_idempotent is_integral is_irreducible is_nilpotent is_norm is_one
+    is_perfect_power is_power_of is_prime_power is_pseudoprime is_pseudoprime_power is_rational
+    is_squarefree is_unit is_zero jacobi kronecker leading_coefficient list log mod multifactorial
+    multiplicative_order next_prime_power next_probable_prime nth_root oct odd_part ord order ordinal_str
+    p_primary_part perfect_power popcount powermod powers previous_prime_power prime_divisors prime_factors
+    prime_to_m_part quo_rem radical rank rational_reconstruction real sign sqrtrem squarefree_part subs
+    substitute support test_bit to_bytes trailing_zero_bits trial_division trunc val_unit valuation xgcd""".split())
+Rational._METODOS_PENDIENTES = frozenset("""
+    abs absolute_norm additive_order base_extend canonical_associate charpoly conjugate content
+    continued_fraction continued_fraction_list denom derivative dist divides euclidean_degree factor gamma
+    gcd global_height global_height_arch global_height_non_arch height imag inverse inverse_mod
+    inverse_of_unit is_S_integral is_S_unit is_idempotent is_integral is_nilpotent is_norm is_nth_power
+    is_one is_padic_square is_perfect_power is_prime is_rational is_square is_unit is_zero lcm list
+    local_height local_height_arch log minpoly mod mod_ui multiplicative_order norm nth_root numer ord order
+    partial_fraction_decomposition period powers prime_to_S_part quo_rem radical real relative_norm sign
+    sqrt squarefree_part str subs substitute support trace trunc val_unit valuation xgcd""".split())
+RealNumber._METODOS_PENDIENTES = frozenset("""
+    abs additive_order agm algdep algebraic_dependency arccos arccosh arccoth arccsch arcsech arcsin arcsinh
+    arctan arctanh base_extend ceiling conjugate cos cosh cot coth csc csch cube_root dist eint epsilon erf
+    erfc euclidean_degree exact_rational exp exp10 exp2 expm1 factor fp_rank fp_rank_delta frac gamma gcd
+    hex imag integer_part inverse inverse_of_unit is_NaN is_idempotent is_infinity is_negative_infinity
+    is_nilpotent is_one is_positive_infinity is_prime is_real is_square is_unit is_zero j0 j1 jn lcm log
+    log10 log1p log2 log_gamma multiplicative_order nearby_rational nextabove nextbelow nexttoward nth_root
+    order powers precision quo_rem radical real sec sech sign sign_mantissa_exponent simplest_rational sin
+    sincos sinh squarefree_part str subs substitute tan tanh trunc ulp xgcd y0 y1 yn zeta""".split())
+
+
 PROPIOS = {
     "preparse": preparse, "Integer": Integer, "Rational": Rational, "RealNumber": RealNumber, "ZZ": ZZ, "QQ": QQ, "RR": RR,
     "IntegerRing": IntegerRing, "RationalField": RationalField, "parent": parent,
     "factor": factor, "is_prime": is_prime, "next_prime": next_prime, "previous_prime": previous_prime,
     "divisors": divisors, "factorial": factorial, "binomial": binomial, "gcd": gcd, "lcm": lcm,
-    "inverse_mod": inverse_mod, "power_mod": power_mod,
+    "inverse_mod": inverse_mod, "power_mod": power_mod, "pow": pow,
     "n": n, "N": N, "numerical_approx": numerical_approx, "sqrt": sqrt, "srange": srange,
     "ellipsis_range": ellipsis_range, "ellipsis_iter": ellipsis_iter, "sum": sum, "round": round, "floor": floor, "ceil": ceil,
 }

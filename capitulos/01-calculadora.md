@@ -87,7 +87,7 @@ parent(d)
 
 `1/3 + 1/6` da `1/2`: Sage ha sumado los sextos y ha simplificado. `c` vale `3`, exacto, sin el 2,9999999 de la calculadora.
 
-Y `d` vale `2`, pero en `QQ`. La división de dos enteros da siempre un racional, aunque el resultado sea entero, y `parent(d)` lo confirma: *Rational Field*, el nombre completo de `QQ`. Casi nunca importa, porque el 2 de `QQ` y el 2 de `ZZ` son el mismo número y Sage los trata igual. Pero hay operaciones que solo tienen sentido con enteros, como factorizar, y entonces conviene saber dónde vive cada número. Para pasarlo a `ZZ` basta con `ZZ(d)`.
+Y `d` vale `2`, pero en `QQ`. La división de dos enteros da siempre un racional, aunque el resultado sea entero, y `parent(d)` lo confirma: *Rational Field*, el nombre completo de `QQ`. Casi nunca importa, porque el 2 de `QQ` y el 2 de `ZZ` son el mismo número y Sage los trata igual. Pero hay preguntas que solo tienen sentido con enteros, como la de si un número es primo, y entonces conviene saber dónde vive cada número. Para pasarlo a `ZZ` basta con `ZZ(d)`.
 
 ### 3 · Decimales, cuando hacen falta
 
@@ -181,7 +181,7 @@ Los tres saben calcular exacto, pero solo Sage lo hace sin que se lo pidas. En P
 
 ## Conexiones
 
-- Los **padres** son la idea central de Sage. Aquí has visto tres, `ZZ`, `QQ` y `RR`; en el libro aparecerán más: el anillo simbólico `SR` en la parte II, los cuerpos finitos `GF(p)` en la III, los anillos de polinomios en la IV.
+- Los **padres** son la idea central de Sage. Aquí has visto tres, `ZZ`, `QQ` y `RR`; en el libro aparecerán más: el anillo simbólico `SR`, en esta misma parte I, los cuerpos finitos `GF(p)` en la III, los anillos de polinomios en la IV.
 - La **coerción**, el paso automático de un padre a otro, tiene sus reglas, y la parte V las cuenta.
 - El **cociente y el resto** (`//` y `%`) son la base de la divisibilidad, de los números primos y de las congruencias, en la parte IV.
 
@@ -223,7 +223,7 @@ Sage es Python por dentro. Pero en Python `7^2` no es una potencia, sino otra op
 2. `50`, `20` y `-4`. En `-2^2` la potencia va antes que el signo menos: es `-(2^2)`.
 3. `6/3` da `2` en `QQ` (es una división); `6//3` da `2` en `ZZ` (el cociente entero); `6/3.` da `2.00000000000000` en `RR` (hay un decimal); `2^10` da `1024` en `ZZ`; y `2^-1` da `1/2` en `QQ`.
 4. `1/2 + 1/3 + 1/4 + 1/5 + 1/6` da `29/20`, y `n(29/20)` da `1.45000000000000`.
-5. `0.500000000000000`, en `RR`. `b` vale `3/4`, en `QQ`; al sumarle `0.25`, que es un decimal, el resultado pasa a `RR`.
+5. `1.00000000000000`, en `RR`. `b` vale `3/4`, en `QQ`; al sumarle `0.25`, que es un decimal, el resultado pasa a `RR`.
 6. 302 cifras: `len(str(2^1000))` da `302`. `str()` convierte el número en texto y `len()` cuenta sus caracteres.
 
 ::::{div}

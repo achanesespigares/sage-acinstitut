@@ -131,7 +131,7 @@ plot(x^5 - x - 1, (x, 0, 1.5)) + point((r, 0), color='red', size=40)
 - `r` is `1.1673039782615173`. SciPy appears in the **Who does the calculation** box: internally, `find_root` uses `scipy.optimize.brentq`, **Brent's method**, which combines the bisection from section 1 with tricks to go faster.
 - The label of `r` is `float`, in gray: it's a Python decimal, not a Sage `RR` number. `find_root` works with the machine's precision, about 16 digits, and you can't ask it for more.
 - `v` is `8.169021015191902e-13`: substituting `r` in the equation doesn't give 0, but a bit less than one trillionth. That small error is the price of working with decimals.
-- In the picture, the curve crosses the axis at the red point. Between 0 and 1 the curve never reaches the axis. The red point is the only real root.
+- In the picture, the curve crosses the axis at the red point. Between 0 and 1 it never reaches the axis, and for negative *x*, which the picture doesn't show, it doesn't either: that is the only real root.
 
 To use `find_root` you have to give it an interval where the function changes sign. Plotting the function first is the easiest way to find one.
 

@@ -17,7 +17,7 @@ We're going to build an **exercise maker** that works like that. By the end:
 - another seed gives another sheet, and the same seed always gives the same one;
 - Sage checks each exercise, and a file with doctests checks the maker.
 
-Everything you need is already in the book:
+Almost everything you need is already in the book:
 
 - Python's `random` module, which makes its first appearance here, and the preparser's `r` suffix, from chapter 2;
 - determinants and inverses, from chapter 14; `solve`, from chapter 10; and `integrate`, from chapter 8;

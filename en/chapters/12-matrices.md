@@ -168,7 +168,7 @@ Dot product, matrix product and a matrix modulo 5 (checked with Sage 10.8, SymPy
 | *A*·*B* | `matrix(QQ, [[1, 2], [3, 4]])*matrix(QQ, [[0, 1], [1, 0]])` gives `[2 1]` / `[4 3]` | `Matrix([[1, 2], [3, 4]])*Matrix([[0, 1], [1, 0]])` gives `Matrix([[2, 1], [4, 3]])` | `[1 2; 3 4] * [0 1; 1 0]` gives `[2 1; 4 3]` |
 | *M*² in GF(5) | `matrix(GF(5), [[1, 2], [3, 4]])^2` gives `[2 0]` / `[0 2]` | `(Matrix([[1, 2], [3, 4]])**2).applyfunc(lambda e: e % 5)` gives `Matrix([[2, 0], [0, 2]])` | `mod.([1 2; 3 4]^2, 5)` gives `[2 0; 0 2]` |
 
-Sage is the only one of the three in which the matrix **knows** that it lives in GF(5): SymPy and Julia calculate with integers and reduce at the end. In Julia, lists in square brackets are already vectors and matrices: `[1 2; 3 4]` is a matrix, and `'` transposes.
+In Sage, the matrix **knows** that it lives in GF(5). In SymPy and Julia, the usual way is to calculate with integers and reduce at the end. In Julia, lists in square brackets are already vectors and matrices: `[1 2; 3 4]` is a matrix, and `'` transposes.
 :::
 
 ## Connections

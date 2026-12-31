@@ -155,7 +155,7 @@ Be careful with SymPy: `limit(1/x, x, 0)` gives `oo`, as if the limit existed, b
 
 - The derivative in the next chapter is a limit: the limit of the slope of the secant line as its two points come together.
 - Limits at infinity come back with the series in chapter 9, to find out whether an infinite sum gives a number.
-- `oo` is an element of the extended real line, one more parent in Sage (*The Infinity Ring*). Part V explains how Sage's parents get along with each other.
+- `oo` is an element of one more parent in Sage, *The Infinity Ring*. Part V explains how Sage's parents get along with each other.
 
 ## What is still missing
 

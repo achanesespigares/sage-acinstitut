@@ -36,7 +36,7 @@ Los programas que el visualizador ha nombrado hasta aquí, por temas. GAP ya cal
 
 ### 1 · Lo que ya se ha visto
 
-Tres cuentas de los primeros capítulos y una factorización. Cada línea la hace un programa distinto.
+Tres cuentas de los primeros capítulos y una factorización, hechas por tres programas distintos.
 
 :::{tip} Predice
 ¿Quién calcula `1/3 + 1/6`? ¿Y `0.1 + 0.2`? ¿Y la factorización?
@@ -52,14 +52,15 @@ is_prime(641)
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/24-debajo-1.json","config":{"titulo":"Tres programas en cuatro líneas","etiqueta":"GMP · MPFR · PARI","idea":"El entero y la fracción los calcula GMP; el decimal, MPFR; la factorización y el test de primalidad, PARI. Sage solo decide a quién preguntar.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true}}
+{"archivo":"datos/trazas/24-debajo-1.json","config":{"titulo":"Tres programas en cuatro líneas","etiqueta":"GMP · MPFR · FLINT","idea":"El entero y la fracción los calcula GMP; el decimal, MPFR; la factorización, FLINT. Sage solo decide a quién preguntar. Para saber si 641 es primo no pregunta a nadie: tiene una tabla con los primos menores que 1000.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true}}
 ```
 
 - `a = 2^32 + 1` vale `4294967297`, y `b = 1/3 + 1/6` vale `1/2`. Los dos los calcula **GMP**.
 - `c = 0.1 + 0.2` vale `0.300000000000000`. Lo calcula **MPFR**.
-- `f = factor(a)` escribe `641 * 6700417`, e `is_prime(641)` escribe `True`. Los dos los calcula **PARI**.
+- `f = factor(a)` guarda `641 * 6700417`. Lo calcula **FLINT**, que en Sage factoriza los enteros de hasta unas 18 cifras.
+- `is_prime(641)` escribe `True`, y el recuadro no sale: Sage tiene una tabla con los primos menores que 1000, y no pregunta a nadie.
 
-Fermat creía que todos los números de la forma 2^(2^n) + 1 eran primos. Este es el de n = 5, y Euler encontró en 1732 que se divide entre 641. PARI lo hace hoy en una milésima de segundo.
+Fermat creía que todos los números de la forma 2^(2^n) + 1 eran primos. Este es el de n = 5, y Euler encontró en 1732 que se divide entre 641. FLINT lo hace hoy en unas millonésimas de segundo.
 
 Este programa solo usa enteros, fracciones y decimales: el laboratorio lo ejecuta entero en el navegador.
 
@@ -201,7 +202,7 @@ Quién hace las cuentas en cada lenguaje (comprobado con Sage 10.8, Python 3.13 
 |---|---|---|---|
 | Enteros grandes | GMP | `int` de Python, con su propia aritmética | `BigInt`, con GMP 6.3.0 |
 | Decimales con precisión | MPFR | `mpmath`, escrito en Python | `BigFloat`, con MPFR 4.2.2 |
-| Factorizar 2³² + 1 | `factor(2^32 + 1)`, con PARI | `sympy.factorint(2**32 + 1)` da `{641: 1, 6700417: 1}` | `factor(ZZ(2)^32 + 1)`, con Nemo, da `641 * 6700417` |
+| Factorizar 2³² + 1 | `factor(2^32 + 1)`, con FLINT | `sympy.factorint(2**32 + 1)` da `{641: 1, 6700417: 1}` | `factor(ZZ(2)^32 + 1)`, con Nemo, da `641 * 6700417` |
 | ¿Es primo 2¹²⁷ − 1? | `is_prime(2^127 - 1)`, con PARI | `sympy.isprime(2**127 - 1)` da `True` | `is_prime(ZZ(2)^127 - 1)` da `true` |
 | Quién está debajo | PARI, GMP, FLINT, Maxima… | nadie: SymPy y mpmath son Python puro | Nemo es una capa sobre FLINT |
 
@@ -211,7 +212,7 @@ Quién hace las cuentas en cada lenguaje (comprobado con Sage 10.8, Python 3.13 
 ## Conexiones
 
 - En el capítulo 8, `integrate` pasaba por Maxima, y `numerical_integral`, por GSL. Aquí se ha visto el Maxima que hay detrás, y otro, aparte.
-- En el capítulo 17, `is_prime` y `factor` eran de PARI. Aquí se le ha hablado sin Sage de por medio.
+- En el capítulo 17, PARI estaba detrás de `is_prime` y de `fibonacci`. Aquí se le ha hablado sin Sage de por medio.
 - En el capítulo 18, `roots(AA)` daba las raíces reales exactas de un polinomio de una variable. `variety(AA)` hace lo mismo con un sistema de varias.
 - En el capítulo 20, el orden del grupo de simetrías del grafo de Petersen ya lo calculaba GAP.
 - En los capítulos 21 y 22, cada elemento tenía un padre. Los objetos de PARI no lo tienen, y los de Maxima, GAP y Singular tienen por padre la interfaz: por eso hay que convertirlos para volver.
@@ -248,7 +249,7 @@ Y los ejemplos de la documentación de Sage no son solo ejemplos: se ejecutan un
 
 ## Solucionario
 
-1. `274177 * 67280421310721`. Lo calcula PARI, como `factor(a)` en el apartado 1.
+1. `274177 * 67280421310721`. Esta vez lo calcula PARI, y no FLINT como en el apartado 1: el número tiene 20 cifras, y ya no cabe en un entero de 64 bits.
 2. `1`. En GP no hay `True` ni `False`: verdadero es 1, y falso es 0. Al llamar a `isprime` como método desde Python, cypari2 convierte el resultado en un `bool`.
 3. `15`, de tipo `Gen`: el resultado se queda en PARI. Para volver a Sage, `ZZ(5 + pari(10))`.
 4. `2*cos(x)*sin(x)`.

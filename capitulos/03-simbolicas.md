@@ -66,7 +66,7 @@ Sin la línea de `var`, `s = x + y` daría el mismo error que Python: `NameError
 
 ### 2 · Números exactos dentro de SR
 
-En el capítulo 1, `sqrt(2)` y `pi` no se convertían en decimales. Ahora se ve por qué: son expresiones de SR, como `x + 1`, y Sage las guarda como el número exacto.
+En el capítulo 1, `pi` no se convertía en un decimal, y `sqrt(2)` tampoco lo hace. Ahora se ve por qué: son expresiones de SR, como `x + 1`, y Sage las guarda como números exactos.
 
 :::{tip} Predice
 `sqrt(8)` es `2*sqrt(2)`, y su cuadrado vale 8. ¿En qué padre está ese 8: en `ZZ`, con los enteros, o en `SR`?
@@ -133,7 +133,7 @@ d = n(c)
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/03-simbolicas-4.json","config":{"titulo":"Darle un valor a la x","etiqueta":"subs · p(x=…)","idea":"Sustituir cambia la letra por el valor y simplifica. El resultado sigue en SR aunque sea un número, y es exacto: con x = sqrt(2) sale 3 - 3*sqrt(2), sin decimales, hasta que n() los pide.","columnas":["a","b","c","d"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/03-simbolicas-4.json","config":{"titulo":"Darle un valor a la x","etiqueta":"subs · p(x=…)","idea":"Sustituir cambia la letra por el valor y simplifica. El resultado sigue en SR aunque sea un número, y es exacto: con x = sqrt(2) sale -3*sqrt(2) + 3, sin decimales, hasta que n() los pide.","columnas":["a","b","c","d"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `a` vale `-1`: 4 − 6 + 1. Es un número, pero en `SR`, como el 8 de antes.
@@ -160,7 +160,7 @@ forget()
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/03-simbolicas-5.json","config":{"titulo":"Igualdades que se construyen y se comprueban","etiqueta":"== · bool · assume","idea":"== construye una ecuación de SR; bool() comprueba si es cierta para todo x, y para eso Sage llama a Maxima. sqrt(x^2) no es x, porque x podría ser negativa, hasta que assume(x > 0) se lo asegura.","columnas":["v","w","r","s"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/03-simbolicas-5.json","config":{"titulo":"Igualdades que se construyen y se comprueban","etiqueta":"== · bool · assume","idea":"== construye una ecuación de SR; bool() comprueba si es cierta para todo x. Para confirmar que lo es, Sage llama a Maxima. sqrt(x^2) no es x, porque x podría ser negativa, hasta que assume(x > 0) se lo asegura.","columnas":["v","w","r","s"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `ec` es la ecuación `(x + 1)^2 == x^2 + 2*x + 1`, con la etiqueta `SR`.

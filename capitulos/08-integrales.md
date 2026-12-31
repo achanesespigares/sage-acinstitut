@@ -21,10 +21,10 @@ Hoy la respuesta está en una línea de Sage: `integrate(x^2, x, 0, 1)`. Pero de
 
 Una integral se puede calcular de dos maneras:
 
-- **Exacta.** Se busca una **primitiva** *F*, una función cuya derivada sea *f*, y se aplica la regla de Barrow: el área entre *a* y *b* es *F*(*b*) − *F*(*a*). Es lo que hace `integrate`. Sage se lo pregunta a **Maxima**; si Maxima no sabe, prueba con Giac (si está instalado) y con **SymPy**.
-- **Numérica.** Se suman áreas de trozos pequeños en puntos bien elegidos, sin buscar ninguna primitiva. Es lo que hace `numerical_integral`, con la **GSL**, la biblioteca científica de GNU. Siempre da un número, junto con una estimación de su error.
+- **Exacta.** Se busca una **primitiva** *F*, una función cuya derivada sea *f*, y se aplica la regla de Barrow: la integral entre *a* y *b* es *F*(*b*) − *F*(*a*). Es lo que hace `integrate`. Sage se lo pregunta a **Maxima**; si Maxima no sabe, prueba con Giac (si está instalado) y con **SymPy**.
+- **Numérica.** Se suman áreas de trozos pequeños en puntos bien elegidos, sin buscar ninguna primitiva. Es lo que hace `numerical_integral`, con la **GSL**, la biblioteca científica de GNU. Da un número, junto con una estimación de su error.
 
-La primera da una fórmula exacta cuando la hay. La segunda funciona siempre, pero aproxima.
+La primera da una fórmula exacta cuando la hay. La segunda contesta casi siempre, pero el número es aproximado, y si la integral es divergente no vale.
 
 ## Construcción
 
@@ -100,7 +100,7 @@ En las tres líneas con `integrate`, el recuadro **Quién hace el cálculo** dic
 
 ### 4 · Exacto y numérico
 
-`exp(-x^2)` es la campana de Gauss, y su primitiva no se puede escribir con funciones elementales: ni polinomios, ni senos, ni logaritmos. Sage la escribe con una función especial, `erf`, la **función error**. Y `x^x` no tiene primitiva conocida de ninguna clase.
+`exp(-x^2)` es la campana de Gauss, y su primitiva no se puede escribir con funciones elementales: ni polinomios, ni senos, ni logaritmos. Sage la escribe con una función especial, `erf`, la **función error**. Y de la primitiva de `x^x` no se conoce ninguna fórmula cerrada, ni con funciones especiales.
 
 ```{code-cell} sage
 a = integrate(exp(-x^2), x, 0, 1)
@@ -118,7 +118,7 @@ d = integrate(x^x, x, 0, 1)
 - `c` vale `(0.746824132812427, 8.291413475940723e-15)`. `numerical_integral` devuelve una **pareja**: el valor y una estimación de su error, unas 10⁻¹⁴. Los dos son `float` de Python. En el recuadro **Quién hace el cálculo** sale la GSL.
 - `d` vale `integrate(x^x, x, 0, 1)`: la integral, **sin hacer**. Fíjate en el recuadro **Quién hace el cálculo**: Maxima no ha podido, Sage se lo ha preguntado a SymPy, y SymPy tampoco. Sage la devuelve tal cual, en vez de un error.
 
-Sin primitiva, la integral numérica sigue funcionando: `numerical_integral(x^x, 0, 1)` da `(0.783430509431797, 3.2535723438599945e-07)`. Lo verás en el ejercicio 7.
+Sin fórmula, la integral numérica sigue funcionando: `numerical_integral(x^x, 0, 1)` da `(0.783430509431797, 3.2535723438599945e-07)`. Lo verás en el ejercicio 7.
 
 Según la documentación de Sage, `numerical_integral` usa la GSL con una regla de **Gauss-Kronrod**: evalúa la función en unos puntos elegidos de cada trozo y parte los trozos donde el error estimado es grande.
 

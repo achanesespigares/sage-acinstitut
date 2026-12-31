@@ -191,7 +191,7 @@ Differentiating gives the slope of a function at every point. Can we go the othe
 
 3. **Second derivative.** What is the second derivative of `x^4` at *x* = 1?
 
-4. **Which rule?** What does `diff(exp(x)*cos(x), x)` give? Which rule is used?
+4. **Name the rule.** What does `diff(exp(x)*cos(x), x)` give? Which rule is used?
 
 5. **Tangent.** Use Sage to calculate the tangent line to `x^3` at *x* = 1. What equation do you get?
 

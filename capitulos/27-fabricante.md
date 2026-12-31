@@ -17,7 +17,7 @@ Vamos a construir un **fabricante de ejercicios** que trabaja así. Al final:
 - otra semilla da otra hoja, y la misma semilla da siempre la misma;
 - Sage comprueba cada ejercicio, y un archivo con doctests comprueba el fabricante.
 
-Lo que hace falta ya está en el libro:
+Casi todo lo que hace falta ya está en el libro:
 
 - el módulo `random` de Python, que se estrena aquí, y el sufijo `r` del preparador, del capítulo 2;
 - determinantes e inversas, del capítulo 14; `solve`, del capítulo 10; e `integrate`, del capítulo 8;
@@ -62,7 +62,7 @@ for k in [1..4]:
 - Los discriminantes son `9`, `729`, `0` y `324`: 3², 27², 0² y 18². Siempre es un cuadrado, porque *b*² − 4*ac* = *a*²(*r*₁ − *r*₂)².
 - La tercera tiene la raíz doble 3, y la cuarta, la raíz 0 y *c* = 0. Valen, pero no son buenos ejercicios.
 
-Las cuentas son de enteros de Python, porque `randint` devuelve `int`: por eso el visualizador no dice quién calcula. Este programa corre entero en el laboratorio.
+`randint` devuelve enteros de Python (`int`), pero `choice` saca `a` de una lista de enteros de Sage. Por eso `b`, `c` y el discriminante también son enteros de Sage: mira las etiquetas de `b` y `c` en el visualizador. Este programa corre entero en el laboratorio.
 
 **Comprueba:** `random.seed(2026r)` y las mismas líneas dan siempre estas cuatro ecuaciones, aquí y en el laboratorio del navegador.
 
@@ -70,7 +70,7 @@ Las cuentas son de enteros de Python, porque `randint` devuelve `int`: por eso e
 
 **Objetivo:** un sistema de tres ecuaciones con solución (2, −1, 3) que se pueda resolver a mano sin fracciones.
 
-La solución se elige primero, y los términos independientes salen de multiplicar: *b* = *A*·*s*. Para que Cramer o Gauss no den fracciones por el camino, se buscan matrices con determinante ±1.
+La solución se elige primero, y los términos independientes salen de multiplicar: *b* = *A*·*s*. Para poder usar Cramer o Gauss sin fracciones, se buscan matrices con determinante ±1.
 
 ```{code-cell} sage
 import random
@@ -310,7 +310,7 @@ bien
 - `sorted` las ordena, porque `solve` no promete ningún orden.
 - `bien` escribe `12`: las doce ecuaciones tienen exactamente las raíces elegidas.
 
-Esto es lo que dice el título del capítulo. El fabricante construye hacia atrás, y Sage resuelve hacia delante, por un camino independiente. Si los dos coinciden, el ejercicio está bien, sin revisarlo a mano.
+De esto trata el capítulo. El fabricante construye hacia atrás, y Sage resuelve hacia delante, por un camino independiente. Si los dos coinciden, el ejercicio está bien, sin revisarlo a mano.
 ::::
 
 :::{admonition} En el aula
@@ -350,7 +350,7 @@ Azar con semilla y comprobación (comprobado con Sage 10.8, Python 3.13 con SymP
 
 Este es el último capítulo. Has visto Sage por fuera, como una calculadora que sabe matemáticas, y por dentro: los padres, la coerción, los programas que hacen las cuentas, los doctests y Cython. Y lo has usado para construir dos proyectos enteros.
 
-Queda una grieta, la más honda. Sage comprueba: doce ecuaciones de doce, siete doctests de siete. Pero comprobar muchos casos no es **demostrar** que vale para todos. El fabricante dice que el discriminante siempre es un cuadrado, y lo hemos visto en cuatro ejemplos y razonado en una línea. ¿Puede un ordenador comprobar ese razonamiento, paso a paso, sin fiarse de nadie? Ese es el oficio de Lean 4, y el último libro de la colección «Mirar y ver · cómo piensa tu código».
+Queda una grieta, la más honda. Sage comprueba: doce ecuaciones de doce, siete doctests de siete. Pero comprobar muchos casos no es **demostrar** que vale para todos. El fabricante dice que el discriminante siempre es un cuadrado, y lo hemos visto en cuatro ejemplos y razonado en una línea. ¿Puede un ordenador comprobar ese razonamiento, paso a paso, sin fiarse de nadie? Ese es el oficio de Lean 4, y del libro que le dedica la colección «Mirar y ver · cómo piensa tu código».
 
 ## Retos
 
@@ -368,7 +368,7 @@ Queda una grieta, la más honda. Sage comprueba: doce ecuaciones de doce, siete 
 
 ::::{div}
 :class: afondo
-7. **¿Cuántas hojas?** Con raíces de −6 a 6 y los filtros del paso 5, ¿cuántas ecuaciones distintas puede fabricar `hoja`?
+7. **¿Cuántas ecuaciones?** Con raíces de −6 a 6 y los filtros del paso 5, ¿cuántas ecuaciones distintas puede fabricar `hoja`?
 
 8. **Inversas enteras.** ¿Por qué, si el determinante de una matriz de enteros es 1 o −1, su inversa tiene todas las entradas enteras?
 ::::

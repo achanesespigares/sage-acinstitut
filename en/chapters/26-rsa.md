@@ -15,10 +15,10 @@ We're going to build a real encryption system: **RSA**, one of the systems that 
 - whoever has the private key turns it back into “HELLO CLASS”;
 - and anyone who doesn't have the key can still find it with `factor`, if the primes are small.
 
-Everything you need is already in the book:
+Almost everything you need is already in the book:
 
 - `gcd`, `inverse_mod` and `power_mod`, from chapter 17;
-- `next_prime` and `factor`, from chapters 17 and 24;
+- `factor`, from chapters 17 and 24, and `next_prime`, which makes its first appearance here;
 - doctests, from chapter 25.
 
 ## The idea of RSA
@@ -269,11 +269,11 @@ power_mod(c, d, n)
 {"archivo":"datos/trazas/26-rsa-6.json","config":{"titulo":"Without the private key","etiqueta":"factor(n) · φ · d · the message","idea":"factor(n) gives 999983 · 1000003. With p and q you calculate φ, and with φ you calculate the private key d, just as in step 1. Then you get the message: 292529, which is SOS.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true}}
 ```
 
-- `factor(n)` prints `999983 * 1000003`, and **PARI** calculates it.
+- `factor(n)` prints `999983 * 1000003`, and **FLINT** calculates it, because *n* has only 12 digits.
 - With *p* and *q*, you get `d` just as in step 1: it's `83020476125`.
 - `power_mod(c, d, n)` prints `292529`: 29, 25 and 29 are S, O and S. “SOS”.
 
-All of RSA's security lies in `factor`. These are the times PARI takes to factor *n* = *p*·*q*, with *p* and *q* the first primes after 10^*k* and 3 · 10^*k*, measured on the author's computer:
+All of RSA's security lies in `factor`. With larger numbers, like the ones in this table, PARI does the work. These are the times it takes to factor *n* = *p*·*q*, with *p* and *q* the first primes after 10^*k* and 3 · 10^*k*, measured on the author's computer:
 
 | Digits of *n* | 21 | 31 | 41 | 51 | 61 | 71 |
 |---|---|---|---|---|---|---|
@@ -304,7 +304,7 @@ RSA with what each language gives you (checked with Sage 10.8, Python 3.13 with 
 | Inverse of *e* modulo φ | `inverse_mod(17, 3120)` gives `2753` | `pow(17, -1, 3120)` gives `2753` | `invmod(17, 3120)` gives `2753` |
 | No inverse | `ZeroDivisionError` | `ValueError: base is not invertible for the given modulus` | `DomainError` |
 | Next prime | `next_prime(10^20)` | `sympy.nextprime(10**20)` | `nextprime(big(10)^20)` |
-| Factoring 999985999949 | `999983 * 1000003` (PARI) | `sympy.factorint` gives `{999983: 1, 1000003: 1}` | `factor` (Primes.jl) gives `999983 => 1, 1000003 => 1` |
+| Factoring 999985999949 | `999983 * 1000003` (FLINT) | `sympy.factorint` gives `{999983: 1, 1000003: 1}` | `factor` (Primes.jl) gives `999983 => 1, 1000003 => 1` |
 
 **A Julia trap:** `10^20` doesn't fit in an `Int64`, and `nextprime(10^20)` would work with a number that has wrapped around. You have to write `big(10)^20`.
 :::
@@ -313,7 +313,7 @@ RSA with what each language gives you (checked with Sage 10.8, Python 3.13 with 
 
 - In chapter 17, Fermat's little theorem said that *a*^(*p* − 1) ≡ 1 (mod *p*), and `power_mod` and `inverse_mod` did the calculations. RSA is Fermat with two primes: Euler's theorem.
 - In chapter 17, `inverse_mod` came from Bézout. Here it makes the private key.
-- In chapter 24, `factor` was PARI's job. Here, PARI is the attacker.
+- In chapter 24, PARI factored 2⁶⁴ + 1. Here, with the large numbers, PARI is the attacker.
 - In chapter 25, doctests checked one function. Here they check the whole project.
 
 ## What is still missing

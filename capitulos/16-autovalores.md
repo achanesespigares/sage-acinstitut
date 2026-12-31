@@ -62,7 +62,7 @@ Ya tenemos la respuesta a la mitad de la pregunta: −1 sí. ¿Y 2? Probar candi
 
 ### 2 · El polinomio característico
 
-*B*·*v* = λ·*v* es lo mismo que (*B* − λ·I)·*v* = 0. Hay un *v* que no es 0 justo cuando *B* − λ·I tiene núcleo, es decir, cuando su determinante es 0 (capítulo 14). Así que los autovalores son las raíces de det(*x*·I − *B*), un polinomio en *x*.
+*B*·*v* = λ·*v* es lo mismo que (*B* − λ·I)·*v* = 0. Hay un *v* que no es 0 justo cuando *B* − λ·I tiene un núcleo con algo más que el 0, es decir, cuando su determinante es 0 (capítulo 14). Así que los autovalores son las raíces de det(*x*·I − *B*), un polinomio en *x*.
 
 ```{code-cell} sage
 B = matrix(QQ, [[1, 1, 1], [1, -1, 2], [2, 0, 3]])
@@ -74,13 +74,13 @@ e = B.eigenvalues()
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/16-autovalores-2.json","config":{"titulo":"Las raíces del polinomio","etiqueta":"charpoly · factor · eigenvalues","idea":"El polinomio característico de B es x³ − 3x² − 4x = (x − 4)·x·(x + 1). Los autovalores son 4, 0 y −1, y ninguno más. Por eso B − 2I tiene determinante 12: no tiene núcleo y ningún vector va a parar a 2 veces él mismo.","columnas":["p","e"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/16-autovalores-2.json","config":{"titulo":"Las raíces del polinomio","etiqueta":"charpoly · factor · eigenvalues","idea":"El polinomio característico de B es x³ − 3x² − 4x = (x − 4)·x·(x + 1). Los autovalores son 4, 0 y −1, y ninguno más. Por eso B − 2I tiene determinante 12: su núcleo es solo el 0, y ningún vector que no sea 0 va a parar a 2 veces él mismo.","columnas":["p","e"],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `p` vale `x^3 - 3*x^2 - 4*x`, con la etiqueta `QQ[x]`: un **polinomio** en *x* con coeficientes racionales. No vive en SR, sino en un anillo de polinomios propio. Lo calcula **FLINT**: Sage quita los denominadores de la matriz y llama a `fmpz_mat_charpoly`.
 - `p.factor()` escribe `(x - 4) * x * (x + 1)`. Para factorizar un polinomio de QQ[x], Sage llama a **PARI** (capítulo 18).
 - `e` vale `[4, 0, -1]`: los autovalores, uno por raíz.
-- `(B - 2*identity_matrix(QQ, 3)).det()` escribe `12` (el determinante también lo calcula FLINT). Como no es 0, *B* − 2I es invertible y su núcleo es solo el 0: **ningún** vector va a parar a 2 veces él mismo.
+- `(B - 2*identity_matrix(QQ, 3)).det()` escribe `12` (el determinante también lo calcula FLINT). Como no es 0, *B* − 2I es invertible y su núcleo es solo el 0: **ningún** vector que no sea 0 va a parar a 2 veces él mismo.
 - El núcleo de *B* + I (es decir, de *B* − (−1)·I) es una recta, y el vector de su base es `(1, -3/2, -1/2)`: la mitad del (2, −3, −1) del apartado 1.
 
 La respuesta completa a la grieta: *B* manda vectores a 4, a 0 y a −1 veces ellos mismos, y a ningún otro múltiplo. El 0 ya lo conocíamos: su autovector es el núcleo del capítulo 15, (1, −1/3, −2/3).
@@ -178,9 +178,9 @@ H.jordan_form()
 - `H.eigenvalues()` escribe `[2.00000000000000000, 2.00000000000000000]`. Con matrices de RR, Sage le pasa la matriz a **PARI**, que calcula el polinomio característico y sus raíces (`polroots`). Por eso salen en `ComplexField(64)`: los complejos de PARI, con 64 bits.
 - `H.jordan_form()` acaba en `ValueError: Jordan normal form not implemented over inexact rings.`
 
-Una perturbación de 10⁻²⁰ en una casilla mueve los autovalores 10⁻¹⁰: un **cuadrado** menos de precisión. Y cambia la forma de Jordan entera, de un bloque [2 1; 0 2] a una diagonal. La forma de Jordan no es continua: no se puede calcular con decimales, porque cualquier redondeo puede cambiarla. Por eso Sage se niega con RR y la deja para los anillos exactos.
+Una perturbación de 10⁻²⁰ en una casilla mueve los autovalores 10⁻¹⁰, que es su **raíz cuadrada**: un cambio mucho mayor. Y cambia la forma de Jordan entera, de un bloque [2 1; 0 2] a una diagonal. La forma de Jordan no es continua: no se puede calcular con decimales, porque cualquier redondeo puede cambiarla. Por eso Sage se niega con RR y la deja para los anillos exactos.
 
-Otros programas no la detectan, pero tampoco se libran del problema. Julia (y Sage con `RDF`) usan LAPACK, que no pasa por el polinomio: con *G* aciertan 1.9999999999 y 2.0000000001. Pero con la matriz *M* del apartado 4, que sí es un bloque de Jordan, dan dos autovalores distintos, 1.9999999789265754 y 2.000000021073424, y dos autovectores casi paralelos. Con decimales, una matriz de Jordan y una matriz casi de Jordan no se distinguen.
+Los programas que calculan con decimales no detectan la forma de Jordan, y tampoco se libran del problema. Julia (y Sage con `RDF`) usan LAPACK, que no pasa por el polinomio: con *G* aciertan 1.9999999999 y 2.0000000001. Pero con la matriz *M* del apartado 4, cuya forma de Jordan sí es un solo bloque, dan dos autovalores distintos, 1.9999999789265754 y 2.000000021073424, y dos autovectores casi paralelos. Con decimales, una matriz de Jordan y una matriz casi de Jordan no se distinguen.
 ::::
 
 :::{admonition} La misma idea en tres lenguajes

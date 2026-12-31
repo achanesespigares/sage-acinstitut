@@ -131,7 +131,7 @@ plot(x^5 - x - 1, (x, 0, 1.5)) + point((r, 0), color='red', size=40)
 - `r` vale `1.1673039782615173`. En el recuadro **Quién hace el cálculo** aparece SciPy: `find_root` usa por dentro `scipy.optimize.brentq`, el **método de Brent**, que combina la bisección del apartado 1 con trucos para ir más rápido.
 - La etiqueta de `r` es `float`, en gris: es un decimal de Python, no un `RR` de Sage. `find_root` trabaja con la precisión de la máquina, unas 16 cifras, y no se le puede pedir más.
 - `v` vale `8.169021015191902e-13`: sustituir `r` en la ecuación no da 0, sino algo menos de una billonésima. Ese pequeño error es el precio de trabajar con decimales.
-- En el dibujo, la curva cruza el eje en el punto rojo. Entre 0 y 1 la curva no llega a cortar el eje: esa es la única raíz real.
+- En el dibujo, la curva cruza el eje en el punto rojo. Entre 0 y 1 no llega a cortarlo, y en las *x* negativas, que el dibujo no enseña, tampoco: esa es la única raíz real.
 
 Para usar `find_root` hay que dar un intervalo donde la función cambie de signo. Dibujar primero es la manera más fácil de encontrarlo.
 
@@ -177,7 +177,7 @@ Las tres herramientas reconocen que la quíntica no tiene fórmula, cada una a s
 
 ## Conexiones
 
-- La bisección es un bucle `for` con un `if` dentro, como los del capítulo 2. La condición de que la función cambie de signo es el teorema de Bolzano, consecuencia de la continuidad del capítulo 6.
+- La bisección es un bucle `for`, como los del capítulo 6, con un `if` dentro, como el del capítulo 4. Que con un cambio de signo haya siempre una raíz es el teorema de Bolzano, consecuencia de la continuidad del capítulo 6.
 - `solve` trabaja con el anillo simbólico `SR` del capítulo 3, y sus soluciones son expresiones con las que se puede seguir calculando.
 - `find_root` con *f*′ en vez de *f* encuentra los máximos y mínimos del capítulo 7, donde la derivada se anula.
 - Los sistemas lineales vuelven en la Parte III, escritos con matrices: el capítulo 13 los resuelve paso a paso con el método de Gauss.

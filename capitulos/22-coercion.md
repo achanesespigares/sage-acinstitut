@@ -26,7 +26,7 @@ Para sumar, Sage necesita que los dos sumandos vivan en el mismo padre. Si no vi
 - Una **coerción** es una flecha de un padre a otro que Sage puede usar **sin que nadie se lo pida**: ZZ → QQ → RR, ZZ → GF(7)…
 - Una **conversión** es lo que se hace **a mano**, llamando al padre: `ZZ(4/2)`, `GF(7)(1/2)`. Hay muchas más conversiones que coerciones.
 - Sage solo usa una coerción si es **segura**: si respeta las cuentas y no depende de ninguna elección.
-- Antes de sumar, multiplicar o comparar, el **modelo de coerción** busca el padre común y lleva allí a los dos elementos. Si no lo encuentra, da un `TypeError`.
+- Antes de sumar, multiplicar o comparar, el **modelo de coerción** busca el padre común y lleva allí a los dos elementos. Si no lo encuentra, sumar o multiplicar da un `TypeError`.
 - Si ninguno de los dos padres contiene al otro, Sage puede **construir** un padre nuevo que contenga a los dos: el *pushout*.
 
 ## Construcción
@@ -174,7 +174,7 @@ q.exact_rational()
 ```
 
 ```{anywidget} ../widgets/traza-sage.mjs
-{"archivo":"datos/trazas/22-coercion-5.json","config":{"titulo":"Gana la menor precisión","etiqueta":"RealField · simplest_rational · exact_rational","idea":"Al sumar 100 bits y 53 bits, el resultado tiene 53: Sage no se inventa cifras que no tiene. QQ(q) no da el valor exacto que guarda q, sino el racional más sencillo que se escribe igual, 1/3.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
+{"archivo":"datos/trazas/22-coercion-5.json","config":{"titulo":"Gana la menor precisión","etiqueta":"RealField · simplest_rational · exact_rational","idea":"Al sumar 100 bits y 53 bits, el resultado tiene 53: Sage no se inventa cifras que no tiene. QQ(q) no da el valor exacto que guarda q, sino el racional más sencillo que se redondea a q, 1/3.","columnas":[],"fila_en":"cada_linea","mostrar_tipos":true,"solo_sage":true}}
 ```
 
 - `s = p + q` suma un número de 100 bits y uno de 53, y `parent(s)` escribe `Real Field with 53 bits of precision`.
@@ -228,7 +228,7 @@ Sage es el único de los tres que, al mezclar precisiones, se queda con la menor
 
 ::::{div}
 :class: afondo
-7. **Tres precisiones.** ¿Qué escribe `RealField(200)(1/7) + RealField(30)(1/7)`, y cuál es su padre?
+7. **Dos precisiones.** ¿Qué escribe `RealField(200)(1/7) + RealField(30)(1/7)`, y cuál es su padre?
 
 8. **El 0,1 por dentro.** ¿Qué escriben `QQ(0.1)`, `0.1.exact_rational()` y `QQ(0.1) == 0.1.exact_rational()`?
 ::::

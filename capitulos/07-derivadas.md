@@ -176,7 +176,7 @@ Los tres derivan con reglas, sin acercarse con números. Julia tiene además una
 
 - La derivada da la monotonía y los extremos: donde `diff(f, x)` es positiva, *f* crece. Con `solve`, del capítulo 10, se buscan los puntos donde vale cero.
 - La segunda derivada, `diff(f, x, 2)`, da la curvatura. En el material de AC Institut, convexa es ∩ (*f* ″ < 0) y cóncava es ∪ (*f* ″ > 0), al revés que en otros libros.
-- Las derivadas sucesivas en un punto son los coeficientes del polinomio de Taylor, en el capítulo 9.
+- Las derivadas sucesivas en un punto, divididas por factoriales, son los coeficientes del polinomio de Taylor, en el capítulo 9.
 - La cancelación del apartado 5 vuelve en la parte V, en el capítulo **Exacto frente a aproximado**.
 
 ## La grieta
@@ -191,7 +191,7 @@ Derivar da la pendiente de una función en cada punto. ¿Se puede ir al revés? 
 
 3. **Segunda derivada.** ¿Cuánto vale la segunda derivada de `x^4` en *x* = 1?
 
-4. **Cadena.** ¿Qué da `diff(exp(x)*cos(x), x)`? ¿Qué regla se usa?
+4. **Reconocer la regla.** ¿Qué da `diff(exp(x)*cos(x), x)`? ¿Qué regla se usa?
 
 5. **Tangente.** Calcula con Sage la recta tangente a `x^3` en *x* = 1. ¿Qué ecuación sale?
 

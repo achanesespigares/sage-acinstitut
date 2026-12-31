@@ -25,7 +25,7 @@ Y desde el capítulo 0, cada programa de este libro va en una celda, como en un 
 - Un **doctest** es un ejemplo escrito en la documentación de una función: una línea de código y, debajo, lo que debe escribir. Un programa lo ejecuta y compara los dos **textos**, letra a letra.
 - Python trae el módulo `doctest`, con ejemplos que empiezan por `>>>`. Sage usa `sage:`, y antes de ejecutar cada ejemplo lo pasa por el preparador. `sage -t` comprueba los de un archivo.
 - Un **cuaderno de Jupyter** mezcla texto y celdas de código. Detrás de cada cuaderno hay un **núcleo**, el programa que ejecuta las celdas. Sage tiene el suyo, `sagemath`, que prepara cada celda antes de ejecutarla.
-- **Cython** es Python con tipos de C. Se traduce a C y se compila, y un bucle puede ir cien veces más rápido. Pero un `long` de C tiene 64 bits, como el `int` de Singular del capítulo 24.
+- **Cython** es Python con tipos de C. Se traduce a C y se compila, y un bucle puede ir cien veces más rápido. Pero un `long` de C tiene 64 bits (en Linux y macOS), como el `int` de Singular del capítulo 24.
 
 ## Construcción
 
@@ -60,7 +60,7 @@ Este programa solo usa enteros, fracciones y listas: el laboratorio lo ejecuta e
 
 ### 2 · El doctest de Python
 
-El módulo `doctest` de Python busca en el texto las líneas que empiezan por `>>>`, las ejecuta y compara lo que salen con la línea de debajo.
+El módulo `doctest` de Python busca en el texto las líneas que empiezan por `>>>`, las ejecuta y compara lo que sale con la línea de debajo.
 
 :::{tip} Predice
 Los ejemplos están dentro de un texto. ¿Pasan por el preparador de Sage?
@@ -89,7 +89,7 @@ doctest.DocTestRunner().run(prueba)
 - El segundo falla: `Expected: 1`, `Got: 1.0`.
 - Al final, `TestResults(failed=1, attempted=2)`: un fallo de dos.
 
-El preparador de Sage convierte `1/2` en una fracción, pero no entra en los textos. Dentro del texto, `1/2` es Python puro: el decimal 0.5. Y `doble(0.5)` multiplica un entero de Sage por un `float`, que da el `float` 1.0, como en el capítulo 22.
+El preparador de Sage convierte `1/2` en una fracción, pero no entra en los textos. Dentro del texto, `1/2` es Python puro: el decimal 0.5. Y `doble(0.5)` multiplica un entero de Sage por un `float`, que da el `float` 1.0, igual que la fracción del capítulo 22.
 
 **Trampa:** el doctest compara textos. `1.0` y `1` valen lo mismo, pero no se escriben igual, así que el ejemplo falla.
 
@@ -172,7 +172,7 @@ sage.rings.integer.__file__.endswith('.so')
 - `type(ZZ(7)).__module__` escribe `'sage.rings.integer'`, y su archivo no acaba en `.py`, sino en `.so`: es una biblioteca compilada.
 - Ese `.so` sale de un archivo de Cython, `integer.pyx`: Cython lo traduce a C, y el compilador de C lo convierte en código de máquina.
 
-`is_prime(641)`, del capítulo 24, pasa por las dos capas. La función de Python llama al método del entero, que está compilado, y ese método llama a PARI.
+`is_prime(641)`, del capítulo 24, pasa por las dos capas. La función de Python llama al método del entero, que está compilado. Ese método busca el 641 en una tabla de primos; con un número más grande, llamaría a PARI.
 
 El laboratorio no tiene los módulos de dentro de Sage, así que este programa avisa en la primera línea. Pruébalo con **Sage real**.
 
@@ -234,7 +234,7 @@ Ejemplos que se comprueban solos, cuadernos y código rápido (comprobado con Sa
 ## Conexiones
 
 - En el capítulo 2, el preparador convertía `1/2` en `Integer(1)/Integer(2)`. Aquí se ha visto que no entra en los textos, y que el doctest de Sage lo aplica a cada ejemplo.
-- En el capítulo 22, un entero de Sage por un `float` daba un `float`. Por eso el ejemplo de Python obtenía `1.0`.
+- En el capítulo 22, una fracción de Sage más un `float` daba un `float`. Con un entero de Sage pasa lo mismo, y por eso el ejemplo de Python obtenía `1.0`.
 - En el capítulo 24, el `int` de Singular daba la vuelta al pasar de 2⁶³. Un `long` de Cython hace lo mismo.
 - Desde el capítulo 0, cada visualizador ejecuta una celda, como un cuaderno, y el botón **Sage real** la manda a un núcleo de Jupyter.
 
@@ -242,7 +242,7 @@ Ejemplos que se comprueban solos, cuadernos y código rápido (comprobado con Sa
 
 Con lo visto hasta aquí, ya se puede construir algo entero con Sage: un programa con funciones, con ejemplos que se comprueban solos, que usa los padres adecuados y sabe qué programa hace cada cuenta.
 
-Por ejemplo, cifrar un mensaje. RSA, el cifrado de las conexiones seguras, se hace con lo de los capítulos 17 y 24: primos grandes, `inverse_mod` y `power_mod`. ¿Se puede montar un RSA de juguete para el aula? ¿Por qué es seguro con primos grandes, y cómo se rompe con primos pequeños? Es el capítulo 26, **RSA de juguete para el aula**.
+Por ejemplo, cifrar un mensaje. RSA, el cifrado de clave pública más clásico, se hace con lo de los capítulos 17 y 24: primos grandes, `inverse_mod` y `power_mod`. ¿Se puede montar un RSA de juguete para el aula? ¿Por qué es seguro con primos grandes, y cómo se rompe con primos pequeños? Es el capítulo 26, **RSA de juguete para el aula**.
 
 ## Ejercicios
 

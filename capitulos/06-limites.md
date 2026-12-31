@@ -54,7 +54,7 @@ La tabla sugiere que el límite es 2, pero no lo demuestra: cuatro valores no so
 
 ### 2 · El límite exacto
 
-`limit(expresión, x=a)` calcula el límite cuando `x` tiende a `a`. Para el infinito, Sage escribe `oo`: dos oes, como un 8 tumbado.
+`limit(expresión, x=a)` calcula el límite cuando `x` tiende a `a`. En Sage, el infinito se escribe `oo`: dos oes, como un 8 tumbado.
 
 ```{code-cell} sage
 f(x) = (x^2 - 1)/(x - 1)
@@ -155,7 +155,7 @@ Cuidado con SymPy: `limit(1/x, x, 0)` da `oo`, como si el límite existiera, por
 
 - La derivada del capítulo siguiente es un límite: el de la pendiente de la recta secante cuando los dos puntos se juntan.
 - Los límites en el infinito vuelven en las series del capítulo 9, para saber si una suma infinita da un número.
-- `oo` es un elemento de la recta real ampliada, un padre más de Sage (*The Infinity Ring*). La parte V cuenta cómo convive con los demás.
+- `oo` es un elemento de un padre más de Sage, *The Infinity Ring*. La parte V cuenta cómo conviven los padres de Sage.
 
 ## La grieta
 

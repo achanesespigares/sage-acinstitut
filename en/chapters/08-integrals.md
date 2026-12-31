@@ -22,9 +22,9 @@ How does Sage calculate an integral? What does it do when the function has no an
 An integral can be calculated in two ways:
 
 - **Exact.** You look for an **antiderivative** *F*, a function whose derivative is *f*, and you apply the fundamental theorem of calculus: the integral from *a* to *b* is *F*(*b*) − *F*(*a*). That is what `integrate` does. Sage asks **Maxima**; if Maxima can't do it, Sage tries Giac (if it's installed) and **SymPy**.
-- **Numerical.** You add up the areas of small pieces at well-chosen points, without looking for any antiderivative. That is what `numerical_integral` does, with the **GSL**, the GNU Scientific Library. It always gives a number, together with an estimate of its error.
+- **Numerical.** You add up the areas of small pieces at well-chosen points, without looking for any antiderivative. That is what `numerical_integral` does, with the **GSL**, the GNU Scientific Library. It gives a number, together with an estimate of its error.
 
-The first one gives an exact formula when there is one. The second one always gives an answer, but only an approximate one.
+The first one gives an exact formula when there is one. The second one almost always answers, but the number is approximate, and if the integral diverges it means nothing.
 
 ## Building it
 
@@ -118,7 +118,7 @@ d = integrate(x^x, x, 0, 1)
 - `c` is `(0.746824132812427, 8.291413475940723e-15)`. `numerical_integral` returns a **pair**: the value and an estimate of its error, about 10⁻¹⁴. Both are Python `float`s. The GSL appears in the **Who does the calculation** box.
 - `d` is `integrate(x^x, x, 0, 1)`: the integral, **unevaluated**. Look at the **Who does the calculation** box: Maxima couldn't do it, Sage asked SymPy, and SymPy couldn't either. Sage returns it as it was, instead of giving an error.
 
-Without an antiderivative, the numerical integral still works: `numerical_integral(x^x, 0, 1)` gives `(0.783430509431797, 3.2535723438599945e-07)`. You'll see it in exercise 7.
+Without a formula, the numerical integral still works: `numerical_integral(x^x, 0, 1)` gives `(0.783430509431797, 3.2535723438599945e-07)`. You'll see it in exercise 7.
 
 According to Sage's documentation, `numerical_integral` uses the GSL with a **Gauss–Kronrod** rule: it evaluates the function at certain chosen points of each piece, and splits the pieces where the estimated error is large.
 
